@@ -248,10 +248,38 @@ class GoogleCloudTTSProvider implements TTSProviderInterface {
 	}
 
 	/**
-	 * Fetch voices from Google Cloud TTS API
+	 * Test the connection with a real (free) listVoices call.
 	 *
-	 * @param string $language Language code to filter (optional).
-	 * @return array Array of voices or empty array on failure.
+	 * @return bool True if the API answered with voices.
+	 * @throws ProviderException With the API error if the call fails.
+	 */
+	public function testConnection(): bool {
+		$credentials_path = GoogleCredentialsResolver::resolve( $this->config['credentials_path'] ?? '' );
+		if ( null === $credentials_path ) {
+			throw new ProviderException( 'Google Cloud TTS: credentials file not found or not readable' );
+		}
+
+		$client_class = '\Google\Cloud\TextToSpeech\V1\Client\TextToSpeechClient';
+		if ( ! class_exists( $client_class ) ) {
+			throw new ProviderException( 'Google Cloud TTS SDK not found (run composer install)' );
+		}
+
+		try {
+			$client = new $client_class( [ 'credentials' => $credentials_path ] );
+			$response = $client->listVoices( ( new \Google\Cloud\TextToSpeech\V1\ListVoicesRequest() )->setLanguageCode( 'es' ) );
+			$client->close();
+		} catch ( \Throwable $e ) {
+			throw new ProviderException( esc_html( 'Google Cloud TTS connection failed: ' . $e->getMessage() ) );
+		}
+
+		return count( $response->getVoices() ) > 0;
+	}
+
+	/**
+	 * Fetch voices from the Google Cloud TTS API
+	 *
+	 * @param string $language Language filter.
+	 * @return array Voices or empty array on failure.
 	 */
 	private function fetchVoicesFromAPI( string $language = '' ): array {
 		if ( ! $this->isConfigured() ) {
@@ -286,8 +314,9 @@ class GoogleCloudTTSProvider implements TTSProviderInterface {
 				'credentials' => $credentials_path,
 			] );
 
-			// Fetch voices from the API
-			$response = $client->listVoices();
+			// Fetch voices from the API. The current (V1\Client) SDK requires
+			// a ListVoicesRequest; calling it without one is a fatal ArgumentCountError.
+			$response = $client->listVoices( new \Google\Cloud\TextToSpeech\V1\ListVoicesRequest() );
 			$client->close();
 
 			$voices = [];
@@ -349,7 +378,7 @@ class GoogleCloudTTSProvider implements TTSProviderInterface {
 			$this->logger->info( 'Successfully fetched voices from Google Cloud TTS API', [ 'count' => count( $voices ) ] );
 			return $voices;
 
-		} catch ( \Exception $e ) {
+		} catch ( \Throwable $e ) {
 			$this->logger->warning( 'Failed to fetch voices from Google Cloud TTS API', [ 'error' => $e->getMessage() ] );
 			return [];
 		}

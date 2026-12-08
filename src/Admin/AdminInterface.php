@@ -684,7 +684,7 @@ class AdminInterface {
 		echo '</div>';
 		
 		echo '<div class="card-content">';
-		
+
 		switch ( $provider ) {
 			case 'google':
 				$this->renderGoogleTTSFields();
@@ -705,7 +705,16 @@ class AdminInterface {
 				$this->renderAmazonPollyFields();
 				break;
 		}
-		
+
+		echo '<p class="tts-test-connection">';
+		echo '<button type="button" class="button test-provider-connection" data-provider="' . esc_attr( $provider ) . '"' . ( $is_configured ? '' : ' disabled' ) . '>' . esc_html__( 'Probar conexión', 'tts-sesolibre' ) . '</button>';
+		echo '<span id="test-result-' . esc_attr( $provider ) . '" class="test-provider-result" role="status" aria-live="polite">';
+		if ( ! $is_configured ) {
+			esc_html_e( 'Guarda las credenciales para poder probar la conexión.', 'tts-sesolibre' );
+		}
+		echo '</span>';
+		echo '</p>';
+
 		echo '</div>';
 		echo '</div>';
 	}

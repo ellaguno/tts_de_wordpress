@@ -4,7 +4,7 @@ Tags: text-to-speech, tts, audio, accessibility, podcast
 Requires at least: 6.1
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,6 +49,10 @@ Locally in `wp-content/uploads/tts-audio/` by default. You can also publish epis
 Provider keys are encrypted at rest (AES-256-GCM, keyed from your WordPress salts) before being stored in the database.
 
 == Changelog ==
+
+= 2.1.1 =
+* "Probar conexión" button on every provider card: makes a real authenticated request with the saved credentials (lists models/voices or issues a token; no audio is synthesized, so no credits are used) and shows the API's error message and latency.
+* Fixed: loading Google Cloud voices crashed with the current Google SDK (listVoices() was called without the required ListVoicesRequest).
 
 = 2.1.0 =
 * New provider: Cartesia (Sonic 3.6 / 3.5 / 3). Spanish voices (and your own cloned voices) are listed from the API; model, language/locale and speed are configurable.

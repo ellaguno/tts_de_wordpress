@@ -566,16 +566,173 @@ class TTSService {
 	}
 	
 	/**
-	 * Test provider connection
+	 * Test the real connection to a provider with its saved credentials.
+	 *
+	 * Makes one lightweight authenticated request (list models/voices or
+	 * issue a token) instead of synthesizing audio, so it consumes no
+	 * synthesis credits.
 	 *
 	 * @param string $provider Provider name.
-	 * @return bool True if connection successful.
+	 * @return array{success: bool, message: string, latency_ms: int}
 	 */
-	public function testProvider( string $provider ): bool {
+	public function testProvider( string $provider ): array {
 		$this->logger->info( 'Testing provider connection', [ 'provider' => $provider ] );
-		
-		// Mock implementation - always return true for now
-		return true;
+		$start = microtime( true );
+
+		if ( ! $this->validateProvider( $provider ) ) {
+			return $this->connectionResult( false, __( 'Faltan credenciales: guarda la configuración del proveedor antes de probarla.', 'tts-sesolibre' ), $start );
+		}
+
+		$config          = get_option( 'wp_tts_config', [] );
+		$provider_config = $config['providers'][ $provider ] ?? [];
+
+		try {
+			switch ( $provider ) {
+				case 'openai':
+					$result = $this->httpConnectionCheck( 'GET', 'https://api.openai.com/v1/models', [
+						'Authorization' => 'Bearer ' . $provider_config['api_key'],
+					] );
+					break;
+
+				case 'elevenlabs':
+					$result = $this->httpConnectionCheck( 'GET', 'https://api.elevenlabs.io/v2/voices?page_size=1', [
+						'xi-api-key' => $provider_config['api_key'],
+					] );
+					break;
+
+				case 'cartesia':
+					$result = $this->httpConnectionCheck( 'GET', \WP_TTS\Providers\CartesiaProvider::API_BASE . '/voices?limit=1', [
+						'Authorization'    => 'Bearer ' . $provider_config['api_key'],
+						'Cartesia-Version' => \WP_TTS\Providers\CartesiaProvider::API_VERSION,
+					] );
+					break;
+
+				case 'azure_tts':
+					$region = preg_replace( '/[^a-z0-9]/', '', strtolower( (string) $provider_config['region'] ) );
+					$result = $this->httpConnectionCheck( 'POST', "https://{$region}.api.cognitive.microsoft.com/sts/v1.0/issueToken", [
+						'Ocp-Apim-Subscription-Key' => $provider_config['subscription_key'],
+						'Content-Type'              => 'application/x-www-form-urlencoded',
+					] );
+					break;
+
+				case 'amazon_polly':
+				case 'google':
+					// SDK-based providers: their testConnection() calls
+					// describeVoices / listVoices and throws with the API error.
+					$instance = $this->getProviderInstance( $provider );
+					if ( ! $instance || ! method_exists( $instance, 'testConnection' ) ) {
+						$result = [ false, __( 'No se pudo inicializar el proveedor (¿falta el SDK en vendor/?).', 'tts-sesolibre' ) ];
+					} else {
+						$ok     = (bool) $instance->testConnection();
+						$result = $ok
+							? [ true, __( 'Conexión correcta.', 'tts-sesolibre' ) ]
+							: [ false, __( 'El proveedor respondió sin datos.', 'tts-sesolibre' ) ];
+					}
+					break;
+
+				default:
+					$result = [ false, __( 'Proveedor desconocido.', 'tts-sesolibre' ) ];
+			}
+		} catch ( \Throwable $e ) {
+			$result = [ false, $e->getMessage() ];
+		}
+
+		$outcome = $this->connectionResult( $result[0], $result[1], $start );
+		$this->logger->info( 'Provider connection test finished', [ 'provider' => $provider ] + $outcome );
+
+		return $outcome;
+	}
+
+	/**
+	 * Perform an authenticated HTTP request and interpret the status code.
+	 *
+	 * @param string $method  HTTP method.
+	 * @param string $url     URL.
+	 * @param array  $headers Request headers (credentials).
+	 * @return array{0: bool, 1: string} Success flag and message.
+	 */
+	private function httpConnectionCheck( string $method, string $url, array $headers ): array {
+		$args = [
+			'method'  => $method,
+			'headers' => $headers,
+			'timeout' => 15,
+		];
+		if ( 'POST' === $method ) {
+			$args['body'] = '';
+		}
+
+		$response = wp_remote_request( $url, $args );
+
+		if ( is_wp_error( $response ) ) {
+			return [
+				false,
+				/* translators: %s: network error message */
+				sprintf( __( 'No se pudo conectar con el servicio: %s', 'tts-sesolibre' ), $response->get_error_message() ),
+			];
+		}
+
+		$code = (int) wp_remote_retrieve_response_code( $response );
+
+		if ( $code >= 200 && $code < 300 ) {
+			return [ true, __( 'Conexión correcta: credenciales aceptadas.', 'tts-sesolibre' ) ];
+		}
+		if ( 429 === $code ) {
+			// Rate-limited requests are still authenticated.
+			return [ true, __( 'Credenciales aceptadas, pero se alcanzó el límite de peticiones (HTTP 429).', 'tts-sesolibre' ) ];
+		}
+
+		$detail = $this->extractApiErrorMessage( wp_remote_retrieve_body( $response ) );
+
+		if ( 401 === $code || 403 === $code ) {
+			/* translators: 1: HTTP status code, 2: error detail from the API */
+			$message = sprintf( __( 'Credenciales rechazadas (HTTP %1$d). %2$s', 'tts-sesolibre' ), $code, $detail );
+		} else {
+			/* translators: 1: HTTP status code, 2: error detail from the API */
+			$message = sprintf( __( 'El servicio respondió con un error (HTTP %1$d). %2$s', 'tts-sesolibre' ), $code, $detail );
+		}
+
+		return [ false, trim( $message ) ];
+	}
+
+	/**
+	 * Extract a short, readable error message from an API error body.
+	 *
+	 * @param string $body Response body.
+	 * @return string Message (may be empty).
+	 */
+	private function extractApiErrorMessage( string $body ): string {
+		$data = json_decode( $body, true );
+		if ( is_array( $data ) ) {
+			$candidates = [
+				$data['error']['message'] ?? null, // OpenAI
+				$data['detail']['message'] ?? null, // ElevenLabs
+				$data['message'] ?? null,
+				$data['error'] ?? null,
+				$data['detail'] ?? null,
+			];
+			foreach ( $candidates as $candidate ) {
+				if ( is_string( $candidate ) && '' !== $candidate ) {
+					return mb_substr( $candidate, 0, 200 );
+				}
+			}
+		}
+		return mb_substr( trim( wp_strip_all_tags( $body ) ), 0, 200 );
+	}
+
+	/**
+	 * Build the testProvider() result array.
+	 *
+	 * @param bool   $success Whether the test passed.
+	 * @param string $message Message for the admin.
+	 * @param float  $start   microtime(true) at start.
+	 * @return array{success: bool, message: string, latency_ms: int}
+	 */
+	private function connectionResult( bool $success, string $message, float $start ): array {
+		return [
+			'success'    => $success,
+			'message'    => $message,
+			'latency_ms' => (int) round( ( microtime( true ) - $start ) * 1000 ),
+		];
 	}
 	
 	/**

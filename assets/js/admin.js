@@ -562,15 +562,17 @@ jQuery(document).ready(function($) {
     $('#editor_text').on('input', updateEditorStats);
     $('#editor_provider').on('change', updateEditorStats);
 
-    // Other admin JS can go here, e.g., for settings page interactions
-    // Example: Test provider connection button
+    // Provider "Probar conexión" buttons: real authenticated request with the
+    // saved credentials (TTSService::testProvider). Messages are inserted as
+    // text because they may contain API error strings.
     $('.test-provider-connection').on('click', function() {
         const button = $(this);
         const provider = button.data('provider');
         const resultSpan = $('#test-result-' + provider);
+        const originalLabel = button.text();
 
-        button.prop('disabled', true).text('Testing...');
-        resultSpan.text('Testing connection...');
+        button.prop('disabled', true).text('Probando…');
+        resultSpan.removeClass('success error').text('Conectando con el proveedor…');
 
         $.ajax({
             url: wpTtsAdmin.ajaxUrl,
@@ -582,16 +584,21 @@ jQuery(document).ready(function($) {
             },
             success: function(response) {
                 if (response.success) {
-                    resultSpan.html('<span style="color: ' + (response.data.valid ? 'green' : 'red') + ';">' + response.data.message + '</span>');
+                    const ok = !!response.data.valid;
+                    let message = (ok ? '✓ ' : '✗ ') + response.data.message;
+                    if (ok && response.data.latency_ms) {
+                        message += ' (' + response.data.latency_ms + ' ms)';
+                    }
+                    resultSpan.addClass(ok ? 'success' : 'error').text(message);
                 } else {
-                    resultSpan.text('Error: ' + (response.data.message || 'Validation failed.'));
+                    resultSpan.addClass('error').text('✗ ' + ((response.data && response.data.message) || 'No se pudo probar la conexión.'));
                 }
             },
-            error: function() {
-                resultSpan.text('AJAX error during validation.');
+            error: function(jqXHR) {
+                resultSpan.addClass('error').text('✗ Error de comunicación con WordPress (HTTP ' + jqXHR.status + ').');
             },
             complete: function() {
-                button.prop('disabled', false).text('Test Connection');
+                button.prop('disabled', false).text(originalLabel);
             }
         });
     });

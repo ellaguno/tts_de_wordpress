@@ -501,18 +501,21 @@ class Plugin {
 			wp_die( esc_html__( 'Falló la verificación de seguridad', 'tts-sesolibre' ) );
 		}
 
-		$provider = sanitize_text_field( wp_unslash( $_POST['provider'] ?? ''  ));
+		$provider = sanitize_key( wp_unslash( $_POST['provider'] ?? '' ) );
+		if ( ! in_array( $provider, array( 'google', 'openai', 'elevenlabs', 'cartesia', 'azure_tts', 'amazon_polly' ), true ) ) {
+			wp_send_json_error( array( 'message' => __( 'Proveedor desconocido.', 'tts-sesolibre' ) ), 400 );
+		}
 
 		try {
+			// Real connection test with the saved credentials (no synthesis).
 			$tts_service = $this->container->get( 'tts_service' );
-			$is_valid = $tts_service->validateProvider( $provider );
+			$result      = $tts_service->testProvider( $provider );
 
 			wp_send_json_success(
 				array(
-					'valid' => $is_valid,
-					'message' => $is_valid ?
-						__( 'La configuración del proveedor es válida', 'tts-sesolibre' ) :
-						__( 'La configuración del proveedor es inválida', 'tts-sesolibre' ),
+					'valid'      => $result['success'],
+					'message'    => $result['message'],
+					'latency_ms' => $result['latency_ms'],
 				)
 			);
 		} catch ( \Exception $e ) {
