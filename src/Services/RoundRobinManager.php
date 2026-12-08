@@ -69,7 +69,7 @@ class RoundRobinManager {
 	 * @return array Array of active provider names.
 	 */
 	public function getActiveProviders(): array {
-		$all_providers = [ 'google', 'amazon_polly', 'azure_tts', 'openai', 'elevenlabs', 'aws' ];
+		$all_providers = [ 'google', 'amazon_polly', 'azure_tts', 'openai', 'elevenlabs', 'cartesia' ];
 		$active_providers = [];
 
 		foreach ( $all_providers as $provider ) {
@@ -101,6 +101,10 @@ class RoundRobinManager {
 
 			case 'elevenlabs':
 				$api_key = $config['providers']['elevenlabs']['api_key'] ?? '';
+				return ! empty( $api_key );
+
+			case 'cartesia':
+				$api_key = $config['providers']['cartesia']['api_key'] ?? '';
 				return ! empty( $api_key );
 
 			case 'amazon_polly':

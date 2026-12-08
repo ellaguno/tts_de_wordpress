@@ -510,6 +510,7 @@ class AdminInterface {
 		$this->renderProviderCard( 'google', __( 'Google Cloud TTS', 'tts-sesolibre' ), $config );
 		$this->renderProviderCard( 'openai', __( 'OpenAI TTS', 'tts-sesolibre' ), $config );
 		$this->renderProviderCard( 'elevenlabs', __( 'ElevenLabs', 'tts-sesolibre' ), $config );
+		$this->renderProviderCard( 'cartesia', __( 'Cartesia', 'tts-sesolibre' ), $config );
 		$this->renderProviderCard( 'azure_tts', __( 'Microsoft Azure TTS', 'tts-sesolibre' ), $config );
 		$this->renderProviderCard( 'amazon_polly', __( 'Amazon Polly', 'tts-sesolibre' ), $config );
 		
@@ -694,6 +695,9 @@ class AdminInterface {
 			case 'elevenlabs':
 				$this->renderElevenLabsFields();
 				break;
+			case 'cartesia':
+				$this->renderCartesiaFields();
+				break;
 			case 'azure_tts':
 				$this->renderAzureTTSFields();
 				break;
@@ -716,6 +720,7 @@ class AdminInterface {
 			case 'openai':
 				return ! empty( $provider_config['api_key'] );
 			case 'elevenlabs':
+			case 'cartesia':
 				return ! empty( $provider_config['api_key'] );
 			case 'azure_tts':
 				return ! empty( $provider_config['subscription_key'] ) && ! empty( $provider_config['region'] );
@@ -1078,7 +1083,7 @@ class AdminInterface {
 		$config = get_option( 'wp_tts_config', [] );
 		
 		// Only show providers that are actually configured and active
-		$all_providers = ['google', 'openai', 'elevenlabs', 'azure_tts', 'amazon_polly'];
+		$all_providers = ['google', 'openai', 'elevenlabs', 'cartesia', 'azure_tts', 'amazon_polly'];
 		$enabled_providers = [];
 		
 		foreach ($all_providers as $provider) {
@@ -1432,7 +1437,9 @@ class AdminInterface {
 		echo 'let options = \'<option value="">' . esc_js( __( 'Usar voz predeterminada', 'tts-sesolibre' ) ) . '</option>\';';
 		echo 'if (response.data.voices.length > 0) {';
 		echo 'response.data.voices.forEach(function(voice) {';
-		echo 'options += `<option value="${voice.id}">${voice.name}${voice.language ? \' (\' + voice.language + \')\' : \'\'}</option>`;';
+		// Built via jQuery so voice names returned by provider APIs (which
+		// may be user-defined, e.g. cloned voices) are escaped.
+		echo 'options += $(\'<option>\').val(voice.id).text(voice.name + (voice.language ? \' (\' + voice.language + \')\' : \'\')).prop(\'outerHTML\');';
 		echo '});';
 		echo '} else {';
 		echo 'options += \'<option value="">' . esc_js( __( 'No hay voces disponibles', 'tts-sesolibre' ) ) . '</option>\';';
@@ -1507,7 +1514,9 @@ class AdminInterface {
 		echo 'let options = \'<option value="">' . esc_js( __( 'Usar voz predeterminada', 'tts-sesolibre' ) ) . '</option>\';';
 		echo 'if (response.data.voices.length > 0) {';
 		echo 'response.data.voices.forEach(function(voice) {';
-		echo 'options += `<option value="${voice.id}">${voice.name}${voice.language ? \' (\' + voice.language + \')\' : \'\'}</option>`;';
+		// Built via jQuery so voice names returned by provider APIs (which
+		// may be user-defined, e.g. cloned voices) are escaped.
+		echo 'options += $(\'<option>\').val(voice.id).text(voice.name + (voice.language ? \' (\' + voice.language + \')\' : \'\')).prop(\'outerHTML\');';
 		echo '});';
 		echo '} else {';
 		echo 'options += \'<option value="">' . esc_js( __( 'No hay voces disponibles', 'tts-sesolibre' ) ) . '</option>\';';
@@ -1777,7 +1786,9 @@ class AdminInterface {
 		echo 'let options = \'<option value="">' . esc_js( __( 'Usar voz predeterminada', 'tts-sesolibre' ) ) . '</option>\';';
 		echo 'if (response.data.voices.length > 0) {';
 		echo 'response.data.voices.forEach(function(voice) {';
-		echo 'options += `<option value="${voice.id}">${voice.name}${voice.language ? \' (\' + voice.language + \')\' : \'\'}</option>`;';
+		// Built via jQuery so voice names returned by provider APIs (which
+		// may be user-defined, e.g. cloned voices) are escaped.
+		echo 'options += $(\'<option>\').val(voice.id).text(voice.name + (voice.language ? \' (\' + voice.language + \')\' : \'\')).prop(\'outerHTML\');';
 		echo '});';
 		echo '} else {';
 		echo 'options += \'<option value="">' . esc_js( __( 'No hay voces disponibles', 'tts-sesolibre' ) ) . '</option>\';';
@@ -1839,6 +1850,7 @@ class AdminInterface {
 		$enabled = $config['providers']['openai']['enabled'] ?? false;
 		
 		echo '<div class="tts-provider-field">';
+		echo '<input type="hidden" name="wp_tts_config[providers][openai][enabled]" value="0" />';
 		echo '<label>';
 		echo '<input type="checkbox" name="wp_tts_config[providers][openai][enabled]" value="1" ' . checked( $enabled, true, false ) . ' class="tts-provider-toggle" data-provider="openai" />';
 		echo ' ' . esc_html__( 'Habilitar OpenAI TTS', 'tts-sesolibre' );
@@ -1851,6 +1863,111 @@ class AdminInterface {
 	}
 	
 	/**
+	 * Render Cartesia fields
+	 */
+	private function renderCartesiaFields(): void {
+		$config   = get_option( 'wp_tts_config', [] );
+		$cartesia = $config['providers']['cartesia'] ?? [];
+		$enabled  = ! empty( $cartesia['enabled'] );
+		$disabled = $enabled ? '' : ' disabled';
+		$opacity  = $enabled ? '' : 'opacity: 0.5;';
+
+		echo '<table class="form-table">';
+
+		// API key + enable toggle.
+		echo '<tr><th scope="row">' . esc_html__( 'Clave API', 'tts-sesolibre' ) . '</th><td>';
+		echo '<div class="tts-provider-field">';
+		echo '<input type="hidden" name="wp_tts_config[providers][cartesia][enabled]" value="0" />';
+		echo '<label>';
+		echo '<input type="checkbox" name="wp_tts_config[providers][cartesia][enabled]" value="1" ' . checked( $enabled, true, false ) . ' class="tts-provider-toggle" data-provider="cartesia" />';
+		echo ' ' . esc_html__( 'Habilitar Cartesia TTS', 'tts-sesolibre' );
+		echo '</label>';
+		echo '<div class="tts-provider-config" style="margin-top: 10px; ' . esc_attr( $opacity ) . '">';
+		echo '<input type="password" name="wp_tts_config[providers][cartesia][api_key]" value="' . esc_attr( $cartesia['api_key'] ?? '' ) . '" class="regular-text" autocomplete="off"' . $disabled . ' />'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- constant attribute.
+		echo '<p class="description">' . wp_kses(
+			sprintf(
+				/* translators: %s: Cartesia dashboard URL */
+				__( 'Clave API de Cartesia (empieza con <code>sk_car_</code>). Obtenla en <a href="%s" target="_blank" rel="noopener noreferrer">play.cartesia.ai</a>.', 'tts-sesolibre' ),
+				'https://play.cartesia.ai/keys'
+			),
+			[ 'code' => [], 'a' => [ 'href' => [], 'target' => [], 'rel' => [] ] ]
+		) . '</p>';
+		echo '</div></div>';
+		echo '</td></tr>';
+
+		// Default voice: list from the API when a key is saved, free-text ID otherwise.
+		echo '<tr><th scope="row">' . esc_html__( 'Voz Predeterminada', 'tts-sesolibre' ) . '</th><td>';
+		echo '<div class="tts-provider-config" style="' . esc_attr( $opacity ) . '">';
+		$current = $cartesia['default_voice'] ?? '';
+		$voices  = [];
+		if ( ! empty( $cartesia['api_key'] ) ) {
+			$voices = $this->tts_service->getAvailableVoices( 'cartesia' );
+		}
+		if ( ! empty( $voices ) ) {
+			echo '<select name="wp_tts_config[providers][cartesia][default_voice]"' . $disabled . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- constant attribute.
+			echo '<option value="">' . esc_html__( '— Primera voz disponible —', 'tts-sesolibre' ) . '</option>';
+			$found = false;
+			foreach ( $voices as $voice ) {
+				$found = $found || $voice['id'] === $current;
+				$label = $voice['name'] . ( ! empty( $voice['language'] ) ? ' (' . $voice['language'] . ')' : '' ) . ( ! empty( $voice['is_owner'] ) ? ' ★' : '' );
+				echo '<option value="' . esc_attr( $voice['id'] ) . '"' . selected( $current, $voice['id'], false ) . '>' . esc_html( $label ) . '</option>';
+			}
+			if ( $current && ! $found ) {
+				echo '<option value="' . esc_attr( $current ) . '" selected>' . esc_html( $current ) . '</option>';
+			}
+			echo '</select>';
+			echo '<p class="description">' . esc_html__( 'Voces en el idioma configurado. ★ = voces propias (clonadas) de tu cuenta. La lista se actualiza cada 12 horas.', 'tts-sesolibre' ) . '</p>';
+		} else {
+			echo '<input type="text" name="wp_tts_config[providers][cartesia][default_voice]" value="' . esc_attr( $current ) . '" class="regular-text" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"' . $disabled . ' />'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- constant attribute.
+			echo '<p class="description">' . esc_html__( 'ID de voz de Cartesia. Guarda primero la clave API para elegir de la lista de voces.', 'tts-sesolibre' ) . '</p>';
+		}
+		echo '</div>';
+		echo '</td></tr>';
+
+		// Model.
+		$model = $cartesia['model'] ?? \WP_TTS\Providers\CartesiaProvider::DEFAULT_MODEL;
+		echo '<tr><th scope="row">' . esc_html__( 'Modelo', 'tts-sesolibre' ) . '</th><td>';
+		echo '<div class="tts-provider-config" style="' . esc_attr( $opacity ) . '">';
+		echo '<select name="wp_tts_config[providers][cartesia][model]"' . $disabled . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- constant attribute.
+		foreach ( \WP_TTS\Providers\CartesiaProvider::getModels() as $key => $label ) {
+			echo '<option value="' . esc_attr( $key ) . '"' . selected( $model, $key, false ) . '>' . esc_html( $label ) . '</option>';
+		}
+		echo '</select>';
+		echo '</div>';
+		echo '</td></tr>';
+
+		// Language.
+		$language  = $cartesia['language'] ?? 'es';
+		$languages = [
+			'es'    => __( 'Español (auto)', 'tts-sesolibre' ),
+			'es-MX' => __( 'Español (México)', 'tts-sesolibre' ),
+			'es-ES' => __( 'Español (España)', 'tts-sesolibre' ),
+			'es-US' => __( 'Español (EE. UU.)', 'tts-sesolibre' ),
+			'en'    => __( 'Inglés', 'tts-sesolibre' ),
+		];
+		echo '<tr><th scope="row">' . esc_html__( 'Idioma', 'tts-sesolibre' ) . '</th><td>';
+		echo '<div class="tts-provider-config" style="' . esc_attr( $opacity ) . '">';
+		echo '<select name="wp_tts_config[providers][cartesia][language]"' . $disabled . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- constant attribute.
+		foreach ( $languages as $key => $label ) {
+			echo '<option value="' . esc_attr( $key ) . '"' . selected( $language, $key, false ) . '>' . esc_html( $label ) . '</option>';
+		}
+		echo '</select>';
+		echo '</div>';
+		echo '</td></tr>';
+
+		// Speed.
+		$speed = $cartesia['speed'] ?? '1.0';
+		echo '<tr><th scope="row">' . esc_html__( 'Velocidad', 'tts-sesolibre' ) . '</th><td>';
+		echo '<div class="tts-provider-config" style="' . esc_attr( $opacity ) . '">';
+		echo '<input type="number" name="wp_tts_config[providers][cartesia][speed]" value="' . esc_attr( $speed ) . '" min="0.6" max="1.5" step="0.05" class="small-text"' . $disabled . ' />'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- constant attribute.
+		echo '<p class="description">' . esc_html__( 'Entre 0.6 y 1.5 (1.0 = normal).', 'tts-sesolibre' ) . '</p>';
+		echo '</div>';
+		echo '</td></tr>';
+
+		echo '</table>';
+	}
+
+	/**
 	 * Render ElevenLabs API Key field
 	 */
 	public function renderElevenLabsKeyField(): void {
@@ -1859,6 +1976,7 @@ class AdminInterface {
 		$enabled = $config['providers']['elevenlabs']['enabled'] ?? false;
 		
 		echo '<div class="tts-provider-field">';
+		echo '<input type="hidden" name="wp_tts_config[providers][elevenlabs][enabled]" value="0" />';
 		echo '<label>';
 		echo '<input type="checkbox" name="wp_tts_config[providers][elevenlabs][enabled]" value="1" ' . checked( $enabled, true, false ) . ' class="tts-provider-toggle" data-provider="elevenlabs" />';
 		echo ' ' . esc_html__( 'Habilitar ElevenLabs TTS', 'tts-sesolibre' );
@@ -1879,6 +1997,7 @@ class AdminInterface {
 		$enabled = $config['providers']['google']['enabled'] ?? false;
 		
 		echo '<div class="tts-provider-field">';
+		echo '<input type="hidden" name="wp_tts_config[providers][google][enabled]" value="0" />';
 		echo '<label>';
 		echo '<input type="checkbox" name="wp_tts_config[providers][google][enabled]" value="1" ' . checked( $enabled, true, false ) . ' class="tts-provider-toggle" data-provider="google" />';
 		echo ' ' . esc_html__( 'Habilitar Google Cloud TTS', 'tts-sesolibre' );
@@ -1898,6 +2017,7 @@ class AdminInterface {
 		$enabled = $config['providers']['amazon_polly']['enabled'] ?? false;
 		
 		echo '<div class="tts-provider-field">';
+		echo '<input type="hidden" name="wp_tts_config[providers][amazon_polly][enabled]" value="0" />';
 		echo '<label>';
 		echo '<input type="checkbox" name="wp_tts_config[providers][amazon_polly][enabled]" value="1" ' . checked( $enabled, true, false ) . ' class="tts-provider-toggle" data-provider="amazon_polly" />';
 		echo ' ' . esc_html__( 'Habilitar Amazon Polly TTS', 'tts-sesolibre' );
@@ -1989,6 +2109,7 @@ class AdminInterface {
 		$providers = [
 			'openai' => 'OpenAI',
 			'elevenlabs' => 'ElevenLabs',
+			'cartesia' => 'Cartesia',
 			'google' => 'Google Cloud',
 			'amazon_polly' => 'Amazon Polly',
 			'azure_tts' => 'Microsoft Azure TTS'
@@ -2158,6 +2279,7 @@ class AdminInterface {
 		$enabled = $config['providers']['azure_tts']['enabled'] ?? false;
 		
 		echo '<div class="tts-provider-field">';
+		echo '<input type="hidden" name="wp_tts_config[providers][azure_tts][enabled]" value="0" />';
 		echo '<label>';
 		echo '<input type="checkbox" name="wp_tts_config[providers][azure_tts][enabled]" value="1" ' . checked( $enabled, true, false ) . ' class="tts-provider-toggle" data-provider="azure_tts" />';
 		echo ' ' . esc_html__( 'Habilitar Azure TTS', 'tts-sesolibre' );
@@ -2451,7 +2573,7 @@ class AdminInterface {
 		// Add comprehensive debugging
 		
 		// Validate provider name
-		$valid_providers = ['google', 'openai', 'elevenlabs', 'azure_tts', 'amazon_polly'];
+		$valid_providers = ['google', 'openai', 'elevenlabs', 'cartesia', 'azure_tts', 'amazon_polly'];
 		if ( !in_array($provider, $valid_providers) ) {
 			wp_send_json_error( [
 				'message' => 'Invalid provider: ' . $provider,
@@ -3489,6 +3611,9 @@ class AdminInterface {
 		// Process providers settings
 		if ( isset( $input['providers'] ) ) {
 			foreach ( $input['providers'] as $provider => $settings ) {
+				if ( ! is_array( $settings ) ) {
+					continue;
+				}
 				// Sanitize provider settings
 				$sanitized = [];
 				foreach ( $settings as $key => $value ) {
@@ -3500,7 +3625,15 @@ class AdminInterface {
 						$sanitized[$key] = sanitize_text_field( $value );
 					}
 				}
-				$config->setProviderConfig( $provider, $sanitized );
+				// Merge over the stored values: fields of a disabled provider
+				// are not submitted (disabled inputs), and replacing the whole
+				// array would wipe its saved credentials.
+				if ( 'cartesia' === $provider && isset( $sanitized['speed'] ) ) {
+					$sanitized['speed'] = (string) max( 0.6, min( 1.5, (float) $sanitized['speed'] ?: 1.0 ) );
+				}
+				$provider = sanitize_key( $provider );
+				$current_provider = $config->getProviderConfig( $provider );
+				$config->setProviderConfig( $provider, array_merge( is_array( $current_provider ) ? $current_provider : [], $sanitized ) );
 			}
 		}
 		

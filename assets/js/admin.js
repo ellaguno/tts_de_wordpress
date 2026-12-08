@@ -62,9 +62,13 @@ jQuery(document).ready(function($) {
         const isEnabled = $(this).is(':checked');
         const providerField = $(this).closest('.tts-provider-field');
         
-        // Find all provider config sections for this provider
-        const configSections = providerField.find('.tts-provider-config')
-                              .add(providerField.siblings().find(`.tts-provider-config`));
+        // Find all provider config sections for this provider: every one in
+        // the provider card (voice/model rows live in other table rows).
+        const card = $(this).closest('.tts-provider-card');
+        const configSections = card.length
+            ? card.find('.tts-provider-config')
+            : providerField.find('.tts-provider-config')
+                  .add(providerField.siblings().find('.tts-provider-config'));
         
         if (isEnabled) {
             // Enable all fields in the provider config
@@ -310,6 +314,7 @@ jQuery(document).ready(function($) {
     const ttsCostPerChar = {
         openai: 0.000015,
         elevenlabs: 0.00003,
+        cartesia: 0.00004,
         google: 0.000004,
         azure_tts: 0.000004,
         amazon_polly: 0.000004

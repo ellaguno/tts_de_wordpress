@@ -63,7 +63,7 @@ class ConfigurationManager {
 		'providers'     => array(
 			// Provider keys MUST match the runtime identifiers used across the
 			// plugin (AdminInterface, TTSService, metabox AJAX): azure_tts,
-			// amazon_polly, openai, google, elevenlabs. Using azure/polly here
+			// amazon_polly, openai, google, elevenlabs, cartesia. Using azure/polly here
 			// produced a "phantom" provider with no voices on fresh installs.
 			'openai'       => array(
 				'enabled'       => false,
@@ -73,16 +73,16 @@ class ConfigurationManager {
 				'priority'      => 1,
 			),
 			'azure_tts'    => array(
-				'enabled'       => false,
-				'api_key'       => '',
-				'region'        => 'eastus',
-				'default_voice' => 'es-MX-DaliaNeural',
-				'quota_limit'   => 500000, // characters per month
-				'priority'      => 2,
+				'enabled'          => false,
+				'subscription_key' => '',
+				'region'           => 'eastus',
+				'default_voice'    => 'es-MX-DaliaNeural',
+				'quota_limit'      => 500000, // characters per month
+				'priority'         => 2,
 			),
 			'google'       => array(
 				'enabled'          => false,
-				'credentials_json' => '',
+				'credentials_path' => '',
 				'default_voice'    => 'es-US-Neural2-A',
 				'quota_limit'      => 1000000,
 				'priority'         => 3,
@@ -102,6 +102,16 @@ class ConfigurationManager {
 				'default_voice' => '',
 				'quota_limit'   => 10000,
 				'priority'      => 5,
+			),
+			'cartesia'     => array(
+				'enabled'       => false,
+				'api_key'       => '',
+				'default_voice' => '',
+				'model'         => 'sonic-3.6',
+				'language'      => 'es',
+				'speed'         => '1.0',
+				'quota_limit'   => 100000,
+				'priority'      => 6,
 			),
 		),
 		'storage'       => array(
@@ -307,6 +317,37 @@ class ConfigurationManager {
 	 */
 	public function setProviderConfig( string $provider, array $config ): void {
 		$this->set( "providers.{$provider}", $config );
+	}
+
+	/**
+	 * Human-readable labels for the TTS provider identifiers.
+	 *
+	 * Includes the legacy short ids (azure, polly) still found in old post meta.
+	 *
+	 * @return array provider id => label.
+	 */
+	public static function getProviderLabels(): array {
+		return array(
+			'openai'       => 'OpenAI TTS',
+			'google'       => 'Google Cloud TTS',
+			'azure_tts'    => 'Microsoft Azure TTS',
+			'azure'        => 'Microsoft Azure TTS',
+			'amazon_polly' => 'Amazon Polly',
+			'polly'        => 'Amazon Polly',
+			'elevenlabs'   => 'ElevenLabs',
+			'cartesia'     => 'Cartesia',
+		);
+	}
+
+	/**
+	 * Human-readable label for a provider id.
+	 *
+	 * @param string $provider Provider id.
+	 * @return string Label.
+	 */
+	public static function getProviderLabel( string $provider ): string {
+		$labels = self::getProviderLabels();
+		return $labels[ $provider ] ?? ucfirst( str_replace( '_', ' ', $provider ) );
 	}
 
 	/**
@@ -549,6 +590,10 @@ class ConfigurationManager {
 		// Validate providers
 		if ( isset( $config['providers'] ) ) {
 			foreach ( $config['providers'] as $provider => $providerConfig ) {
+				// Disabled providers may legitimately have no credentials.
+				if ( ! is_array( $providerConfig ) || empty( $providerConfig['enabled'] ) ) {
+					continue;
+				}
 				$providerErrors = $this->validateProviderConfig( $provider, $providerConfig );
 				if ( ! empty( $providerErrors ) ) {
 					$errors[ "providers.{$provider}" ] = $providerErrors;
@@ -578,8 +623,8 @@ class ConfigurationManager {
 		$errors = array();
 
 		switch ( $provider ) {
-			case 'azure':
-				if ( empty( $config['api_key'] ) ) {
+			case 'azure_tts':
+				if ( empty( $config['subscription_key'] ) ) {
 					$errors[] = __( 'La clave API es requerida', 'tts-sesolibre' );
 				}
 				if ( empty( $config['region'] ) ) {
@@ -588,18 +633,19 @@ class ConfigurationManager {
 				break;
 
 			case 'google':
-				if ( empty( $config['credentials_json'] ) ) {
+				if ( empty( $config['credentials_path'] ) ) {
 					$errors[] = __( 'Las credenciales de cuenta de servicio son requeridas', 'tts-sesolibre' );
 				}
 				break;
 
-			case 'polly':
+			case 'amazon_polly':
 				if ( empty( $config['access_key'] ) || empty( $config['secret_key'] ) ) {
 					$errors[] = __( 'La clave de acceso y clave secreta de AWS son requeridas', 'tts-sesolibre' );
 				}
 				break;
 
 			case 'elevenlabs':
+			case 'cartesia':
 				if ( empty( $config['api_key'] ) ) {
 					$errors[] = __( 'La clave API es requerida', 'tts-sesolibre' );
 				}
@@ -683,7 +729,7 @@ class ConfigurationManager {
 			foreach ( $defaultProviders as $provider => $config ) {
 				if ( isset( $currentProviders[ $provider ] ) ) {
 					// Keep existing credentials
-					$credentialKeys = array( 'api_key', 'credentials_json', 'access_key', 'secret_key', 'api_token' );
+					$credentialKeys = array( 'api_key', 'subscription_key', 'credentials_path', 'credentials_json', 'access_key', 'secret_key', 'api_token' );
 					foreach ( $credentialKeys as $key ) {
 						if ( isset( $currentProviders[ $provider ][ $key ] ) ) {
 							$defaultProviders[ $provider ][ $key ] = $currentProviders[ $provider ][ $key ];
@@ -712,7 +758,7 @@ class ConfigurationManager {
 		if ( ! $includeCredentials ) {
 			// Remove sensitive data
 			foreach ( $config['providers'] as $provider => &$providerConfig ) {
-				$sensitiveKeys = array( 'api_key', 'credentials_json', 'access_key', 'secret_key', 'api_token', 'client_secret' );
+				$sensitiveKeys = array( 'api_key', 'subscription_key', 'credentials_path', 'credentials_json', 'access_key', 'secret_key', 'api_token', 'client_secret' );
 				foreach ( $sensitiveKeys as $key ) {
 					if ( isset( $providerConfig[ $key ] ) ) {
 						$providerConfig[ $key ] = '[REDACTED]';

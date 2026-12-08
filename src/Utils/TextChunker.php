@@ -21,7 +21,8 @@ class TextChunker {
 		'polly' => 3000,      // Amazon Polly limit
 		'google' => 4800,     // Google TTS limit is 5000 bytes; leave headroom
 		'elevenlabs' => 2500, // ElevenLabs limit
-		'openai' => 4096      // OpenAI TTS limit
+		'openai' => 4096,     // OpenAI TTS limit
+		'cartesia' => 3000    // Cartesia: keep requests short for /tts/bytes
 	];
 
 	/**

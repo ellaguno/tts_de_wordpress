@@ -4,7 +4,7 @@ Un plugin avanzado de Text-to-Speech (TTS) para WordPress que soporta múltiples
 
 ## Características
 
-- **Múltiples Proveedores TTS**: Amazon Polly, Azure TTS, Google Cloud TTS, OpenAI TTS, ElevenLabs
+- **Múltiples Proveedores TTS**: Amazon Polly, Azure TTS, Google Cloud TTS, OpenAI TTS, ElevenLabs, Cartesia
 - **Almacenamiento en la Nube**: Buzzsprout para hosting de archivos de audio
 - **Sistema Round-Robin**: Distribución automática de carga entre proveedores
 - **Cache Inteligente**: Sistema de cache para optimizar rendimiento
@@ -45,6 +45,11 @@ Un plugin avanzado de Text-to-Speech (TTS) para WordPress que soporta múltiples
 #### ElevenLabs
 - API Key
 - Selección de voz
+
+#### Cartesia
+- API Key (`sk_car_...`, desde [play.cartesia.ai](https://play.cartesia.ai/keys))
+- Selección de voz (lista de voces en español de la API, incluidas tus voces clonadas)
+- Modelo (Sonic 3.6 recomendado), idioma/acento y velocidad (0.6–1.5)
 
 ### Almacenamiento
 

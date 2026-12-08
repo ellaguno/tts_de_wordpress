@@ -203,6 +203,7 @@ class TTSService {
 						'openai' => 'OpenAI TTS',
 						'google' => 'Google Cloud TTS',
 						'elevenlabs' => 'ElevenLabs',
+						'cartesia' => 'Cartesia',
 						'amazon_polly' => 'Amazon Polly',
 						'azure_tts' => 'Microsoft Azure TTS'
 					]
@@ -588,7 +589,7 @@ class TTSService {
 		
 		// Get list of configured providers
 		$configured_providers = [];
-		$all_providers = ['google', 'openai', 'elevenlabs', 'azure_tts', 'amazon_polly'];
+		$all_providers = ['google', 'openai', 'elevenlabs', 'cartesia', 'azure_tts', 'amazon_polly'];
 		foreach ($all_providers as $provider) {
 			if ($this->validateProvider($provider)) {
 				$configured_providers[] = $provider;
@@ -1055,6 +1056,10 @@ class TTSService {
 			case 'elevenlabs':
 				$api_key = $config['providers']['elevenlabs']['api_key'] ?? '';
 				return ! empty( $api_key );
+
+			case 'cartesia':
+				$api_key = $config['providers']['cartesia']['api_key'] ?? '';
+				return ! empty( $api_key );
 				
 			case 'amazon_polly':
 				$access_key = $config['providers']['amazon_polly']['access_key'] ?? '';
@@ -1133,6 +1138,14 @@ class TTSService {
 						
 						// Always create instance, even without full configuration (for mock mode)
 						return new \WP_TTS\Providers\ElevenLabsProvider( $provider_config, $this->logger );
+					}
+					return null;
+
+				case 'cartesia':
+					if ( class_exists( '\WP_TTS\Providers\CartesiaProvider' ) ) {
+						$config = get_option( 'wp_tts_config', [] );
+						$provider_config = $config['providers']['cartesia'] ?? [];
+						return new \WP_TTS\Providers\CartesiaProvider( $provider_config, $this->logger );
 					}
 					return null;
 					

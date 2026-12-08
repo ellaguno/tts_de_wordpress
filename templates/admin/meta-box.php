@@ -85,7 +85,7 @@ if (empty($enabled_providers) && !empty($debug_enabled)) {
                         <?php $provider_config = $config->getProviderConfig($provider_name); ?>
                         <option value="<?php echo esc_attr($provider_name); ?>" 
                                 <?php selected($provider, $provider_name); ?>>
-                            <?php echo esc_html(ucfirst(str_replace('_', ' ', $provider_name))); ?>
+                            <?php echo esc_html(\WP_TTS\Core\ConfigurationManager::getProviderLabel($provider_name)); ?>
                             <?php if ($provider_name === $defaults['default_provider']): ?>
                                 (<?php esc_html_e('Default', 'tts-sesolibre'); ?>)
                             <?php endif; ?>
@@ -257,7 +257,7 @@ if (empty($enabled_providers) && !empty($debug_enabled)) {
                                     <?php if ($provider): ?>
                                     <strong style="color: #646970;"><?php esc_html_e('Provider:', 'tts-sesolibre'); ?></strong>
                                     <span style="color: #1d2327;">
-                                        <?php echo esc_html(ucfirst(str_replace('_', ' ', $provider))); ?>
+                                        <?php echo esc_html(\WP_TTS\Core\ConfigurationManager::getProviderLabel($provider)); ?>
                                         <span style="background: #007cba; color: white; padding: 2px 6px; border-radius: 10px; font-size: 10px; font-weight: 500; margin-left: 6px;">
                                             <?php echo esc_html(strtoupper($provider)); ?>
                                         </span>
@@ -1379,6 +1379,7 @@ jQuery(document).ready(function($) {
         const rates = {
             openai: 0.000015,
             elevenlabs: 0.00003,
+            cartesia: 0.00004,
             google: 0.000004,
             azure_tts: 0.000004,
             amazon_polly: 0.000004

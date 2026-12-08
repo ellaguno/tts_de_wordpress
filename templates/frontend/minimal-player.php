@@ -20,13 +20,7 @@ $provider = $voice_config['provider'] ?? '';
 $voice_id = $voice_config['voice_id'] ?? '';
 
 // Get human-readable provider and voice names
-$provider_names = [
-    'azure' => 'Azure TTS',
-    'google' => 'Google Cloud TTS', 
-    'polly' => 'Amazon Polly',
-    'elevenlabs' => 'ElevenLabs',
-    'openai' => 'OpenAI TTS'
-];
+$provider_names = \WP_TTS\Core\ConfigurationManager::getProviderLabels();
 $service_name = $provider_names[$provider] ?? ucfirst($provider);
 $voice_name = $voice_id;
 
