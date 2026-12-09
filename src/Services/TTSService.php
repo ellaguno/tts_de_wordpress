@@ -120,7 +120,7 @@ class TTSService {
 					'limited' => true,
 					'message' => sprintf(
 						/* translators: %d: number of seconds to wait */
-						__( 'Límite de solicitudes excedido. Por favor espera %d segundos.', 'tts-sesolibre' ),
+						__( 'Request limit exceeded. Please wait %d seconds.', 'tts-sesolibre' ),
 						$remaining
 					),
 					'retry_after' => $remaining
@@ -197,7 +197,7 @@ class TTSService {
 				$this->logger->error( 'No TTS providers are configured and available for audio generation.' );
 				return [
 					'success' => false,
-					'message' => __( 'No hay proveedores TTS configurados. Por favor configure al menos un proveedor en Configuración > Configuración TTS.', 'tts-sesolibre' ),
+					'message' => __( 'No TTS providers are configured. Please configure at least one provider in Settings > TTS Settings.', 'tts-sesolibre' ),
 					'error_code' => 'NO_PROVIDERS_CONFIGURED',
 					'available_providers' => [
 						'openai' => 'OpenAI TTS',
@@ -366,7 +366,7 @@ class TTSService {
 									'success' => false,
 									'message' => sprintf( 
 										/* translators: 1: primary storage error, 2: fallback storage error */
-										__( 'La generación TTS fue exitosa pero falló el almacenamiento principal (%1$s) y el de respaldo (%2$s)', 'tts-sesolibre' ),
+										__( 'TTS generation succeeded but both the primary storage (%1$s) and the fallback storage (%2$s) failed', 'tts-sesolibre' ),
 										$storage_error->getMessage(),
 										$fallback_error->getMessage()
 									),
@@ -420,7 +420,7 @@ class TTSService {
 					'success' => false,
 					'message' => sprintf( 
 						/* translators: 1: provider name, 2: error message */
-						__( 'La generación TTS falló con %1$s: %2$s', 'tts-sesolibre' ),
+						__( 'TTS generation failed with %1$s: %2$s', 'tts-sesolibre' ),
 						$current_provider_name,
 						$e->getMessage()
 					),
@@ -436,7 +436,7 @@ class TTSService {
 				'success' => false,
 				'message' => sprintf( 
 					/* translators: %s: provider name */
-					__( 'La generación TTS falló con el proveedor %s. Por favor verifique su configuración e intente nuevamente.', 'tts-sesolibre' ),
+					__( 'TTS generation failed with the %s provider. Please check its settings and try again.', 'tts-sesolibre' ),
 					$current_provider_name
 				),
 				'error_code' => 'GENERATION_FAILED',
@@ -580,7 +580,7 @@ class TTSService {
 		$start = microtime( true );
 
 		if ( ! $this->validateProvider( $provider ) ) {
-			return $this->connectionResult( false, __( 'Faltan credenciales: guarda la configuración del proveedor antes de probarla.', 'tts-sesolibre' ), $start );
+			return $this->connectionResult( false, __( 'Missing credentials: save the provider settings before testing them.', 'tts-sesolibre' ), $start );
 		}
 
 		$config          = get_option( 'wp_tts_config', [] );
@@ -621,17 +621,17 @@ class TTSService {
 					// describeVoices / listVoices and throws with the API error.
 					$instance = $this->getProviderInstance( $provider );
 					if ( ! $instance || ! method_exists( $instance, 'testConnection' ) ) {
-						$result = [ false, __( 'No se pudo inicializar el proveedor (¿falta el SDK en vendor/?).', 'tts-sesolibre' ) ];
+						$result = [ false, __( 'Could not initialize the provider (is the SDK missing from vendor/?).', 'tts-sesolibre' ) ];
 					} else {
 						$ok     = (bool) $instance->testConnection();
 						$result = $ok
-							? [ true, __( 'Conexión correcta.', 'tts-sesolibre' ) ]
-							: [ false, __( 'El proveedor respondió sin datos.', 'tts-sesolibre' ) ];
+							? [ true, __( 'Connection successful.', 'tts-sesolibre' ) ]
+							: [ false, __( 'The provider responded without data.', 'tts-sesolibre' ) ];
 					}
 					break;
 
 				default:
-					$result = [ false, __( 'Proveedor desconocido.', 'tts-sesolibre' ) ];
+					$result = [ false, __( 'Unknown provider.', 'tts-sesolibre' ) ];
 			}
 		} catch ( \Throwable $e ) {
 			$result = [ false, $e->getMessage() ];
@@ -667,28 +667,28 @@ class TTSService {
 			return [
 				false,
 				/* translators: %s: network error message */
-				sprintf( __( 'No se pudo conectar con el servicio: %s', 'tts-sesolibre' ), $response->get_error_message() ),
+				sprintf( __( 'Could not connect to the service: %s', 'tts-sesolibre' ), $response->get_error_message() ),
 			];
 		}
 
 		$code = (int) wp_remote_retrieve_response_code( $response );
 
 		if ( $code >= 200 && $code < 300 ) {
-			return [ true, __( 'Conexión correcta: credenciales aceptadas.', 'tts-sesolibre' ) ];
+			return [ true, __( 'Connection successful: credentials accepted.', 'tts-sesolibre' ) ];
 		}
 		if ( 429 === $code ) {
 			// Rate-limited requests are still authenticated.
-			return [ true, __( 'Credenciales aceptadas, pero se alcanzó el límite de peticiones (HTTP 429).', 'tts-sesolibre' ) ];
+			return [ true, __( 'Credentials accepted, but the request limit was reached (HTTP 429).', 'tts-sesolibre' ) ];
 		}
 
 		$detail = $this->extractApiErrorMessage( wp_remote_retrieve_body( $response ) );
 
 		if ( 401 === $code || 403 === $code ) {
 			/* translators: 1: HTTP status code, 2: error detail from the API */
-			$message = sprintf( __( 'Credenciales rechazadas (HTTP %1$d). %2$s', 'tts-sesolibre' ), $code, $detail );
+			$message = sprintf( __( 'Credentials rejected (HTTP %1$d). %2$s', 'tts-sesolibre' ), $code, $detail );
 		} else {
 			/* translators: 1: HTTP status code, 2: error detail from the API */
-			$message = sprintf( __( 'El servicio respondió con un error (HTTP %1$d). %2$s', 'tts-sesolibre' ), $code, $detail );
+			$message = sprintf( __( 'The service responded with an error (HTTP %1$d). %2$s', 'tts-sesolibre' ), $code, $detail );
 		}
 
 		return [ false, trim( $message ) ];
@@ -777,7 +777,7 @@ class TTSService {
 		if ( ! add_option( $lock_key, time(), '', 'no' ) ) {
 			$lock_time = (int) get_option( $lock_key );
 			if ( $lock_time && ( time() - $lock_time ) < 10 * MINUTE_IN_SECONDS ) {
-				throw new \Exception( esc_html( __( 'Ya hay una generación de audio en curso para esta entrada. Espera a que termine.', 'tts-sesolibre' ) ) );
+				throw new \Exception( esc_html( __( 'An audio generation is already running for this post. Wait for it to finish.', 'tts-sesolibre' ) ) );
 			}
 			// Stale lock (crashed request): take it over.
 			update_option( $lock_key, time(), 'no' );

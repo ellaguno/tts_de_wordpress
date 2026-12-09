@@ -14,7 +14,7 @@ A WordPress plugin that turns your posts into audio with the text-to-speech (TTS
 - **Podcast publishing** of generated audio as Buzzsprout episodes (optional).
 - **Connection test** for every provider from the settings page, with no synthesis credits used.
 - **Provider API keys encrypted at rest** (AES-256-GCM, keyed from your WordPress salts).
-- **Bilingual**: post editor and player in English with a bundled Spanish translation (used for every `es_*` locale).
+- **Bilingual**: the whole plugin (settings, tools, post editor and player) is in English, with a bundled Spanish translation used for every `es_*` locale.
 
 ## Requirements
 
@@ -27,7 +27,7 @@ A WordPress plugin that turns your posts into audio with the text-to-speech (TTS
 1. Download the plugin from this repository (including `vendor/`, or run `composer install`).
 2. Upload it to `wp-content/plugins/tts-sesolibre/`, or upload the ZIP in **Plugins → Add New → Upload Plugin**.
 3. Activate it on the **Plugins** screen.
-4. Go to **Settings → Configuración TTS**, enable at least one provider, enter its credentials, save, and use **Probar conexión** to check them.
+4. Go to **Settings → TTS Settings**, enable at least one provider, enter its credentials, save, and use **Test connection** to check them.
 5. Edit a post, enable TTS in the *Text to Speech* box and click **Generate Audio Now**.
 
 ## Provider configuration
@@ -73,7 +73,7 @@ The player is added to posts automatically. You can also place it manually:
 The text domain is `tts-sesolibre`. Translation files live in `languages/`:
 
 - `tts-sesolibre.pot`: template with every translatable string.
-- `tts-sesolibre-es_ES.po` / `.mo`: Spanish translation of the post editor and player. Other Spanish locales (`es_MX`, `es_AR`, `es_CO`…) fall back to it automatically.
+- `tts-sesolibre-es_ES.po` / `.mo`: complete Spanish translation. Other Spanish locales (`es_MX`, `es_AR`, `es_CO`…) fall back to it automatically.
 
 To regenerate the template after changing strings:
 
@@ -81,7 +81,7 @@ To regenerate the template after changing strings:
 wp i18n make-pot . languages/tts-sesolibre.pot --exclude=vendor
 ```
 
-> The settings and tools screens currently use Spanish as their source language.
+The admin language follows each user's profile language (**Users → Profile → Language**), so English and Spanish editors can work on the same site.
 
 ## Architecture
 

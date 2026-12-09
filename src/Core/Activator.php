@@ -49,14 +49,14 @@ class Activator {
 		// Check WordPress version
 		if ( version_compare( $wp_version, '5.0', '<' ) ) {
 			throw new \Exception(
-				__( 'El Plugin TTS de WordPress requiere WordPress 5.0 o superior.', 'tts-sesolibre' )
+				__( 'TTS SesoLibre requires WordPress 5.0 or later.', 'tts-sesolibre' )
 			);
 		}
 
 		// Check PHP version
 		if ( version_compare( PHP_VERSION, '7.4', '<' ) ) {
 			throw new \Exception(
-				__( 'El Plugin TTS de WordPress requiere PHP 7.4 o superior.', 'tts-sesolibre' )
+				__( 'TTS SesoLibre requires PHP 7.4 or later.', 'tts-sesolibre' )
 			);
 		}
 
@@ -67,7 +67,7 @@ class Activator {
 				throw new \Exception(
 					sprintf(
 						/* translators: %s: PHP extension name */
-						__( 'El Plugin TTS de WordPress requiere la extensión %s de PHP.', 'tts-sesolibre' ),
+						__( 'TTS SesoLibre requires the %s PHP extension.', 'tts-sesolibre' ),
 						$extension
 					)
 				);
@@ -78,7 +78,7 @@ class Activator {
 		$upload_dir = wp_upload_dir();
 		if ( ! wp_is_writable( $upload_dir['basedir'] ) ) {
 			throw new \Exception(
-				__( 'El Plugin TTS de WordPress requiere permisos de escritura en el directorio de subidas.', 'tts-sesolibre' )
+				__( 'TTS SesoLibre requires write permission on the uploads directory.', 'tts-sesolibre' )
 			);
 		}
 	}
@@ -353,10 +353,10 @@ class Activator {
 		$admin_email = get_option( 'admin_email' );
 
 		if ( $admin_email ) {
-			$subject = __( 'Plugin TTS de WordPress Activado', 'tts-sesolibre' );
+			$subject = __( 'TTS SesoLibre Activated', 'tts-sesolibre' );
 			$message = sprintf(
 				/* translators: %s: site name */
-				__( 'El Plugin TTS de WordPress ha sido activado exitosamente en %s.', 'tts-sesolibre' ),
+				__( 'TTS SesoLibre has been activated successfully on %s.', 'tts-sesolibre' ),
 				get_bloginfo( 'name' )
 			);
 

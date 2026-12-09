@@ -625,29 +625,29 @@ class ConfigurationManager {
 		switch ( $provider ) {
 			case 'azure_tts':
 				if ( empty( $config['subscription_key'] ) ) {
-					$errors[] = __( 'La clave API es requerida', 'tts-sesolibre' );
+					$errors[] = __( 'The API key is required', 'tts-sesolibre' );
 				}
 				if ( empty( $config['region'] ) ) {
-					$errors[] = __( 'La región es requerida', 'tts-sesolibre' );
+					$errors[] = __( 'The region is required', 'tts-sesolibre' );
 				}
 				break;
 
 			case 'google':
 				if ( empty( $config['credentials_path'] ) ) {
-					$errors[] = __( 'Las credenciales de cuenta de servicio son requeridas', 'tts-sesolibre' );
+					$errors[] = __( 'The service-account credentials are required', 'tts-sesolibre' );
 				}
 				break;
 
 			case 'amazon_polly':
 				if ( empty( $config['access_key'] ) || empty( $config['secret_key'] ) ) {
-					$errors[] = __( 'La clave de acceso y clave secreta de AWS son requeridas', 'tts-sesolibre' );
+					$errors[] = __( 'The AWS access key and secret key are required', 'tts-sesolibre' );
 				}
 				break;
 
 			case 'elevenlabs':
 			case 'cartesia':
 				if ( empty( $config['api_key'] ) ) {
-					$errors[] = __( 'La clave API es requerida', 'tts-sesolibre' );
+					$errors[] = __( 'The API key is required', 'tts-sesolibre' );
 				}
 				break;
 		}
@@ -667,14 +667,14 @@ class ConfigurationManager {
 		if ( isset( $defaults['voice_speed'] ) ) {
 			$speed = floatval( $defaults['voice_speed'] );
 			if ( $speed < 0.25 || $speed > 4.0 ) {
-				$errors[] = __( 'La velocidad de voz debe estar entre 0.25 y 4.0', 'tts-sesolibre' );
+				$errors[] = __( 'The voice speed must be between 0.25 and 4.0', 'tts-sesolibre' );
 			}
 		}
 
 		if ( isset( $defaults['voice_pitch'] ) ) {
 			$pitch = intval( $defaults['voice_pitch'] );
 			if ( $pitch < -20 || $pitch > 20 ) {
-				$errors[] = __( 'El tono de voz debe estar entre -20 y 20', 'tts-sesolibre' );
+				$errors[] = __( 'The voice pitch must be between -20 and 20', 'tts-sesolibre' );
 			}
 		}
 

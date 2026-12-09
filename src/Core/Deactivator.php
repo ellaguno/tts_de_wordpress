@@ -237,10 +237,10 @@ class Deactivator {
 		$admin_email = get_option( 'admin_email' );
 
 		if ( $admin_email ) {
-			$subject = __( 'Plugin TTS de WordPress Desactivado', 'tts-sesolibre' );
+			$subject = __( 'TTS SesoLibre Deactivated', 'tts-sesolibre' );
 			$message = sprintf(
 				/* translators: 1: site name, 2: date/time of deactivation */
-				__( 'El Plugin TTS de WordPress ha sido desactivado en %1$s el %2$s.', 'tts-sesolibre' ),
+				__( 'TTS SesoLibre has been deactivated on %1$s on %2$s.', 'tts-sesolibre' ),
 				get_bloginfo( 'name' ),
 				current_time( 'mysql' )
 			);

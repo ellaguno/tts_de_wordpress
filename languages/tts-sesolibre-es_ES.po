@@ -2,7 +2,7 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: TTS SesoLibre 2.2.0\n"
+"Project-Id-Version: TTS SesoLibre 2.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ellaguno/tts_de_wordpress/issues\n"
 "POT-Creation-Date: 2026-12-08T00:00:00+00:00\n"
 "PO-Revision-Date: 2026-12-08 00:00+0000\n"
@@ -15,1505 +15,1625 @@ msgstr ""
 "X-Domain: tts-sesolibre\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/Admin/AdminInterface.php:78 src/Admin/AdminInterface.php:79
-msgid "Configuración TTS"
+#. Plugin Name of the plugin
+msgid "TTS SesoLibre"
 msgstr ""
+
+#. Description of the plugin
+msgid "Convert your posts to audio with multiple TTS providers (OpenAI, Google, Azure, Amazon Polly, ElevenLabs, Cartesia), in English or Spanish."
+msgstr "Convierte tus entradas en audio con varios proveedores TTS (OpenAI, Google, Azure, Amazon Polly, ElevenLabs, Cartesia), en español o inglés."
+
+#: src/Admin/AdminInterface.php:78 src/Admin/AdminInterface.php:79
+#: templates/admin/meta-box.php:73
+msgid "TTS Settings"
+msgstr "Configuración TTS"
 
 #: src/Admin/AdminInterface.php:86 src/Admin/AdminInterface.php:87
-#: src/Admin/AdminInterface.php:1111
-msgid "Herramientas TTS"
-msgstr ""
+#: src/Admin/AdminInterface.php:1158
+msgid "TTS Tools"
+msgstr "Herramientas TTS"
 
-#: src/Admin/AdminInterface.php:105 src/Admin/AdminInterface.php:433
-msgid "Proveedores TTS"
-msgstr ""
+#: src/Admin/AdminInterface.php:105 src/Admin/AdminInterface.php:480
+msgid "TTS Providers"
+msgstr "Proveedores TTS"
 
 #: src/Admin/AdminInterface.php:113
-msgid "Clave API de OpenAI"
-msgstr ""
+msgid "OpenAI API Key"
+msgstr "Clave API de OpenAI"
 
 #: src/Admin/AdminInterface.php:121
-msgid "Clave API de ElevenLabs"
-msgstr ""
+msgid "ElevenLabs API Key"
+msgstr "Clave API de ElevenLabs"
 
 #: src/Admin/AdminInterface.php:129
-msgid "Credenciales de Google Cloud"
-msgstr ""
+msgid "Google Cloud Credentials"
+msgstr "Credenciales de Google Cloud"
 
 #: src/Admin/AdminInterface.php:138
-msgid "Voz Predeterminada de Google"
-msgstr ""
+msgid "Google Default Voice"
+msgstr "Voz Predeterminada de Google"
 
 #: src/Admin/AdminInterface.php:147
-msgid "Voz Predeterminada de OpenAI"
-msgstr ""
+msgid "OpenAI Default Voice"
+msgstr "Voz Predeterminada de OpenAI"
 
 #: src/Admin/AdminInterface.php:156
-msgid "Voz Predeterminada de ElevenLabs"
-msgstr ""
+msgid "ElevenLabs Default Voice"
+msgstr "Voz Predeterminada de ElevenLabs"
 
 #: src/Admin/AdminInterface.php:165
-msgid "Clave de Acceso de Amazon Polly"
-msgstr ""
+msgid "Amazon Polly Access Key"
+msgstr "Clave de Acceso de Amazon Polly"
 
 #: src/Admin/AdminInterface.php:173
-msgid "Clave Secreta de Amazon Polly"
-msgstr ""
+msgid "Amazon Polly Secret Key"
+msgstr "Clave Secreta de Amazon Polly"
 
 #: src/Admin/AdminInterface.php:181
-msgid "Región de Amazon Polly"
-msgstr ""
+msgid "Amazon Polly Region"
+msgstr "Región de Amazon Polly"
 
 #: src/Admin/AdminInterface.php:189
-msgid "Voz Predeterminada de Amazon Polly"
-msgstr ""
+msgid "Amazon Polly Default Voice"
+msgstr "Voz Predeterminada de Amazon Polly"
 
-#: src/Admin/AdminInterface.php:197 src/Admin/AdminInterface.php:1343
-msgid "Proveedor Predeterminado"
-msgstr ""
+#: src/Admin/AdminInterface.php:197 src/Admin/AdminInterface.php:1390
+msgid "Default Provider"
+msgstr "Proveedor Predeterminado"
 
-#: src/Admin/AdminInterface.php:206 src/Admin/AdminInterface.php:527
-msgid "Configuración de Almacenamiento"
-msgstr ""
+#: src/Admin/AdminInterface.php:206 src/Admin/AdminInterface.php:574
+msgid "Storage Settings"
+msgstr "Configuración de Almacenamiento"
 
-#: src/Admin/AdminInterface.php:214 src/Admin/AdminInterface.php:531
-#: src/Admin/AdminInterface.php:535
-msgid "Proveedor de Almacenamiento"
-msgstr ""
+#: src/Admin/AdminInterface.php:214 src/Admin/AdminInterface.php:578
+#: src/Admin/AdminInterface.php:582
+msgid "Storage Provider"
+msgstr "Proveedor de Almacenamiento"
 
 #: src/Admin/AdminInterface.php:222
-msgid "Duración de Caché (horas)"
-msgstr ""
+msgid "Cache Duration (hours)"
+msgstr "Duración de Caché (horas)"
 
 #: src/Admin/AdminInterface.php:230
-msgid "Tamaño Máximo de Caché (MB)"
-msgstr ""
+msgid "Maximum Cache Size (MB)"
+msgstr "Tamaño Máximo de Caché (MB)"
 
 #: src/Admin/AdminInterface.php:239
-msgid "Token API de Buzzsprout"
-msgstr ""
+msgid "Buzzsprout API Token"
+msgstr "Token API de Buzzsprout"
 
 #: src/Admin/AdminInterface.php:247
-msgid "ID de Podcast de Buzzsprout"
-msgstr ""
+msgid "Buzzsprout Podcast ID"
+msgstr "ID de Podcast de Buzzsprout"
 
 #: src/Admin/AdminInterface.php:256
-msgid "Clave de Suscripción de Azure TTS"
-msgstr ""
+msgid "Azure TTS Subscription Key"
+msgstr "Clave de Suscripción de Azure TTS"
 
 #: src/Admin/AdminInterface.php:264
-msgid "Región de Azure TTS"
-msgstr ""
+msgid "Azure TTS Region"
+msgstr "Región de Azure TTS"
 
 #: src/Admin/AdminInterface.php:272
-msgid "Voz Predeterminada de Azure TTS"
-msgstr ""
+msgid "Azure TTS Default Voice"
+msgstr "Voz Predeterminada de Azure TTS"
 
-#: src/Admin/AdminInterface.php:281 src/Admin/AdminInterface.php:435
-msgid "Recursos de Audio"
-msgstr ""
+#: src/Admin/AdminInterface.php:281 src/Admin/AdminInterface.php:482
+#: templates/admin/meta-box.php:126
+msgid "Audio Assets"
+msgstr "Recursos de audio"
 
-#: src/Admin/AdminInterface.php:288 src/Admin/AdminInterface.php:2743
-msgid "Audio de Introducción Predeterminado"
-msgstr ""
+#: src/Admin/AdminInterface.php:288 src/Admin/AdminInterface.php:2790
+msgid "Default Intro Audio"
+msgstr "Audio de Introducción Predeterminado"
 
-#: src/Admin/AdminInterface.php:296 src/Admin/AdminInterface.php:2759
-msgid "Audio de Cierre Predeterminado"
-msgstr ""
+#: src/Admin/AdminInterface.php:296 src/Admin/AdminInterface.php:2806
+msgid "Default Outro Audio"
+msgstr "Audio de Cierre Predeterminado"
 
-#: src/Admin/AdminInterface.php:358 src/Core/Plugin.php:984
-msgid "Seleccionar Archivo de Audio"
-msgstr ""
+#. translators: %d: post ID
+#: src/Admin/AdminInterface.php:361
+#, php-format
+msgid "TTS audio generated for post #%d"
+msgstr "Audio TTS generado para la entrada #%d"
 
-#: src/Admin/AdminInterface.php:359 src/Core/Plugin.php:985
-msgid "Usar este audio"
-msgstr ""
+#: src/Admin/AdminInterface.php:362
+msgid "Completed"
+msgstr "Completado"
 
-#: src/Admin/AdminInterface.php:368 src/Admin/AdminInterface.php:1089
-msgid "No tienes permisos suficientes para acceder a esta página."
-msgstr ""
+#: src/Admin/AdminInterface.php:363
+msgid "Connecting to the provider…"
+msgstr "Conectando con el proveedor…"
 
-#: src/Admin/AdminInterface.php:384
-msgid "Configuración de TTS SesoLibre"
-msgstr ""
+#: src/Admin/AdminInterface.php:364 src/Admin/AdminInterface.php:1518
+#: src/Admin/AdminInterface.php:1593 src/Admin/AdminInterface.php:1859
+msgid "Connection error"
+msgstr "Error de conexión"
 
-#: src/Admin/AdminInterface.php:432
-msgid "Predeterminados"
-msgstr ""
+#: src/Admin/AdminInterface.php:365 src/Admin/AdminInterface.php:1694
+msgid "Connection error while extracting content"
+msgstr "Error de conexión al extraer contenido"
 
-#: src/Admin/AdminInterface.php:434
-msgid "Almacenamiento"
-msgstr ""
+#: src/Admin/AdminInterface.php:366 src/Admin/AdminInterface.php:1808
+msgid "Connection error while generating audio"
+msgstr "Error de conexión al generar audio"
 
-#: src/Admin/AdminInterface.php:436
-msgid "Reproductor"
-msgstr ""
+#: src/Admin/AdminInterface.php:367 src/Admin/AdminInterface.php:1764
+msgid "Connection error while saving text"
+msgstr "Error de conexión al guardar texto"
 
-#: src/Admin/AdminInterface.php:437
-msgid "Auto-Generación"
-msgstr ""
+#: src/Admin/AdminInterface.php:368
+msgid "Details:"
+msgstr "Detalles:"
 
-#: src/Admin/AdminInterface.php:455
-msgid "Configuración Predeterminada"
-msgstr ""
+#: src/Admin/AdminInterface.php:369
+msgid "Please enter some text to generate audio."
+msgstr "Escribe algún texto para generar el audio."
 
-#: src/Admin/AdminInterface.php:456
-msgid "Configura el proveedor TTS predeterminado y la configuración general."
-msgstr ""
+#: src/Admin/AdminInterface.php:370 src/Admin/AdminInterface.php:1613
+msgid "Please enter some text to generate"
+msgstr "Por favor ingresa algún texto para generar"
 
-#: src/Admin/AdminInterface.php:462
-msgid "Proveedor TTS Predeterminado"
-msgstr ""
+#: src/Admin/AdminInterface.php:371 src/Admin/AdminInterface.php:1670
+msgid "Please enter a valid post ID"
+msgstr "Por favor ingresa un ID de post válido"
 
-#: src/Admin/AdminInterface.php:465
-msgid ""
-"Selecciona el proveedor TTS predeterminado a utilizar cuando no se elige un "
-"proveedor específico para una entrada."
-msgstr ""
+#: src/Admin/AdminInterface.php:372 src/Admin/AdminInterface.php:1690
+msgid "Error extracting content"
+msgstr "Error al extraer contenido"
 
-#: src/Admin/AdminInterface.php:471
-msgid "Duración de Caché"
-msgstr ""
+#: src/Admin/AdminInterface.php:373 src/Admin/AdminInterface.php:1804
+msgid "Error generating audio"
+msgstr "Error al generar audio"
 
-#: src/Admin/AdminInterface.php:474
-msgid ""
-"Cuánto tiempo mantener los archivos de audio generados en caché (en horas)."
-msgstr ""
+#: src/Admin/AdminInterface.php:374 src/Admin/AdminInterface.php:1511
+#: src/Admin/AdminInterface.php:1587 src/Admin/AdminInterface.php:1855
+#: templates/admin/meta-box.php:730 templates/admin/meta-box.php:734
+#: templates/admin/meta-box.php:789 templates/admin/meta-box.php:793
+msgid "Error loading voices"
+msgstr "Error al cargar las voces"
+
+#: src/Admin/AdminInterface.php:375
+msgid "Error:"
+msgstr "Error:"
+
+#: src/Admin/AdminInterface.php:376 src/Admin/AdminInterface.php:1760
+msgid "Error saving text"
+msgstr "Error al guardar texto"
+
+#: src/Admin/AdminInterface.php:377 src/Admin/AdminInterface.php:1289
+msgid "Extract Content"
+msgstr "Extraer Contenido"
+
+#: src/Admin/AdminInterface.php:378 src/Admin/AdminInterface.php:1676
+msgid "Extracting…"
+msgstr "Extrayendo..."
+
+#: src/Admin/AdminInterface.php:379
+msgid "Please fill in all fields"
+msgstr "Por favor completa todos los campos"
+
+#: src/Admin/AdminInterface.php:380 src/Admin/AdminInterface.php:1254
+#: src/Admin/AdminInterface.php:1353
+msgid "Generate Audio"
+msgstr "Generar Audio"
+
+#: src/Admin/AdminInterface.php:381 src/Admin/AdminInterface.php:1335
+msgid "Generate Audio from Edited Text"
+msgstr "Generar Audio con Texto Editado"
+
+#: src/Admin/AdminInterface.php:382 src/Admin/AdminInterface.php:1202
+msgid "Generate Preview"
+msgstr "Generar Vista Previa"
+
+#: src/Admin/AdminInterface.php:383
+msgid "Generate Test Audio"
+msgstr "Generar audio de prueba"
+
+#: src/Admin/AdminInterface.php:384 src/Admin/AdminInterface.php:1535
+#: src/Admin/AdminInterface.php:1791 src/Core/Plugin.php:273
+msgid "Generating…"
+msgstr "Generando…"
+
+#: src/Admin/AdminInterface.php:385 src/Admin/AdminInterface.php:1485
+#: src/Admin/AdminInterface.php:1562 src/Admin/AdminInterface.php:1734
+#: templates/admin/meta-box.php:709 templates/admin/meta-box.php:772
+msgid "Loading voices..."
+msgstr "Cargando voces..."
+
+#: src/Admin/AdminInterface.php:386 src/Admin/AdminInterface.php:1502
+#: src/Admin/AdminInterface.php:1579 src/Admin/AdminInterface.php:1851
+msgid "No voices available"
+msgstr "No hay voces disponibles"
+
+#: src/Admin/AdminInterface.php:387
+msgid "Post ID and text are required"
+msgstr "El ID de la entrada y el texto son obligatorios"
+
+#: src/Admin/AdminInterface.php:388 src/Admin/AdminInterface.php:1546
+#: src/Admin/AdminInterface.php:1549
+msgid "Preview failed"
+msgstr "Falla en la vista previa"
+
+#: src/Admin/AdminInterface.php:389
+msgid "Processing…"
+msgstr "Procesando…"
+
+#: src/Admin/AdminInterface.php:390
+msgid "Provider used:"
+msgstr "Proveedor usado:"
+
+#: src/Admin/AdminInterface.php:391 src/Admin/AdminInterface.php:1330
+msgid "Save Edited Text"
+msgstr "Guardar Texto Editado"
+
+#: src/Admin/AdminInterface.php:392 src/Admin/AdminInterface.php:1751
+#: src/Core/Plugin.php:272
+msgid "Saving…"
+msgstr "Guardando…"
+
+#: src/Admin/AdminInterface.php:393 src/Admin/AdminInterface.php:1188
+#: src/Admin/AdminInterface.php:1481
+msgid "Select a provider first"
+msgstr "Selecciona primero un proveedor"
+
+#: src/Admin/AdminInterface.php:394 src/Admin/AdminInterface.php:1348
+#: src/Admin/AdminInterface.php:1731
+msgid "Select Voice"
+msgstr "Seleccionar Voz"
+
+#: src/Admin/AdminInterface.php:395
+msgid "Sending request…"
+msgstr "Enviando solicitud…"
+
+#: src/Admin/AdminInterface.php:396
+msgid "Error saving settings:"
+msgstr "Error al guardar la configuración:"
+
+#: src/Admin/AdminInterface.php:397
+msgid "Test audio generated successfully:"
+msgstr "Audio de prueba generado correctamente:"
+
+#: src/Admin/AdminInterface.php:398
+msgid "Could not test the connection."
+msgstr "No se pudo probar la conexión."
+
+#: src/Admin/AdminInterface.php:399
+msgid "Testing…"
+msgstr "Probando…"
+
+#: src/Admin/AdminInterface.php:400
+msgid "Text saved successfully"
+msgstr "Texto guardado exitosamente"
+
+#: src/Admin/AdminInterface.php:401 src/Core/Plugin.php:279
+msgid "Unexpected error."
+msgstr "Error inesperado."
+
+#: src/Admin/AdminInterface.php:402 src/Admin/AdminInterface.php:1235
+#: src/Admin/AdminInterface.php:1494 src/Admin/AdminInterface.php:1559
+#: src/Admin/AdminInterface.php:1571 src/Admin/AdminInterface.php:1843
+#: templates/admin/meta-box.php:109 templates/admin/meta-box.php:723
+#: templates/admin/meta-box.php:768 templates/admin/meta-box.php:784
+msgid "Use default voice"
+msgstr "Usar la voz predeterminada"
+
+#: src/Admin/AdminInterface.php:403
+msgid "Could not reach WordPress"
+msgstr "Error de comunicación con WordPress"
+
+#: src/Admin/AdminInterface.php:405 src/Core/Plugin.php:984
+#: templates/admin/meta-box.php:931
+msgid "Select Audio File"
+msgstr "Seleccionar archivo de audio"
+
+#: src/Admin/AdminInterface.php:406 src/Core/Plugin.php:985
+#: templates/admin/meta-box.php:933
+msgid "Use this audio"
+msgstr "Usar este audio"
+
+#: src/Admin/AdminInterface.php:415 src/Admin/AdminInterface.php:1136
+msgid "You do not have sufficient permissions to access this page."
+msgstr "No tienes permisos suficientes para acceder a esta página."
+
+#: src/Admin/AdminInterface.php:431
+msgid "TTS SesoLibre Settings"
+msgstr "Configuración de TTS SesoLibre"
 
 #: src/Admin/AdminInterface.php:479
-msgid "Tamaño Máximo de Caché"
-msgstr ""
+msgid "Defaults"
+msgstr "Predeterminados"
 
-#: src/Admin/AdminInterface.php:482
-msgid "Tamaño máximo de caché en megabytes."
-msgstr ""
+#: src/Admin/AdminInterface.php:481
+msgid "Storage"
+msgstr "Almacenamiento"
 
-#: src/Admin/AdminInterface.php:489
-msgid "Elementos excluidos de la lectura"
-msgstr ""
+#: src/Admin/AdminInterface.php:483
+msgid "Player"
+msgstr "Reproductor"
 
-#: src/Admin/AdminInterface.php:492
+#: src/Admin/AdminInterface.php:484
+msgid "Auto-Generation"
+msgstr "Auto-Generación"
+
+#: src/Admin/AdminInterface.php:502
+msgid "Default Settings"
+msgstr "Configuración Predeterminada"
+
+#: src/Admin/AdminInterface.php:503
+msgid "Set the default TTS provider and general settings."
+msgstr "Configura el proveedor TTS predeterminado y la configuración general."
+
+#: src/Admin/AdminInterface.php:509
+msgid "Default TTS Provider"
+msgstr "Proveedor TTS Predeterminado"
+
+#: src/Admin/AdminInterface.php:512
 msgid ""
-"Selectores CSS separados por comas (.clase o #id). Los elementos que "
-"coincidan se eliminan del texto antes de generar el audio (ej. bloques de "
-"referencias numeradas). Los elementos con aria-hidden=\"true\" siempre se "
-"excluyen."
-msgstr ""
+"Select the TTS provider to use when no specific provider is chosen for a "
+"post."
+msgstr "Selecciona el proveedor TTS predeterminado a utilizar cuando no se elige un proveedor específico para una entrada."
 
-#: src/Admin/AdminInterface.php:505
-msgid "Configuración de Proveedores TTS"
-msgstr ""
+#: src/Admin/AdminInterface.php:518
+msgid "Cache Duration"
+msgstr "Duración de Caché"
 
-#: src/Admin/AdminInterface.php:506
-msgid "Configura tus proveedores TTS con claves API y voces predeterminadas."
-msgstr ""
+#: src/Admin/AdminInterface.php:521
+msgid "How long to keep generated audio files in the cache (in hours)."
+msgstr "Cuánto tiempo mantener los archivos de audio generados en caché (en horas)."
 
-#: src/Admin/AdminInterface.php:511
+#: src/Admin/AdminInterface.php:526
+msgid "Maximum Cache Size"
+msgstr "Tamaño Máximo de Caché"
+
+#: src/Admin/AdminInterface.php:529
+msgid "Maximum cache size in megabytes."
+msgstr "Tamaño máximo de caché en megabytes."
+
+#: src/Admin/AdminInterface.php:536
+msgid "Elements excluded from reading"
+msgstr "Elementos excluidos de la lectura"
+
+#: src/Admin/AdminInterface.php:539
+msgid ""
+"Comma-separated CSS selectors (.class or #id). Matching elements are removed "
+"from the text before generating the audio (e.g. numbered reference blocks). "
+"Elements with aria-hidden=\"true\" are always excluded."
+msgstr "Selectores CSS separados por comas (.clase o #id). Los elementos que coincidan se eliminan del texto antes de generar el audio (ej. bloques de referencias numeradas). Los elementos con aria-hidden=\"true\" siempre se excluyen."
+
+#: src/Admin/AdminInterface.php:552
+msgid "TTS Provider Settings"
+msgstr "Configuración de Proveedores TTS"
+
+#: src/Admin/AdminInterface.php:553
+msgid "Configure your TTS providers with API keys and default voices."
+msgstr "Configura tus proveedores TTS con claves API y voces predeterminadas."
+
+#: src/Admin/AdminInterface.php:558
 msgid "Google Cloud TTS"
 msgstr ""
 
-#: src/Admin/AdminInterface.php:512
+#: src/Admin/AdminInterface.php:559
 msgid "OpenAI TTS"
 msgstr ""
 
-#: src/Admin/AdminInterface.php:513
+#: src/Admin/AdminInterface.php:560
 msgid "ElevenLabs"
 msgstr ""
 
-#: src/Admin/AdminInterface.php:514
+#: src/Admin/AdminInterface.php:561
 msgid "Cartesia"
 msgstr ""
 
-#: src/Admin/AdminInterface.php:515
+#: src/Admin/AdminInterface.php:562
 msgid "Microsoft Azure TTS"
 msgstr ""
 
-#: src/Admin/AdminInterface.php:516
+#: src/Admin/AdminInterface.php:563
 msgid "Amazon Polly"
 msgstr ""
 
-#: src/Admin/AdminInterface.php:528
-msgid "Configura dónde y cómo se almacenan los archivos de audio."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:538
-msgid "Elige dónde almacenar los archivos de audio generados."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:547
-msgid "Configuración de Buzzsprout"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:551
-msgid "Habilitar Buzzsprout"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:554
-msgid "Habilita el almacenamiento en Buzzsprout."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:559
-msgid "Token API"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:562
-msgid "Tu token API de Buzzsprout para subir archivos de audio."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:567
-msgid "ID de Podcast"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:570
-msgid "Tu ID de podcast de Buzzsprout."
-msgstr ""
-
 #: src/Admin/AdminInterface.php:575
-msgid "Auto-publicar episodios"
-msgstr ""
+msgid "Configure where and how audio files are stored."
+msgstr "Configura dónde y cómo se almacenan los archivos de audio."
 
-#: src/Admin/AdminInterface.php:578
-msgid "Publica automáticamente los episodios en BuzzSprout."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:583
-msgid "Mantener episodios privados"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:586
-msgid "Los episodios se mantendrán privados en lugar de públicos."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:591
-msgid "Tags por defecto"
-msgstr ""
+#: src/Admin/AdminInterface.php:585
+msgid "Choose where to store generated audio files."
+msgstr "Elige dónde almacenar los archivos de audio generados."
 
 #: src/Admin/AdminInterface.php:594
-msgid "Tags que se agregarán a todos los episodios (separados por comas)."
-msgstr ""
+msgid "Buzzsprout Settings"
+msgstr "Configuración de Buzzsprout"
 
-#: src/Admin/AdminInterface.php:599
-msgid "Incluir enlace al artículo"
-msgstr ""
+#: src/Admin/AdminInterface.php:598
+msgid "Enable Buzzsprout"
+msgstr "Habilitar Buzzsprout"
 
-#: src/Admin/AdminInterface.php:602
-msgid "Incluye un enlace al artículo original en la descripción del episodio."
-msgstr ""
+#: src/Admin/AdminInterface.php:601
+msgid "Enables storage on Buzzsprout."
+msgstr "Habilita el almacenamiento en Buzzsprout."
 
-#: src/Admin/AdminInterface.php:611
-msgid "Configuración de Amazon S3"
-msgstr ""
+#: src/Admin/AdminInterface.php:606
+msgid "API Token"
+msgstr "Token API"
 
-#: src/Admin/AdminInterface.php:615
-msgid "Habilitar Amazon S3"
-msgstr ""
+#: src/Admin/AdminInterface.php:609
+msgid "Your Buzzsprout API token for uploading audio files."
+msgstr "Tu token API de Buzzsprout para subir archivos de audio."
 
-#: src/Admin/AdminInterface.php:618
-msgid "Habilita el almacenamiento en Amazon S3."
-msgstr ""
+#: src/Admin/AdminInterface.php:614
+msgid "Podcast ID"
+msgstr "ID de Podcast"
 
-#: src/Admin/AdminInterface.php:623
+#: src/Admin/AdminInterface.php:617
+msgid "Your Buzzsprout podcast ID."
+msgstr "Tu ID de podcast de Buzzsprout."
+
+#: src/Admin/AdminInterface.php:622
+msgid "Auto-publish episodes"
+msgstr "Auto-publicar episodios"
+
+#: src/Admin/AdminInterface.php:625
+msgid "Automatically publish episodes on Buzzsprout."
+msgstr "Publica automáticamente los episodios en BuzzSprout."
+
+#: src/Admin/AdminInterface.php:630
+msgid "Keep episodes private"
+msgstr "Mantener episodios privados"
+
+#: src/Admin/AdminInterface.php:633
+msgid "Episodes will be kept private instead of public."
+msgstr "Los episodios se mantendrán privados en lugar de públicos."
+
+#: src/Admin/AdminInterface.php:638
+msgid "Default tags"
+msgstr "Tags por defecto"
+
+#: src/Admin/AdminInterface.php:641
+msgid "Tags added to every episode (comma-separated)."
+msgstr "Tags que se agregarán a todos los episodios (separados por comas)."
+
+#: src/Admin/AdminInterface.php:646
+msgid "Include link to the post"
+msgstr "Incluir enlace al artículo"
+
+#: src/Admin/AdminInterface.php:649
+msgid "Includes a link to the original post in the episode description."
+msgstr "Incluye un enlace al artículo original en la descripción del episodio."
+
+#: src/Admin/AdminInterface.php:658
+msgid "Amazon S3 Settings"
+msgstr "Configuración de Amazon S3"
+
+#: src/Admin/AdminInterface.php:662
+msgid "Enable Amazon S3"
+msgstr "Habilitar Amazon S3"
+
+#: src/Admin/AdminInterface.php:665
+msgid "Enables storage on Amazon S3."
+msgstr "Habilita el almacenamiento en Amazon S3."
+
+#: src/Admin/AdminInterface.php:670 src/Admin/AdminInterface.php:1105
 msgid "Access Key"
-msgstr ""
+msgstr "Clave de Acceso"
 
-#: src/Admin/AdminInterface.php:626
-msgid "Tu AWS Access Key ID."
-msgstr ""
+#: src/Admin/AdminInterface.php:673
+msgid "Your AWS Access Key ID."
+msgstr "Tu AWS Access Key ID."
 
-#: src/Admin/AdminInterface.php:631
+#: src/Admin/AdminInterface.php:678 src/Admin/AdminInterface.php:1111
 msgid "Secret Key"
-msgstr ""
+msgstr "Clave Secreta"
 
-#: src/Admin/AdminInterface.php:634
-msgid "Tu AWS Secret Access Key."
-msgstr ""
+#: src/Admin/AdminInterface.php:681
+msgid "Your AWS Secret Access Key."
+msgstr "Tu AWS Secret Access Key."
 
-#: src/Admin/AdminInterface.php:639
+#: src/Admin/AdminInterface.php:686
 msgid "Bucket"
 msgstr ""
 
-#: src/Admin/AdminInterface.php:642
-msgid "Nombre del bucket de S3."
-msgstr ""
+#: src/Admin/AdminInterface.php:689
+msgid "S3 bucket name."
+msgstr "Nombre del bucket de S3."
 
-#: src/Admin/AdminInterface.php:647 src/Admin/AdminInterface.php:1038
-#: src/Admin/AdminInterface.php:1070
-msgid "Región"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:650
-msgid "Región de AWS (ej: us-east-1)."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:659
-msgid "Configuración de Google Cloud Storage"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:663
-msgid "Habilitar Google Cloud Storage"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:665
-msgid ""
-"Google Cloud Storage no está implementado aún. Usa Local Storage o "
-"BuzzSprout."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:711
-msgid "Probar conexión"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:714
-msgid "Guarda las credenciales para poder probar la conexión."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:972
-msgid "Ruta de Credenciales"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:978 src/Admin/AdminInterface.php:998
-#: src/Admin/AdminInterface.php:1018 src/Admin/AdminInterface.php:1044
-#: src/Admin/AdminInterface.php:1076 src/Admin/AdminInterface.php:1909
-msgid "Voz Predeterminada"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:992 src/Admin/AdminInterface.php:1012
-#: src/Admin/AdminInterface.php:1888
-msgid "Clave API"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1032
-msgid "Clave de Suscripción"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1058
-msgid "Clave de Acceso"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1064
-msgid "Clave Secreta"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1116
-msgid "Advertencia:"
-msgstr ""
-
+#: src/Admin/AdminInterface.php:694 src/Admin/AdminInterface.php:1085
 #: src/Admin/AdminInterface.php:1117
+msgid "Region"
+msgstr "Región"
+
+#: src/Admin/AdminInterface.php:697
+msgid "AWS region (e.g. us-east-1)."
+msgstr "Región de AWS (ej: us-east-1)."
+
+#: src/Admin/AdminInterface.php:706
+msgid "Google Cloud Storage Settings"
+msgstr "Configuración de Google Cloud Storage"
+
+#: src/Admin/AdminInterface.php:710
+msgid "Enable Google Cloud Storage"
+msgstr "Habilitar Google Cloud Storage"
+
+#: src/Admin/AdminInterface.php:712
 msgid ""
-"No hay proveedores TTS configurados y activos. Ve a Configuración TTS para "
-"configurar al menos un proveedor."
-msgstr ""
+"Google Cloud Storage is not implemented yet. Use local storage or Buzzsprout."
+msgstr "Google Cloud Storage no está implementado aún. Usa Local Storage o BuzzSprout."
 
-#: src/Admin/AdminInterface.php:1123
-msgid "Vista Previa de Voz"
-msgstr ""
+#: src/Admin/AdminInterface.php:758
+msgid "Test connection"
+msgstr "Probar conexión"
 
-#: src/Admin/AdminInterface.php:1124
-msgid "Prueba diferentes voces y proveedores antes de usarlos en tus entradas."
-msgstr ""
+#: src/Admin/AdminInterface.php:761
+msgid "Save the credentials to be able to test the connection."
+msgstr "Guarda las credenciales para poder probar la conexión."
 
-#: src/Admin/AdminInterface.php:1127 src/Admin/AdminInterface.php:1174
-msgid "Proveedor"
-msgstr ""
+#: src/Admin/AdminInterface.php:1019
+msgid "Credentials Path"
+msgstr "Ruta de Credenciales"
 
-#: src/Admin/AdminInterface.php:1130
-msgid "Selecciona un proveedor"
-msgstr ""
+#: src/Admin/AdminInterface.php:1025 src/Admin/AdminInterface.php:1045
+#: src/Admin/AdminInterface.php:1065 src/Admin/AdminInterface.php:1091
+#: src/Admin/AdminInterface.php:1123 src/Admin/AdminInterface.php:1956
+msgid "Default Voice"
+msgstr "Voz Predeterminada"
 
-#: src/Admin/AdminInterface.php:1138 src/Admin/AdminInterface.php:1185
-msgid "Voz"
-msgstr ""
+#: src/Admin/AdminInterface.php:1039 src/Admin/AdminInterface.php:1059
+#: src/Admin/AdminInterface.php:1935
+msgid "API Key"
+msgstr "Clave API"
 
-#: src/Admin/AdminInterface.php:1141 src/Admin/AdminInterface.php:1434
-msgid "Selecciona primero un proveedor"
-msgstr ""
+#: src/Admin/AdminInterface.php:1079
+msgid "Subscription Key"
+msgstr "Clave de Suscripción"
 
-#: src/Admin/AdminInterface.php:1146
-msgid "Texto de Muestra"
-msgstr ""
+#: src/Admin/AdminInterface.php:1163
+msgid "Warning:"
+msgstr "Advertencia:"
 
-#: src/Admin/AdminInterface.php:1148
-msgid "Ingresa texto para previsualizar..."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1155
-msgid "Generar Vista Previa"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1160 src/Admin/AdminInterface.php:1218
-#: src/Admin/AdminInterface.php:1323 src/Admin/AdminInterface.php:2799
-#: src/Admin/AdminInterface.php:2834 src/Admin/AdminInterface.php:2877
-msgid "Tu navegador no soporta el elemento de audio."
-msgstr ""
+#: src/Admin/AdminInterface.php:1164
+msgid ""
+"No TTS providers are configured and enabled. Go to TTS Settings to configure "
+"at least one provider."
+msgstr "No hay proveedores TTS configurados y activos. Ve a Configuración TTS para configurar al menos un proveedor."
 
 #: src/Admin/AdminInterface.php:1170
-msgid "Generador de Texto Personalizado"
-msgstr ""
+msgid "Voice Preview"
+msgstr "Vista Previa de Voz"
 
 #: src/Admin/AdminInterface.php:1171
-msgid ""
-"Genera audio desde texto personalizado con opciones de configuración "
-"detalladas."
-msgstr ""
+msgid "Try different voices and providers before using them in your posts."
+msgstr "Prueba diferentes voces y proveedores antes de usarlos en tus entradas."
+
+#: src/Admin/AdminInterface.php:1174 src/Admin/AdminInterface.php:1221
+msgid "Provider"
+msgstr "Proveedor"
 
 #: src/Admin/AdminInterface.php:1177
-msgid "Usar proveedor predeterminado"
-msgstr ""
+msgid "Select a provider"
+msgstr "Selecciona un proveedor"
 
-#: src/Admin/AdminInterface.php:1188 src/Admin/AdminInterface.php:1447
-#: src/Admin/AdminInterface.php:1512 src/Admin/AdminInterface.php:1524
-#: src/Admin/AdminInterface.php:1796
-msgid "Usar voz predeterminada"
-msgstr ""
+#: src/Admin/AdminInterface.php:1185 src/Admin/AdminInterface.php:1232
+#: templates/admin/meta-box.php:105 templates/frontend/tts-player.php:177
+msgid "Voice"
+msgstr "Voz"
 
 #: src/Admin/AdminInterface.php:1193
-msgid "Texto Personalizado"
-msgstr ""
+msgid "Sample Text"
+msgstr "Texto de Muestra"
 
 #: src/Admin/AdminInterface.php:1195
-msgid "Ingresa tu texto personalizado aquí..."
-msgstr ""
+msgid "Enter text to preview…"
+msgstr "Ingresa texto para previsualizar..."
 
-#: src/Admin/AdminInterface.php:1197 src/Admin/AdminInterface.php:1266
-msgid "caracteres"
-msgstr ""
+#: src/Admin/AdminInterface.php:1207 src/Admin/AdminInterface.php:1265
+#: src/Admin/AdminInterface.php:1370 src/Admin/AdminInterface.php:2846
+#: src/Admin/AdminInterface.php:2881 src/Admin/AdminInterface.php:2924
+#: templates/admin/meta-box.php:198 templates/admin/meta-box.php:317
+#: templates/admin/meta-box.php:952 templates/frontend/audio-player.php:72
+#: templates/frontend/minimal-player.php:202
+msgid "Your browser does not support the audio element."
+msgstr "Tu navegador no es compatible con el elemento de audio."
 
-#: src/Admin/AdminInterface.php:1199 src/Admin/AdminInterface.php:1270
-msgid "costo estimado"
-msgstr ""
+#: src/Admin/AdminInterface.php:1217
+msgid "Custom Text Generator"
+msgstr "Generador de Texto Personalizado"
 
-#: src/Admin/AdminInterface.php:1207 src/Admin/AdminInterface.php:1306
-msgid "Generar Audio"
-msgstr ""
+#: src/Admin/AdminInterface.php:1218
+msgid "Generate audio from custom text with detailed settings."
+msgstr "Genera audio desde texto personalizado con opciones de configuración detalladas."
 
-#: src/Admin/AdminInterface.php:1213
-msgid "Preparando..."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1221 src/Admin/AdminInterface.php:1326
-msgid "Descargar Audio"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1231
-msgid "Editor de Texto TTS"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1232
-msgid ""
-"Extrae y edita el contenido de un post antes de generar el audio TTS. Esto "
-"te permite limpiar el texto, eliminar elementos no deseados y hacer ajustes "
-"para mejorar la calidad del audio."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1238
-msgid "Seleccionar Post"
-msgstr ""
+#: src/Admin/AdminInterface.php:1224 templates/admin/meta-box.php:83
+msgid "Use default provider"
+msgstr "Usar el proveedor predeterminado"
 
 #: src/Admin/AdminInterface.php:1240
-msgid "ID del Post"
-msgstr ""
+msgid "Custom Text"
+msgstr "Texto Personalizado"
 
 #: src/Admin/AdminInterface.php:1242
-msgid "Extraer Contenido"
-msgstr ""
+msgid "Enter your custom text here…"
+msgstr "Ingresa tu texto personalizado aquí..."
 
-#: src/Admin/AdminInterface.php:1244
-msgid ""
-"Ingresa el ID del post del cual quieres extraer y editar el contenido para "
-"TTS."
-msgstr ""
+#: src/Admin/AdminInterface.php:1244 src/Admin/AdminInterface.php:1313
+#: src/Core/Plugin.php:258
+msgid "characters"
+msgstr "caracteres"
 
-#: src/Admin/AdminInterface.php:1250
-msgid "Texto para Editar"
-msgstr ""
+#: src/Admin/AdminInterface.php:1246 src/Admin/AdminInterface.php:1317
+msgid "estimated cost"
+msgstr "costo estimado"
 
-#: src/Admin/AdminInterface.php:1255
-msgid "Limpiar Texto"
-msgstr ""
+#: src/Admin/AdminInterface.php:1260
+msgid "Preparing…"
+msgstr "Preparando..."
 
-#: src/Admin/AdminInterface.php:1258
-msgid "Restaurar Original"
-msgstr ""
+#: src/Admin/AdminInterface.php:1268 src/Admin/AdminInterface.php:1373
+msgid "Download Audio"
+msgstr "Descargar Audio"
 
-#: src/Admin/AdminInterface.php:1264
-msgid "El contenido extraído del post aparecerá aquí para editar..."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1268
-msgid "palabras"
-msgstr ""
+#: src/Admin/AdminInterface.php:1278
+msgid "TTS Text Editor"
+msgstr "Editor de Texto TTS"
 
 #: src/Admin/AdminInterface.php:1279
-msgid "Acciones"
-msgstr ""
+msgid ""
+"Extract and edit a post's content before generating its TTS audio. This lets "
+"you clean up the text, remove unwanted elements and make adjustments to "
+"improve the audio quality."
+msgstr "Extrae y edita el contenido de un post antes de generar el audio TTS. Esto te permite limpiar el texto, eliminar elementos no deseados y hacer ajustes para mejorar la calidad del audio."
 
-#: src/Admin/AdminInterface.php:1283
-msgid "Guardar Texto Editado"
-msgstr ""
+#: src/Admin/AdminInterface.php:1285
+msgid "Select Post"
+msgstr "Seleccionar Post"
 
-#: src/Admin/AdminInterface.php:1288
-msgid "Generar Audio con Texto Editado"
-msgstr ""
+#: src/Admin/AdminInterface.php:1287
+msgid "Post ID"
+msgstr "ID del Post"
 
-#: src/Admin/AdminInterface.php:1293
-msgid "Seleccionar Proveedor"
-msgstr ""
+#: src/Admin/AdminInterface.php:1291
+msgid ""
+"Enter the ID of the post whose content you want to extract and edit for TTS."
+msgstr "Ingresa el ID del post del cual quieres extraer y editar el contenido para TTS."
 
-#: src/Admin/AdminInterface.php:1301 src/Admin/AdminInterface.php:1684
-msgid "Seleccionar Voz"
-msgstr ""
+#: src/Admin/AdminInterface.php:1297
+msgid "Text to Edit"
+msgstr "Texto para Editar"
 
-#: src/Admin/AdminInterface.php:1318
-msgid "Audio Generado"
-msgstr ""
+#: src/Admin/AdminInterface.php:1302
+msgid "Clean Text"
+msgstr "Limpiar Texto"
 
-#: src/Admin/AdminInterface.php:1337
-msgid "Estadísticas del Servicio"
-msgstr ""
+#: src/Admin/AdminInterface.php:1305
+msgid "Restore Original"
+msgstr "Restaurar Original"
 
-#: src/Admin/AdminInterface.php:1349
-msgid "Proveedores Configurados"
-msgstr ""
+#: src/Admin/AdminInterface.php:1311
+msgid "The content extracted from the post will appear here for editing…"
+msgstr "El contenido extraído del post aparecerá aquí para editar..."
 
-#: src/Admin/AdminInterface.php:1358
-msgid "Ninguno configurado"
-msgstr ""
+#: src/Admin/AdminInterface.php:1315 src/Core/Plugin.php:259
+msgid "words"
+msgstr "palabras"
 
-#: src/Admin/AdminInterface.php:1367
-msgid "Archivos en Caché"
-msgstr ""
+#: src/Admin/AdminInterface.php:1326
+msgid "Actions"
+msgstr "Acciones"
 
-#: src/Admin/AdminInterface.php:1372
-msgid "Tamaño del Caché"
-msgstr ""
+#: src/Admin/AdminInterface.php:1340
+msgid "Select Provider"
+msgstr "Seleccionar Proveedor"
 
-#: src/Admin/AdminInterface.php:1400
-msgid "Posts con Audio TTS"
-msgstr ""
+#: src/Admin/AdminInterface.php:1365
+msgid "Generated Audio"
+msgstr "Audio Generado"
 
-#: src/Admin/AdminInterface.php:1406
+#: src/Admin/AdminInterface.php:1384
+msgid "Service Statistics"
+msgstr "Estadísticas del Servicio"
+
+#: src/Admin/AdminInterface.php:1396
+msgid "Configured Providers"
+msgstr "Proveedores Configurados"
+
+#: src/Admin/AdminInterface.php:1405
+msgid "None configured"
+msgstr "Ninguno configurado"
+
+#: src/Admin/AdminInterface.php:1414
+msgid "Cached Files"
+msgstr "Archivos en Caché"
+
+#: src/Admin/AdminInterface.php:1419
+msgid "Cache Size"
+msgstr "Tamaño del Caché"
+
+#: src/Admin/AdminInterface.php:1447
+msgid "Posts with TTS Audio"
+msgstr "Posts con Audio TTS"
+
+#: src/Admin/AdminInterface.php:1453
 msgid "Round Robin"
 msgstr ""
 
-#: src/Admin/AdminInterface.php:1408
-msgid "Deshabilitado"
-msgstr ""
+#: src/Admin/AdminInterface.php:1455
+msgid "Disabled"
+msgstr "Deshabilitado"
 
-#: src/Admin/AdminInterface.php:1409
-msgid "Habilitado"
-msgstr ""
+#: src/Admin/AdminInterface.php:1456
+msgid "Enabled"
+msgstr "Habilitado"
 
-#: src/Admin/AdminInterface.php:1438 src/Admin/AdminInterface.php:1515
-#: src/Admin/AdminInterface.php:1687
-msgid "Cargando voces..."
-msgstr ""
+#: src/Admin/AdminInterface.php:1530
+msgid "Please enter some text to preview"
+msgstr "Por favor ingresa algún texto para previsualizar"
 
-#: src/Admin/AdminInterface.php:1455 src/Admin/AdminInterface.php:1532
-#: src/Admin/AdminInterface.php:1804
-msgid "No hay voces disponibles"
-msgstr ""
+#: src/Admin/AdminInterface.php:1645 src/Admin/AdminInterface.php:1654
+#: src/Admin/AdminInterface.php:2766 src/Admin/AdminInterface.php:2771
+msgid "Generation failed"
+msgstr "Falló la generación"
 
-#: src/Admin/AdminInterface.php:1464 src/Admin/AdminInterface.php:1540
-#: src/Admin/AdminInterface.php:1808
-msgid "Error al cargar voces"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1471 src/Admin/AdminInterface.php:1546
-#: src/Admin/AdminInterface.php:1812
-msgid "Error de conexión"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1483
-msgid "Por favor ingresa algún texto para previsualizar"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1488 src/Admin/AdminInterface.php:1744
-msgid "Generando..."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1499 src/Admin/AdminInterface.php:1502
-msgid "Falla en la vista previa"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1566
-msgid "Por favor ingresa algún texto para generar"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1598 src/Admin/AdminInterface.php:1607
-msgid "Falla en la generación"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1623
-msgid "Por favor ingresa un ID de post válido"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1629
-msgid "Extrayendo..."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1643
-msgid "Error al extraer contenido"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1647
-msgid "Error de conexión al extraer contenido"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1673
+#: src/Admin/AdminInterface.php:1720
 msgid ""
-"¿Estás seguro de que quieres restaurar el texto original? Se perderán todas "
-"las ediciones."
-msgstr ""
+"Are you sure you want to restore the original text? All edits will be lost."
+msgstr "¿Estás seguro de que quieres restaurar el texto original? Se perderán todas las ediciones."
 
-#: src/Admin/AdminInterface.php:1694 src/Admin/AdminInterface.php:1728
-msgid "Por favor extrae primero el contenido de un post"
-msgstr ""
+#: src/Admin/AdminInterface.php:1741 src/Admin/AdminInterface.php:1775
+msgid "Please extract a post's content first"
+msgstr "Por favor extrae primero el contenido de un post"
 
-#: src/Admin/AdminInterface.php:1699 src/Admin/AdminInterface.php:1735
-msgid "El texto no puede estar vacío"
-msgstr ""
+#: src/Admin/AdminInterface.php:1746 src/Admin/AdminInterface.php:1782
+msgid "The text cannot be empty"
+msgstr "El texto no puede estar vacío"
 
-#: src/Admin/AdminInterface.php:1704
-msgid "Guardando..."
-msgstr ""
+#: src/Admin/AdminInterface.php:1786
+msgid "Please select a provider"
+msgstr "Por favor selecciona un proveedor"
 
-#: src/Admin/AdminInterface.php:1713
-msgid "Error al guardar texto"
-msgstr ""
+#: src/Admin/AdminInterface.php:1891
+msgid "Configure your TTS providers below."
+msgstr "Configura tus proveedores TTS abajo."
 
-#: src/Admin/AdminInterface.php:1717
-msgid "Error de conexión al guardar texto"
-msgstr ""
+#: src/Admin/AdminInterface.php:1898
+msgid "Configure audio storage."
+msgstr "Configura la configuración de almacenamiento de audio."
 
-#: src/Admin/AdminInterface.php:1739
-msgid "Por favor selecciona un proveedor"
-msgstr ""
+#: src/Admin/AdminInterface.php:1913
+msgid "Enable OpenAI TTS"
+msgstr "Habilitar OpenAI TTS"
 
-#: src/Admin/AdminInterface.php:1757
-msgid "Error al generar audio"
-msgstr ""
+#: src/Admin/AdminInterface.php:1917
+msgid "Enter your OpenAI API key for TTS."
+msgstr "Ingresa tu clave API de OpenAI para servicios TTS."
 
-#: src/Admin/AdminInterface.php:1761
-msgid "Error de conexión al generar audio"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1844
-msgid "Configura tus proveedores TTS abajo."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1851
-msgid "Configura la configuración de almacenamiento de audio."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1866
-msgid "Habilitar OpenAI TTS"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1870
-msgid "Ingresa tu clave API de OpenAI para servicios TTS."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1893
-msgid "Habilitar Cartesia TTS"
-msgstr ""
+#: src/Admin/AdminInterface.php:1940
+msgid "Enable Cartesia TTS"
+msgstr "Habilitar Cartesia TTS"
 
 #. translators: %s: Cartesia dashboard URL
-#: src/Admin/AdminInterface.php:1900
+#: src/Admin/AdminInterface.php:1947
 #, php-format
 msgid ""
-"Clave API de Cartesia (empieza con <code>sk_car_</code>). Obtenla en <a "
+"Cartesia API key (starts with <code>sk_car_</code>). Get it at <a "
 "href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">play.cartesia.ai</"
 "a>."
-msgstr ""
+msgstr "Clave API de Cartesia (empieza con <code>sk_car_</code>). Obtenla en <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">play.cartesia.ai</a>."
 
-#: src/Admin/AdminInterface.php:1918
-msgid "— Primera voz disponible —"
-msgstr ""
+#: src/Admin/AdminInterface.php:1965
+msgid "— First available voice —"
+msgstr "— Primera voz disponible —"
 
-#: src/Admin/AdminInterface.php:1929
+#: src/Admin/AdminInterface.php:1976
 msgid ""
-"Voces en el idioma configurado. ★ = voces propias (clonadas) de tu cuenta. "
-"La lista se actualiza cada 12 horas."
-msgstr ""
+"Voices in the configured language. ★ = your account's own (cloned) voices. "
+"The list is refreshed every 12 hours."
+msgstr "Voces en el idioma configurado. ★ = voces propias (clonadas) de tu cuenta. La lista se actualiza cada 12 horas."
 
-#: src/Admin/AdminInterface.php:1932
+#: src/Admin/AdminInterface.php:1979
 msgid ""
-"ID de voz de Cartesia. Guarda primero la clave API para elegir de la lista "
-"de voces."
-msgstr ""
+"Cartesia voice ID. Save the API key first to choose from the voice list."
+msgstr "ID de voz de Cartesia. Guarda primero la clave API para elegir de la lista de voces."
 
-#: src/Admin/AdminInterface.php:1939
-msgid "Modelo"
-msgstr ""
+#: src/Admin/AdminInterface.php:1986
+msgid "Model"
+msgstr "Modelo"
 
-#: src/Admin/AdminInterface.php:1952
-msgid "Español (auto)"
-msgstr ""
+#: src/Admin/AdminInterface.php:1999
+msgid "Spanish (auto)"
+msgstr "Español (auto)"
 
-#: src/Admin/AdminInterface.php:1953
-msgid "Español (México)"
-msgstr ""
+#: src/Admin/AdminInterface.php:2000
+msgid "Spanish (Mexico)"
+msgstr "Español (México)"
 
-#: src/Admin/AdminInterface.php:1954
-msgid "Español (España)"
-msgstr ""
+#: src/Admin/AdminInterface.php:2001
+msgid "Spanish (Spain)"
+msgstr "Español (España)"
 
-#: src/Admin/AdminInterface.php:1955
-msgid "Español (EE. UU.)"
-msgstr ""
+#: src/Admin/AdminInterface.php:2002
+msgid "Spanish (US)"
+msgstr "Español (EE. UU.)"
 
-#: src/Admin/AdminInterface.php:1956
-msgid "Inglés"
-msgstr ""
+#: src/Admin/AdminInterface.php:2003 src/Core/Plugin.php:243
+msgid "English"
+msgstr "Inglés"
 
-#: src/Admin/AdminInterface.php:1958
-msgid "Idioma"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1970
-msgid "Velocidad"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1973
-msgid "Entre 0.6 y 1.5 (1.0 = normal)."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1992
-msgid "Habilitar ElevenLabs TTS"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:1996
-msgid "Ingresa tu clave API de ElevenLabs para servicios TTS."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2013
-msgid "Habilitar Google Cloud TTS"
-msgstr ""
+#: src/Admin/AdminInterface.php:2005
+msgid "Language"
+msgstr "Idioma"
 
 #: src/Admin/AdminInterface.php:2017
-msgid "Ruta al archivo JSON de cuenta de servicio de Google Cloud."
-msgstr ""
+msgid "Speed"
+msgstr "Velocidad"
 
-#: src/Admin/AdminInterface.php:2033
-msgid "Habilitar Amazon Polly TTS"
-msgstr ""
+#: src/Admin/AdminInterface.php:2020
+msgid "Between 0.6 and 1.5 (1.0 = normal)."
+msgstr "Entre 0.6 y 1.5 (1.0 = normal)."
 
-#: src/Admin/AdminInterface.php:2036
-msgid "ID de Clave de Acceso AWS:"
-msgstr ""
+#: src/Admin/AdminInterface.php:2039
+msgid "Enable ElevenLabs TTS"
+msgstr "Habilitar ElevenLabs TTS"
 
-#: src/Admin/AdminInterface.php:2038
-msgid "Ingresa tu ID de Clave de Acceso AWS para Amazon Polly."
-msgstr ""
+#: src/Admin/AdminInterface.php:2043
+msgid "Enter your ElevenLabs API key for TTS."
+msgstr "Ingresa tu clave API de ElevenLabs para servicios TTS."
 
-#: src/Admin/AdminInterface.php:2052
-msgid "Clave de Acceso Secreta AWS:"
-msgstr ""
+#: src/Admin/AdminInterface.php:2060
+msgid "Enable Google Cloud TTS"
+msgstr "Habilitar Google Cloud TTS"
 
-#: src/Admin/AdminInterface.php:2054
-msgid "Ingresa tu Clave de Acceso Secreta AWS para Amazon Polly."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2074
-msgid "Región AWS:"
-msgstr ""
+#: src/Admin/AdminInterface.php:2064
+msgid "Path to the Google Cloud service-account JSON file."
+msgstr "Ruta al archivo JSON de cuenta de servicio de Google Cloud."
 
 #: src/Admin/AdminInterface.php:2080
-msgid "Selecciona la región AWS para Amazon Polly."
-msgstr ""
+msgid "Enable Amazon Polly TTS"
+msgstr "Habilitar Amazon Polly TTS"
 
-#: src/Admin/AdminInterface.php:2110
-msgid "Selecciona la voz predeterminada para Amazon Polly."
-msgstr ""
+#: src/Admin/AdminInterface.php:2083
+msgid "AWS Access Key ID:"
+msgstr "ID de Clave de Acceso AWS:"
 
-#: src/Admin/AdminInterface.php:2133
-msgid "Selecciona el proveedor TTS predeterminado a usar."
-msgstr ""
+#: src/Admin/AdminInterface.php:2085
+msgid "Enter your AWS Access Key ID for Amazon Polly."
+msgstr "Ingresa tu ID de Clave de Acceso AWS para Amazon Polly."
 
-#: src/Admin/AdminInterface.php:2153
-msgid "Selecciona dónde almacenar los archivos de audio generados."
-msgstr ""
+#: src/Admin/AdminInterface.php:2099
+msgid "AWS Secret Access Key:"
+msgstr "Clave de Acceso Secreta AWS:"
 
-#: src/Admin/AdminInterface.php:2163
-msgid "Habilitar almacenamiento en Buzzsprout"
-msgstr ""
+#: src/Admin/AdminInterface.php:2101
+msgid "Enter your AWS Secret Access Key for Amazon Polly."
+msgstr "Ingresa tu Clave de Acceso Secreta AWS para Amazon Polly."
 
-#: src/Admin/AdminInterface.php:2173
-msgid "Ingresa tu token API de Buzzsprout para almacenamiento de audio."
-msgstr ""
+#: src/Admin/AdminInterface.php:2121
+msgid "AWS Region:"
+msgstr "Región AWS:"
 
-#: src/Admin/AdminInterface.php:2182
+#: src/Admin/AdminInterface.php:2127
+msgid "Select the AWS region for Amazon Polly."
+msgstr "Selecciona la región AWS para Amazon Polly."
+
+#: src/Admin/AdminInterface.php:2157
+msgid "Select the default voice for Amazon Polly."
+msgstr "Selecciona la voz predeterminada para Amazon Polly."
+
+#: src/Admin/AdminInterface.php:2180
+msgid "Select the default TTS provider to use."
+msgstr "Selecciona el proveedor TTS predeterminado a usar."
+
+#: src/Admin/AdminInterface.php:2200
+msgid "Select where to store generated audio files."
+msgstr "Selecciona dónde almacenar los archivos de audio generados."
+
+#: src/Admin/AdminInterface.php:2210
+msgid "Enable Buzzsprout storage"
+msgstr "Habilitar almacenamiento en Buzzsprout"
+
+#: src/Admin/AdminInterface.php:2220
+msgid "Enter your Buzzsprout API token for audio storage."
+msgstr "Ingresa tu token API de Buzzsprout para almacenamiento de audio."
+
+#: src/Admin/AdminInterface.php:2229
+msgid "Enter the Buzzsprout podcast ID where audio files will be stored."
+msgstr "Ingresa tu ID de Podcast de Buzzsprout donde se almacenarán los archivos de audio."
+
+#: src/Admin/AdminInterface.php:2239
+msgid "Publish episodes automatically"
+msgstr "Publicar episodios automáticamente"
+
+#: src/Admin/AdminInterface.php:2250
+msgid "Keep episodes as private"
+msgstr "Mantener episodios como privados"
+
+#: src/Admin/AdminInterface.php:2269
+msgid "Include a link to the post in the description"
+msgstr "Incluir enlace al artículo en la descripción"
+
+#: src/Admin/AdminInterface.php:2280
+msgid "Enable Amazon S3 storage"
+msgstr "Habilitar almacenamiento en Amazon S3"
+
+#: src/Admin/AdminInterface.php:2342
+msgid "Enable Azure TTS"
+msgstr "Habilitar Azure TTS"
+
+#: src/Admin/AdminInterface.php:2345
+msgid "Subscription Key:"
+msgstr "Clave de Suscripción:"
+
+#: src/Admin/AdminInterface.php:2347
+msgid "Enter your Azure Cognitive Services subscription key for TTS."
+msgstr "Ingresa tu clave de suscripción de Azure Cognitive Services para TTS."
+
+#: src/Admin/AdminInterface.php:2391
+msgid "Azure Region:"
+msgstr "Región de Azure:"
+
+#: src/Admin/AdminInterface.php:2397
+msgid "Select the Azure region for TTS."
+msgstr "Selecciona la región de Azure para servicios TTS."
+
+#: src/Admin/AdminInterface.php:2432
+msgid "Select the default voice for Azure TTS."
+msgstr "Selecciona la voz predeterminada para Azure TTS."
+
+#: src/Admin/AdminInterface.php:2459
+msgid "Select the default voice for Google Cloud TTS."
+msgstr "Selecciona la voz predeterminada para Google Cloud TTS."
+
+#: src/Admin/AdminInterface.php:2482
+msgid "Select the default voice for OpenAI TTS."
+msgstr "Selecciona la voz predeterminada para OpenAI TTS."
+
+#: src/Admin/AdminInterface.php:2507
+msgid "Select the default voice for ElevenLabs TTS."
+msgstr "Selecciona la voz predeterminada para ElevenLabs TTS."
+
+#: src/Admin/AdminInterface.php:2517
+msgid "How long to keep audio files in the cache (1-8760 hours)."
+msgstr "Cuánto tiempo mantener archivos de audio en caché (1-8760 horas)."
+
+#: src/Admin/AdminInterface.php:2527
+msgid "Maximum cache size in megabytes (10-10000 MB)."
+msgstr "Tamaño máximo de caché en megabytes (10-10000 MB)."
+
+#: src/Admin/AdminInterface.php:2538
+msgid "Security check failed (nonce)."
+msgstr "Verificación de seguridad fallida (nonce)."
+
+#: src/Admin/AdminInterface.php:2550 src/Admin/AdminInterface.php:2623
+#: src/Admin/AdminInterface.php:2683 src/Admin/AdminInterface.php:2733
+#: src/Admin/AdminInterface.php:2962 src/Admin/AdminInterface.php:3337
+#: src/Admin/AdminInterface.php:3867
+msgid "Insufficient permissions."
+msgstr "Permisos insuficientes."
+
+#: src/Admin/AdminInterface.php:2559
+msgid "No text was provided for TTS generation."
+msgstr "No se proporcionó texto para la generación TTS."
+
+#: src/Admin/AdminInterface.php:2578
+msgid "Test audio generated successfully."
+msgstr "Audio de prueba generado exitosamente."
+
+#: src/Admin/AdminInterface.php:2583
 msgid ""
-"Ingresa tu ID de Podcast de Buzzsprout donde se almacenarán los archivos de "
-"audio."
-msgstr ""
+"Test audio generation failed. TTSService returned no success or audio URL."
+msgstr "Falló la generación del audio de prueba. TTSService no retornó éxito o URL de audio."
 
-#: src/Admin/AdminInterface.php:2192
-msgid "Publicar episodios automáticamente"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2203
-msgid "Mantener episodios como privados"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2222
-msgid "Incluir enlace al artículo en la descripción"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2233
-msgid "Habilitar almacenamiento en Amazon S3"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2295
-msgid "Habilitar Azure TTS"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2298
-msgid "Clave de Suscripción:"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2300
-msgid "Ingresa tu clave de suscripción de Azure Cognitive Services para TTS."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2344
-msgid "Región de Azure:"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2350
-msgid "Selecciona la región de Azure para servicios TTS."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2385
-msgid "Selecciona la voz predeterminada para Azure TTS."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2412
-msgid "Selecciona la voz predeterminada para Google Cloud TTS."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2435
-msgid "Selecciona la voz predeterminada para OpenAI TTS."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2460
-msgid "Selecciona la voz predeterminada para ElevenLabs TTS."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2470
-msgid "Cuánto tiempo mantener archivos de audio en caché (1-8760 horas)."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2480
-msgid "Tamaño máximo de caché en megabytes (10-10000 MB)."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2491
-msgid "Verificación de seguridad fallida (nonce)."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2503 src/Admin/AdminInterface.php:2576
-#: src/Admin/AdminInterface.php:2636 src/Admin/AdminInterface.php:2686
-#: src/Admin/AdminInterface.php:2915 src/Admin/AdminInterface.php:3290
-#: src/Admin/AdminInterface.php:3820
-msgid "Permisos insuficientes."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2512
-msgid "No se proporcionó texto para la generación TTS."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2531
-msgid "Audio de prueba generado exitosamente."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2536
+#: src/Admin/AdminInterface.php:2588
 msgid ""
-"Falló la generación del audio de prueba. TTSService no retornó éxito o URL "
-"de audio."
-msgstr ""
+"No TTS providers are configured. Go to Settings > TTS Settings to configure "
+"at least one provider (OpenAI, Google Cloud, ElevenLabs, Cartesia, Amazon "
+"Polly or Azure TTS)."
+msgstr "No hay proveedores TTS configurados. Por favor ve a Configuración > Configuración TTS para configurar al menos un proveedor (OpenAI, Google Cloud, ElevenLabs, Amazon Polly, o Azure TTS)."
 
-#: src/Admin/AdminInterface.php:2541
+#: src/Admin/AdminInterface.php:2603
+msgid "An exception occurred while generating the test audio."
+msgstr "Ocurrió una excepción durante la generación del audio de prueba."
+
+#: src/Admin/AdminInterface.php:2615 src/Admin/AdminInterface.php:2675
+#: src/Admin/AdminInterface.php:2725 src/Admin/AdminInterface.php:2943
+#: src/Admin/AdminInterface.php:3318 src/Admin/AdminInterface.php:3859
+msgid "Security check failed."
+msgstr "Verificación de seguridad fallida."
+
+#: src/Admin/AdminInterface.php:2693
+msgid "This is a voice preview sample."
+msgstr "Esta es una muestra de vista previa de voz."
+
+#: src/Admin/AdminInterface.php:2704
+msgid "Preview generated successfully"
+msgstr "Vista previa generada exitosamente"
+
+#: src/Admin/AdminInterface.php:2708
+msgid "Preview generation failed - no audio URL was returned"
+msgstr "Falló la generación de vista previa - No se retornó URL de audio"
+
+#: src/Admin/AdminInterface.php:2713
+msgid "Preview generation failed"
+msgstr "Falló la generación de vista previa"
+
+#: src/Admin/AdminInterface.php:2744
+msgid "Text is required"
+msgstr "El texto es requerido"
+
+#: src/Admin/AdminInterface.php:2762 src/Core/Plugin.php:574
+#: templates/admin/meta-box.php:247
+msgid "Audio generated successfully"
+msgstr "Audio generado correctamente"
+
+#: src/Admin/AdminInterface.php:2782
+msgid "Audio Asset Settings"
+msgstr "Configuración de Recursos de Audio"
+
+#: src/Admin/AdminInterface.php:2783
 msgid ""
-"No hay proveedores TTS configurados. Por favor ve a Configuración > "
-"Configuración TTS para configurar al menos un proveedor (OpenAI, Google "
-"Cloud, ElevenLabs, Amazon Polly, o Azure TTS)."
-msgstr ""
+"Set default intro and outro audio files for TTS recordings. They are added "
+"before and after the main content."
+msgstr "Configura archivos de audio de introducción y cierre predeterminados para grabaciones TTS. Estos se añadirán antes y después del contenido principal."
 
-#: src/Admin/AdminInterface.php:2556
-msgid "Ocurrió una excepción durante la generación del audio de prueba."
-msgstr ""
+#: src/Admin/AdminInterface.php:2786
+msgid "Default Audio Assets"
+msgstr "Recursos de Audio Predeterminados"
 
-#: src/Admin/AdminInterface.php:2568 src/Admin/AdminInterface.php:2628
-#: src/Admin/AdminInterface.php:2678 src/Admin/AdminInterface.php:2896
-#: src/Admin/AdminInterface.php:3271 src/Admin/AdminInterface.php:3812
-msgid "Verificación de seguridad fallida."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2646
-msgid "Esta es una muestra de vista previa de voz."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2657
-msgid "Vista previa generada exitosamente"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2661
-msgid "Falló la generación de vista previa - No se retornó URL de audio"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2666
-msgid "Falló la generación de vista previa"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2697
-msgid "El texto es requerido"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2715 src/Core/Plugin.php:574
-msgid "Audio generado exitosamente"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2719 src/Admin/AdminInterface.php:2724
-msgid "Falló la generación"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2735
-msgid "Configuración de Recursos de Audio"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2736
+#: src/Admin/AdminInterface.php:2793
 msgid ""
-"Configura archivos de audio de introducción y cierre predeterminados para "
-"grabaciones TTS. Estos se añadirán antes y después del contenido principal."
-msgstr ""
+"Select the default intro audio file added at the beginning of TTS recordings."
+msgstr "Selecciona el archivo de audio de introducción predeterminado que se añadirá al inicio de las grabaciones TTS."
 
-#: src/Admin/AdminInterface.php:2739
-msgid "Recursos de Audio Predeterminados"
-msgstr ""
+#: src/Admin/AdminInterface.php:2798
+msgid "Default Background Music"
+msgstr "Música de Fondo Predeterminada"
 
-#: src/Admin/AdminInterface.php:2746
-msgid ""
-"Selecciona el archivo de audio de introducción predeterminado que se añadirá "
-"al inicio de las grabaciones TTS."
-msgstr ""
+#: src/Admin/AdminInterface.php:2801
+msgid "Select the default background music played during TTS recordings."
+msgstr "Selecciona la música de fondo predeterminada que sonará durante las grabaciones TTS."
 
-#: src/Admin/AdminInterface.php:2751
-msgid "Música de Fondo Predeterminada"
-msgstr ""
+#: src/Admin/AdminInterface.php:2809
+msgid "Select the default outro audio file added at the end of TTS recordings."
+msgstr "Selecciona el archivo de audio de cierre predeterminado que se añadirá al final de las grabaciones TTS."
 
-#: src/Admin/AdminInterface.php:2754
-msgid ""
-"Selecciona la música de fondo predeterminada que sonará durante las "
-"grabaciones TTS."
-msgstr ""
+#: src/Admin/AdminInterface.php:2822
+msgid "Set intro and outro audio files for your TTS recordings."
+msgstr "Configura archivos de audio de introducción y cierre para tus grabaciones TTS."
 
-#: src/Admin/AdminInterface.php:2762
-msgid ""
-"Selecciona el archivo de audio de cierre predeterminado que se añadirá al "
-"final de las grabaciones TTS."
-msgstr ""
+#: src/Admin/AdminInterface.php:2853
+msgid "Select Intro Audio"
+msgstr "Seleccionar Audio de Introducción"
 
-#: src/Admin/AdminInterface.php:2775
-msgid ""
-"Configura archivos de audio de introducción y cierre para tus grabaciones "
-"TTS."
-msgstr ""
+#: src/Admin/AdminInterface.php:2854 src/Admin/AdminInterface.php:2889
+#: src/Admin/AdminInterface.php:2932 templates/admin/meta-box.php:206
+msgid "Remove"
+msgstr "Quitar"
 
-#: src/Admin/AdminInterface.php:2806
-msgid "Seleccionar Audio de Introducción"
-msgstr ""
+#: src/Admin/AdminInterface.php:2888
+msgid "Select Background Music"
+msgstr "Seleccionar Música de Fondo"
 
-#: src/Admin/AdminInterface.php:2807 src/Admin/AdminInterface.php:2842
-#: src/Admin/AdminInterface.php:2885
-msgid "Remover"
-msgstr ""
+#: src/Admin/AdminInterface.php:2894 templates/admin/meta-box.php:215
+msgid "Default Volume:"
+msgstr "Volumen predeterminado:"
 
-#: src/Admin/AdminInterface.php:2841
-msgid "Seleccionar Música de Fondo"
-msgstr ""
+#: src/Admin/AdminInterface.php:2931
+msgid "Select Outro Audio"
+msgstr "Seleccionar Audio de Cierre"
 
-#: src/Admin/AdminInterface.php:2847
-msgid "Volumen Predeterminado:"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2884
-msgid "Seleccionar Audio de Cierre"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2907
-msgid "Parámetros inválidos."
-msgstr ""
+#: src/Admin/AdminInterface.php:2954
+msgid "Invalid parameters."
+msgstr "Parámetros inválidos."
 
 #. translators: %s: audio asset type (intro, outro, background)
-#: src/Admin/AdminInterface.php:2939
-#, php-format
-msgid "Audio %s actualizado exitosamente."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2947 src/Admin/AdminInterface.php:3321
-msgid "Administrador de Meta TTS no disponible."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2952
-msgid "Falló al guardar recurso de audio."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2963
-msgid "Generación Automática de Audio"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2964
-msgid ""
-"Configura la generación automática de audio cuando se publican nuevos posts "
-"en categorías específicas."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2980
-msgid "Habilitar Auto-Generación"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:2984
-msgid ""
-"Generar audio automáticamente al publicar posts en las categorías "
-"seleccionadas"
-msgstr ""
-
 #: src/Admin/AdminInterface.php:2986
-msgid ""
-"Cuando está habilitado, el plugin generará automáticamente el audio usando "
-"la configuración por defecto."
-msgstr ""
+#, php-format
+msgid "%s audio updated successfully."
+msgstr "Audio %s actualizado exitosamente."
 
-#: src/Admin/AdminInterface.php:2992
-msgid "Categorías para Auto-Generación"
-msgstr ""
+#: src/Admin/AdminInterface.php:2994 src/Admin/AdminInterface.php:3368
+msgid "TTS meta manager not available."
+msgstr "Administrador de Meta TTS no disponible."
 
-#: src/Admin/AdminInterface.php:2995
-msgid ""
-"Selecciona las categorías que activarán la generación automática de audio. "
-"Los posts en estas categorías tendrán su audio generado al publicarse."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3001
-msgid "Tipos de Contenido"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3004
-msgid "Selecciona los tipos de contenido que soportarán auto-generación."
-msgstr ""
+#: src/Admin/AdminInterface.php:2999
+msgid "Could not save the audio asset."
+msgstr "Falló al guardar recurso de audio."
 
 #: src/Admin/AdminInterface.php:3010
-msgid "Solo al Publicar"
-msgstr ""
+msgid "Automatic Audio Generation"
+msgstr "Generación Automática de Audio"
 
-#: src/Admin/AdminInterface.php:3014
+#: src/Admin/AdminInterface.php:3011
 msgid ""
-"Solo generar audio cuando el post se publica por primera vez (no al "
-"actualizar)"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3016
-msgid ""
-"Si está deshabilitado, el audio se regenerará cada vez que se actualice el "
-"post."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3024
-msgid "Nota Importante:"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3025
-msgid "La generación automática utilizará:"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3026
-msgid ""
-"El proveedor TTS predeterminado configurado en la pestaña Predeterminados"
-msgstr ""
+"Configure automatic audio generation when new posts are published in "
+"specific categories."
+msgstr "Configura la generación automática de audio cuando se publican nuevos posts en categorías específicas."
 
 #: src/Admin/AdminInterface.php:3027
-msgid "La voz predeterminada del proveedor seleccionado"
-msgstr ""
+msgid "Enable Auto-Generation"
+msgstr "Habilitar Auto-Generación"
 
-#: src/Admin/AdminInterface.php:3028
-msgid "Los recursos de audio (intro/outro/fondo) configurados por defecto"
-msgstr ""
+#: src/Admin/AdminInterface.php:3031
+msgid ""
+"Automatically generate audio when posts are published in the selected "
+"categories"
+msgstr "Generar audio automáticamente al publicar posts en las categorías seleccionadas"
 
-#: src/Admin/AdminInterface.php:3045
-msgid "No hay categorías disponibles."
-msgstr ""
+#: src/Admin/AdminInterface.php:3033
+msgid ""
+"When enabled, the plugin generates the audio automatically using the default "
+"settings."
+msgstr "Cuando está habilitado, el plugin generará automáticamente el audio usando la configuración por defecto."
+
+#: src/Admin/AdminInterface.php:3039
+msgid "Auto-Generation Categories"
+msgstr "Categorías para Auto-Generación"
+
+#: src/Admin/AdminInterface.php:3042
+msgid ""
+"Select the categories that trigger automatic audio generation. Posts in "
+"these categories get their audio generated when published."
+msgstr "Selecciona las categorías que activarán la generación automática de audio. Los posts en estas categorías tendrán su audio generado al publicarse."
+
+#: src/Admin/AdminInterface.php:3048
+msgid "Post Types"
+msgstr "Tipos de Contenido"
+
+#: src/Admin/AdminInterface.php:3051
+msgid "Select the post types that support auto-generation."
+msgstr "Selecciona los tipos de contenido que soportarán auto-generación."
 
 #: src/Admin/AdminInterface.php:3057
+msgid "Only on Publish"
+msgstr "Solo al Publicar"
+
+#: src/Admin/AdminInterface.php:3061
+msgid "Only generate audio when the post is first published (not on update)"
+msgstr "Solo generar audio cuando el post se publica por primera vez (no al actualizar)"
+
+#: src/Admin/AdminInterface.php:3063
+msgid "If disabled, the audio is regenerated every time the post is updated."
+msgstr "Si está deshabilitado, el audio se regenerará cada vez que se actualice el post."
+
+#: src/Admin/AdminInterface.php:3071
+msgid "Important:"
+msgstr "Nota Importante:"
+
+#: src/Admin/AdminInterface.php:3072
+msgid "Automatic generation will use:"
+msgstr "La generación automática utilizará:"
+
+#: src/Admin/AdminInterface.php:3073
+msgid "The default TTS provider set in the Defaults tab"
+msgstr "El proveedor TTS predeterminado configurado en la pestaña Predeterminados"
+
+#: src/Admin/AdminInterface.php:3074
+msgid "The default voice of the selected provider"
+msgstr "La voz predeterminada del proveedor seleccionado"
+
+#: src/Admin/AdminInterface.php:3075
+msgid "The default audio assets (intro/outro/background)"
+msgstr "Los recursos de audio (intro/outro/fondo) configurados por defecto"
+
+#: src/Admin/AdminInterface.php:3092
+msgid "No categories available."
+msgstr "No hay categorías disponibles."
+
+#: src/Admin/AdminInterface.php:3104
 msgid "posts"
 msgstr ""
 
-#: src/Admin/AdminInterface.php:3282
-msgid "ID de entrada inválido."
-msgstr ""
+#: src/Admin/AdminInterface.php:3329
+msgid "Invalid post ID."
+msgstr "ID de entrada inválido."
 
-#: src/Admin/AdminInterface.php:3316
-msgid "Volumen de fondo actualizado exitosamente."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3326
-msgid "Falló al guardar volumen de fondo."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3337
-msgid "Configuración del Reproductor"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3338
-msgid ""
-"Elige entre diferentes estilos de reproductor y configura el comportamiento "
-"del reproductor."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3344
-msgid "Estilo del Reproductor"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3347
-msgid "Elige el estilo del reproductor para mostrar audio TTS en tu sitio web."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3353
-msgid "Insertar Reproductor Automáticamente"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3356
-msgid "Insertar automáticamente el reproductor TTS en entradas y páginas."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3362
-msgid "Posición del Reproductor"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3365
-msgid "Dónde mostrar el reproductor al insertar automáticamente."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3366
-msgid "La opción manual te permite usar el shortcode:"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3367
-msgid "Parámetros opcionales:"
-msgstr ""
+#: src/Admin/AdminInterface.php:3363
+msgid "Background volume updated successfully."
+msgstr "Volumen de fondo actualizado exitosamente."
 
 #: src/Admin/AdminInterface.php:3373
-msgid "Controles de Volumen"
-msgstr ""
+msgid "Could not save the background volume."
+msgstr "Falló al guardar volumen de fondo."
 
-#: src/Admin/AdminInterface.php:3376
-msgid "Configura qué controles de volumen mostrar en el reproductor SesoLibre."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3382
-msgid "Información del Reproductor"
-msgstr ""
+#: src/Admin/AdminInterface.php:3384
+msgid "Player Settings"
+msgstr "Configuración del Reproductor"
 
 #: src/Admin/AdminInterface.php:3385
-msgid ""
-"Configura qué información mostrar debajo de la barra de progreso en el "
-"reproductor SesoLibre."
-msgstr ""
+msgid "Choose a player style and configure how the player behaves."
+msgstr "Elige entre diferentes estilos de reproductor y configura el comportamiento del reproductor."
+
+#: src/Admin/AdminInterface.php:3391
+msgid "Player Style"
+msgstr "Estilo del Reproductor"
+
+#: src/Admin/AdminInterface.php:3394
+msgid "Choose the player style used to show TTS audio on your site."
+msgstr "Elige el estilo del reproductor para mostrar audio TTS en tu sitio web."
 
 #: src/Admin/AdminInterface.php:3400
-msgid "Reproductor Clásico"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3401
-msgid "Reproductor SesoLibre (con Mezcla de Audio)"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3402
-msgid "Reproductor Minimalista"
-msgstr ""
+msgid "Insert Player Automatically"
+msgstr "Insertar Reproductor Automáticamente"
 
 #: src/Admin/AdminInterface.php:3403
-msgid "Reproductor SesoLibre Mejorado (con Imagen Destacada)"
-msgstr ""
+msgid "Automatically insert the TTS player in posts and pages."
+msgstr "Insertar automáticamente el reproductor TTS en entradas y páginas."
 
-#: src/Admin/AdminInterface.php:3415
-msgid "Insertar automáticamente reproductor TTS en entradas"
-msgstr ""
+#: src/Admin/AdminInterface.php:3409
+msgid "Player Position"
+msgstr "Posición del Reproductor"
 
-#: src/Admin/AdminInterface.php:3426
-msgid "Antes del Contenido"
-msgstr ""
+#: src/Admin/AdminInterface.php:3412
+msgid "Where to show the player when it is inserted automatically."
+msgstr "Dónde mostrar el reproductor al insertar automáticamente."
 
-#: src/Admin/AdminInterface.php:3427
-msgid "Después del Contenido"
-msgstr ""
+#: src/Admin/AdminInterface.php:3413
+msgid "The manual option lets you use the shortcode:"
+msgstr "La opción manual te permite usar el shortcode:"
 
-#: src/Admin/AdminInterface.php:3428
+#: src/Admin/AdminInterface.php:3414
+msgid "Optional parameters:"
+msgstr "Parámetros opcionales:"
+
+#: src/Admin/AdminInterface.php:3420
+msgid "Volume Controls"
+msgstr "Controles de Volumen"
+
+#: src/Admin/AdminInterface.php:3423
+msgid "Choose which volume controls the SesoLibre player shows."
+msgstr "Configura qué controles de volumen mostrar en el reproductor SesoLibre."
+
+#: src/Admin/AdminInterface.php:3429
+msgid "Player Information"
+msgstr "Información del Reproductor"
+
+#: src/Admin/AdminInterface.php:3432
+msgid ""
+"Choose which information the SesoLibre player shows below the progress bar."
+msgstr "Configura qué información mostrar debajo de la barra de progreso en el reproductor SesoLibre."
+
+#: src/Admin/AdminInterface.php:3447
+msgid "Classic Player"
+msgstr "Reproductor Clásico"
+
+#: src/Admin/AdminInterface.php:3448
+msgid "SesoLibre Player (with Audio Mixing)"
+msgstr "Reproductor SesoLibre (con Mezcla de Audio)"
+
+#: src/Admin/AdminInterface.php:3449
+msgid "Minimal Player"
+msgstr "Reproductor Minimalista"
+
+#: src/Admin/AdminInterface.php:3450
+msgid "Enhanced SesoLibre Player (with Featured Image)"
+msgstr "Reproductor SesoLibre Mejorado (con Imagen Destacada)"
+
+#: src/Admin/AdminInterface.php:3462
+msgid "Automatically insert the TTS player in posts"
+msgstr "Insertar automáticamente reproductor TTS en entradas"
+
+#: src/Admin/AdminInterface.php:3473
+msgid "Before Content"
+msgstr "Antes del Contenido"
+
+#: src/Admin/AdminInterface.php:3474
+msgid "After Content"
+msgstr "Después del Contenido"
+
+#: src/Admin/AdminInterface.php:3475
 msgid "Manual (Shortcode)"
 msgstr ""
 
-#: src/Admin/AdminInterface.php:3442
-msgid "Mostrar Control de Volumen de Voz"
-msgstr ""
+#: src/Admin/AdminInterface.php:3489
+msgid "Show Voice Volume Control"
+msgstr "Mostrar Control de Volumen de Voz"
 
-#: src/Admin/AdminInterface.php:3449
-msgid "Mostrar Control de Volumen de Música de Fondo"
-msgstr ""
+#: src/Admin/AdminInterface.php:3496
+msgid "Show Background Music Volume Control"
+msgstr "Mostrar Control de Volumen de Música de Fondo"
 
-#: src/Admin/AdminInterface.php:3470
-msgid "Mostrar Servicio TTS"
-msgstr ""
+#: src/Admin/AdminInterface.php:3517
+msgid "Show TTS Service"
+msgstr "Mostrar Servicio TTS"
 
-#: src/Admin/AdminInterface.php:3477
-msgid "Mostrar Nombre de Voz"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3487
-msgid "Mostrar Enlace de Descarga"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3494
-msgid "Mostrar Título del Artículo"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3502
-msgid "Mostrar Imagen Destacada"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3510
-msgid "Mostrar Control de Velocidad"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3519
-msgid "Personalización CSS del Reproductor Mejorado"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3520
-msgid "Personaliza los colores y estilos del reproductor SesoLibre mejorado."
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3525
-msgid "Color del Icono de Play"
-msgstr ""
-
-#: src/Admin/AdminInterface.php:3528
-msgid "Color del icono de reproducir en el reproductor mejorado."
-msgstr ""
+#: src/Admin/AdminInterface.php:3524
+msgid "Show Voice Name"
+msgstr "Mostrar Nombre de Voz"
 
 #: src/Admin/AdminInterface.php:3534
-msgid "Color del Icono de Pausa"
-msgstr ""
+msgid "Show Download Link"
+msgstr "Mostrar Enlace de Descarga"
 
-#: src/Admin/AdminInterface.php:3537
-msgid "Color del icono de pausa en el reproductor mejorado."
-msgstr ""
+#: src/Admin/AdminInterface.php:3541
+msgid "Show Post Title"
+msgstr "Mostrar Título del Artículo"
 
-#: src/Admin/AdminInterface.php:3543
-msgid "Color de la Barra de Progreso"
-msgstr ""
+#: src/Admin/AdminInterface.php:3549
+msgid "Show Featured Image"
+msgstr "Mostrar Imagen Destacada"
 
-#: src/Admin/AdminInterface.php:3546
-msgid "Color de la barra de progreso y elementos activos."
-msgstr ""
+#: src/Admin/AdminInterface.php:3557
+msgid "Show Speed Control"
+msgstr "Mostrar Control de Velocidad"
 
-#: src/Admin/AdminInterface.php:3552
-msgid "Color de Fondo del Reproductor"
-msgstr ""
+#: src/Admin/AdminInterface.php:3566
+msgid "Enhanced Player CSS Customization"
+msgstr "Personalización CSS del Reproductor Mejorado"
 
-#: src/Admin/AdminInterface.php:3555
-msgid "Color de fondo principal del reproductor."
-msgstr ""
+#: src/Admin/AdminInterface.php:3567
+msgid "Customize the colors and styles of the enhanced SesoLibre player."
+msgstr "Personaliza los colores y estilos del reproductor SesoLibre mejorado."
 
-#: src/Admin/AdminInterface.php:3561
-msgid "Color del Texto"
-msgstr ""
+#: src/Admin/AdminInterface.php:3572
+msgid "Play Icon Color"
+msgstr "Color del Icono de Play"
 
-#: src/Admin/AdminInterface.php:3564
-msgid "Color del texto principal en el reproductor."
-msgstr ""
+#: src/Admin/AdminInterface.php:3575
+msgid "Color of the play icon in the enhanced player."
+msgstr "Color del icono de reproducir en el reproductor mejorado."
 
-#: src/Admin/AdminInterface.php:3570
-msgid "CSS Personalizado"
-msgstr ""
+#: src/Admin/AdminInterface.php:3581
+msgid "Pause Icon Color"
+msgstr "Color del Icono de Pausa"
 
-#: src/Admin/AdminInterface.php:3573
+#: src/Admin/AdminInterface.php:3584
+msgid "Color of the pause icon in the enhanced player."
+msgstr "Color del icono de pausa en el reproductor mejorado."
+
+#: src/Admin/AdminInterface.php:3590
+msgid "Progress Bar Color"
+msgstr "Color de la Barra de Progreso"
+
+#: src/Admin/AdminInterface.php:3593
+msgid "Color of the progress bar and active elements."
+msgstr "Color de la barra de progreso y elementos activos."
+
+#: src/Admin/AdminInterface.php:3599
+msgid "Player Background Color"
+msgstr "Color de Fondo del Reproductor"
+
+#: src/Admin/AdminInterface.php:3602
+msgid "Main background color of the player."
+msgstr "Color de fondo principal del reproductor."
+
+#: src/Admin/AdminInterface.php:3608
+msgid "Text Color"
+msgstr "Color del Texto"
+
+#: src/Admin/AdminInterface.php:3611
+msgid "Main text color in the player."
+msgstr "Color del texto principal en el reproductor."
+
+#: src/Admin/AdminInterface.php:3617
+msgid "Custom CSS"
+msgstr "CSS Personalizado"
+
+#: src/Admin/AdminInterface.php:3620
 msgid ""
-"CSS personalizado para el reproductor mejorado. Use selectores como .tts-"
-"enhanced-sesolibre-player para personalizar estilos específicos."
-msgstr ""
+"Custom CSS for the enhanced player. Use selectors such as .tts-enhanced-"
+"sesolibre-player to customize specific styles."
+msgstr "CSS personalizado para el reproductor mejorado. Use selectores como .tts-enhanced-sesolibre-player para personalizar estilos específicos."
 
-#: src/Admin/AdminInterface.php:3582
-msgid "Documentación de Shortcode"
-msgstr ""
+#: src/Admin/AdminInterface.php:3629
+msgid "Shortcode Documentation"
+msgstr "Documentación de Shortcode"
 
-#: src/Admin/AdminInterface.php:3583
+#: src/Admin/AdminInterface.php:3630
 msgid ""
-"Al usar la posición Manual, puedes colocar el reproductor TTS en cualquier "
-"lugar de tu contenido usando el shortcode:"
-msgstr ""
+"With the Manual position you can place the TTS player anywhere in your "
+"content using the shortcode:"
+msgstr "Al usar la posición Manual, puedes colocar el reproductor TTS en cualquier lugar de tu contenido usando el shortcode:"
 
-#: src/Admin/AdminInterface.php:3586
-msgid "Descripción"
-msgstr ""
+#: src/Admin/AdminInterface.php:3633
+msgid "Description"
+msgstr "Descripción"
 
-#: src/Admin/AdminInterface.php:3586
+#: src/Admin/AdminInterface.php:3633
 msgid "Shortcode"
 msgstr ""
 
-#: src/Admin/AdminInterface.php:3588
-msgid "Reproductor básico para la entrada actual"
-msgstr ""
+#: src/Admin/AdminInterface.php:3635
+msgid "Basic player for the current post"
+msgstr "Reproductor básico para la entrada actual"
 
-#: src/Admin/AdminInterface.php:3589
-msgid "Forzar estilo de reproductor clásico"
-msgstr ""
+#: src/Admin/AdminInterface.php:3636
+msgid "Force the classic player style"
+msgstr "Forzar estilo de reproductor clásico"
 
-#: src/Admin/AdminInterface.php:3590
-msgid "Forzar reproductor SesoLibre con mezcla de audio"
-msgstr ""
+#: src/Admin/AdminInterface.php:3637
+msgid "Force the SesoLibre player with audio mixing"
+msgstr "Forzar reproductor SesoLibre con mezcla de audio"
 
-#: src/Admin/AdminInterface.php:3591
-msgid "Forzar reproductor minimalista con visualización de ondas"
-msgstr ""
+#: src/Admin/AdminInterface.php:3638
+msgid "Force the minimal player with waveform display"
+msgstr "Forzar reproductor minimalista con visualización de ondas"
 
-#: src/Admin/AdminInterface.php:3592
-msgid "Forzar reproductor SesoLibre mejorado con imagen destacada"
-msgstr ""
+#: src/Admin/AdminInterface.php:3639
+msgid "Force the enhanced SesoLibre player with featured image"
+msgstr "Forzar reproductor SesoLibre mejorado con imagen destacada"
 
-#: src/Admin/AdminInterface.php:3593
-msgid "Reproductor para ID de entrada específico"
-msgstr ""
+#: src/Admin/AdminInterface.php:3640
+msgid "Player for a specific post ID"
+msgstr "Reproductor para ID de entrada específico"
 
-#: src/Admin/AdminInterface.php:3597
-msgid "Nota:"
-msgstr ""
+#: src/Admin/AdminInterface.php:3644
+msgid "Note:"
+msgstr "Nota:"
 
-#: src/Admin/AdminInterface.php:3598
+#: src/Admin/AdminInterface.php:3645
 msgid ""
-"El shortcode solo se mostrará si TTS está habilitado para la entrada "
-"especificada y se ha generado audio."
-msgstr ""
+"The shortcode only shows a player if TTS is enabled for that post and its "
+"audio has been generated."
+msgstr "El shortcode solo se mostrará si TTS está habilitado para la entrada especificada y se ha generado audio."
 
-#: src/Admin/AdminInterface.php:3870
-msgid "Configuración del reproductor guardada exitosamente."
-msgstr ""
+#: src/Admin/AdminInterface.php:3917
+msgid "Player settings saved successfully."
+msgstr "Configuración del reproductor guardada exitosamente."
 
-#: src/Admin/AdminInterface.php:3876
-msgid "Falló al guardar la configuración del reproductor."
-msgstr ""
+#: src/Admin/AdminInterface.php:3923
+msgid "Could not save the player settings."
+msgstr "Falló al guardar la configuración del reproductor."
 
-#: src/Admin/AdminInterface.php:3893
+#: src/Admin/AdminInterface.php:3940
 msgid "Security check failed. Reload the page and try again."
 msgstr "Falló la verificación de seguridad. Recarga la página e inténtalo de nuevo."
 
-#: src/Admin/AdminInterface.php:3898
+#: src/Admin/AdminInterface.php:3945
 msgid "Post not found. Save the post and try again."
 msgstr "No se encontró la entrada. Guárdala e inténtalo de nuevo."
 
-#: src/Admin/AdminInterface.php:3902
+#: src/Admin/AdminInterface.php:3949
 msgid "You are not allowed to edit this post."
 msgstr "No tienes permiso para editar esta entrada."
 
-#: src/Admin/AdminInterface.php:3975
+#: src/Admin/AdminInterface.php:4022
 msgid "Could not extract the post content."
 msgstr "No se pudo extraer el contenido de la entrada."
 
-#: src/Admin/AdminInterface.php:4005
+#: src/Admin/AdminInterface.php:4052
 msgid ""
 "Text saved. It will be used for this post's audio instead of the post "
 "content."
 msgstr "Texto guardado. Se usará para el audio de esta entrada en lugar de su contenido."
 
-#: src/Admin/AdminInterface.php:4027
+#: src/Admin/AdminInterface.php:4074
 msgid ""
 "Edited text discarded. The audio will be generated from the post content."
 msgstr "Texto editado descartado. El audio se generará a partir del contenido de la entrada."
 
-#: src/Admin/AdminInterface.php:4045
+#: src/Admin/AdminInterface.php:4092
 msgid "No edited text found. Save the text first."
 msgstr "No hay texto editado. Guarda el texto primero."
 
-#: src/Admin/AdminInterface.php:4061
+#: src/Admin/AdminInterface.php:4108
 msgid "Audio generated from the edited text."
 msgstr "Audio generado a partir del texto editado."
 
-#: src/Admin/AdminInterface.php:4067
+#: src/Admin/AdminInterface.php:4114
 msgid "Audio generation failed."
 msgstr "Falló la generación del audio."
 
 #. translators: %s: error message
-#: src/Admin/AdminInterface.php:4072
+#: src/Admin/AdminInterface.php:4119
 #, php-format
 msgid "Audio generation failed: %s"
 msgstr "Falló la generación del audio: %s"
 
-#: src/Admin/AdminInterface.php:4128
-msgid "Selectores CSS útiles:"
-msgstr ""
+#: src/Admin/AdminInterface.php:4175
+msgid "Useful CSS selectors:"
+msgstr "Selectores CSS útiles:"
+
+#: src/Admin/AdminInterface.php:4177
+msgid "Main container"
+msgstr "Contenedor principal"
+
+#: src/Admin/AdminInterface.php:4178
+msgid "Play/pause button"
+msgstr "Botón de play/pausa"
+
+#: src/Admin/AdminInterface.php:4179
+msgid "Progress bar"
+msgstr "Barra de progreso"
+
+#: src/Admin/AdminInterface.php:4180
+msgid "Featured image"
+msgstr "Imagen destacada"
+
+#: src/Admin/AdminInterface.php:4181
+msgid "Post title"
+msgstr "Título del artículo"
+
+#: src/Admin/AdminInterface.php:4182
+msgid "Information bar (background)"
+msgstr "Barra de información (fondo)"
+
+#: src/Admin/AdminInterface.php:4183
+msgid "Information items (text)"
+msgstr "Elementos de información (texto)"
+
+#: src/Admin/AdminInterface.php:4184
+msgid "Separators between items (•)"
+msgstr "Separadores entre info (•)"
+
+#: src/Admin/AdminInterface.php:4185
+msgid "Download link"
+msgstr "Enlace de descarga"
+
+#: src/Admin/AdminInterface.php:4186
+msgid "Volume controls"
+msgstr "Controles de volumen"
+
+#: src/Admin/AdminInterface.php:4187
+msgid "Speed button"
+msgstr "Botón de velocidad"
+
+#: src/Admin/AdminInterface.php:4188
+msgid "Headphones icon"
+msgstr "Icono de audífonos"
+
+#: src/Admin/AdminInterface.php:4195
+msgid "CSS variables:"
+msgstr "Variables CSS:"
 
 #: src/Core/Activator.php:52
-msgid "El Plugin TTS de WordPress requiere WordPress 5.0 o superior."
-msgstr ""
+msgid "TTS SesoLibre requires WordPress 5.0 or later."
+msgstr "El Plugin TTS de WordPress requiere WordPress 5.0 o superior."
 
 #: src/Core/Activator.php:59
-msgid "El Plugin TTS de WordPress requiere PHP 7.4 o superior."
-msgstr ""
+msgid "TTS SesoLibre requires PHP 7.4 or later."
+msgstr "El Plugin TTS de WordPress requiere PHP 7.4 o superior."
 
 #. translators: %s: PHP extension name
 #: src/Core/Activator.php:70
 #, php-format
-msgid "El Plugin TTS de WordPress requiere la extensión %s de PHP."
-msgstr ""
+msgid "TTS SesoLibre requires the %s PHP extension."
+msgstr "El Plugin TTS de WordPress requiere la extensión %s de PHP."
 
 #: src/Core/Activator.php:81
-msgid ""
-"El Plugin TTS de WordPress requiere permisos de escritura en el directorio "
-"de subidas."
-msgstr ""
+msgid "TTS SesoLibre requires write permission on the uploads directory."
+msgstr "El Plugin TTS de WordPress requiere permisos de escritura en el directorio de subidas."
 
 #: src/Core/Activator.php:356
-msgid "Plugin TTS de WordPress Activado"
-msgstr ""
+msgid "TTS SesoLibre Activated"
+msgstr "Plugin TTS de WordPress Activado"
 
 #. translators: %s: site name
 #: src/Core/Activator.php:359
 #, php-format
-msgid "El Plugin TTS de WordPress ha sido activado exitosamente en %s."
-msgstr ""
+msgid "TTS SesoLibre has been activated successfully on %s."
+msgstr "El Plugin TTS de WordPress ha sido activado exitosamente en %s."
 
 #: src/Core/ConfigurationManager.php:628 src/Core/ConfigurationManager.php:650
-msgid "La clave API es requerida"
-msgstr ""
+msgid "The API key is required"
+msgstr "La clave API es requerida"
 
 #: src/Core/ConfigurationManager.php:631
-msgid "La región es requerida"
-msgstr ""
+msgid "The region is required"
+msgstr "La región es requerida"
 
 #: src/Core/ConfigurationManager.php:637
-msgid "Las credenciales de cuenta de servicio son requeridas"
-msgstr ""
+msgid "The service-account credentials are required"
+msgstr "Las credenciales de cuenta de servicio son requeridas"
 
 #: src/Core/ConfigurationManager.php:643
-msgid "La clave de acceso y clave secreta de AWS son requeridas"
-msgstr ""
+msgid "The AWS access key and secret key are required"
+msgstr "La clave de acceso y clave secreta de AWS son requeridas"
 
 #: src/Core/ConfigurationManager.php:670
-msgid "La velocidad de voz debe estar entre 0.25 y 4.0"
-msgstr ""
+msgid "The voice speed must be between 0.25 and 4.0"
+msgstr "La velocidad de voz debe estar entre 0.25 y 4.0"
 
 #: src/Core/ConfigurationManager.php:677
-msgid "El tono de voz debe estar entre -20 y 20"
-msgstr ""
+msgid "The voice pitch must be between -20 and 20"
+msgstr "El tono de voz debe estar entre -20 y 20"
 
 #: src/Core/Deactivator.php:240
-msgid "Plugin TTS de WordPress Desactivado"
-msgstr ""
+msgid "TTS SesoLibre Deactivated"
+msgstr "Plugin TTS de WordPress Desactivado"
 
 #. translators: 1: site name, 2: date/time of deactivation
 #: src/Core/Deactivator.php:243
 #, php-format
-msgid "El Plugin TTS de WordPress ha sido desactivado en %1$s el %2$s."
-msgstr ""
+msgid "TTS SesoLibre has been deactivated on %1$s on %2$s."
+msgstr "El Plugin TTS de WordPress ha sido desactivado en %1$s el %2$s."
 
 #: src/Core/Plugin.php:191 templates/frontend/minimal-player.php:66
 msgid "Play"
@@ -1609,10 +1729,6 @@ msgstr "Idioma del texto:"
 msgid "Spanish"
 msgstr "Español"
 
-#: src/Core/Plugin.php:243
-msgid "English"
-msgstr "Inglés"
-
 #: src/Core/Plugin.php:244
 msgid "Clean text for speech"
 msgstr "Limpiar texto para voz"
@@ -1673,14 +1789,6 @@ msgstr "¿Eliminar el texto editado y volver a generar el audio a partir del con
 msgid "Text to convert to speech"
 msgstr "Texto que se convertirá a voz"
 
-#: src/Core/Plugin.php:258
-msgid "characters"
-msgstr "caracteres"
-
-#: src/Core/Plugin.php:259
-msgid "words"
-msgstr "palabras"
-
 #: src/Core/Plugin.php:260
 msgid "min of audio"
 msgstr "min de audio"
@@ -1725,14 +1833,6 @@ msgstr "Solo guardar"
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: src/Core/Plugin.php:272
-msgid "Saving…"
-msgstr "Guardando…"
-
-#: src/Core/Plugin.php:273
-msgid "Generating…"
-msgstr "Generando…"
-
 #: src/Core/Plugin.php:274
 msgid ""
 "Saving the text and generating the audio. Long texts can take a minute or "
@@ -1755,10 +1855,6 @@ msgstr "Guarda la entrada primero."
 msgid "Could not connect to the server."
 msgstr "No se pudo conectar con el servidor."
 
-#: src/Core/Plugin.php:279
-msgid "Unexpected error."
-msgstr "Error inesperado."
-
 #: src/Core/Plugin.php:359
 msgid "Text to Speech"
 msgstr "Texto a voz"
@@ -1766,277 +1862,272 @@ msgstr "Texto a voz"
 #: src/Core/Plugin.php:535 src/Core/Plugin.php:610 src/Core/Plugin.php:648
 #: src/Core/Plugin.php:685 src/Core/Plugin.php:1457 src/Core/Plugin.php:1526
 #: src/Core/Plugin.php:1590 src/Core/Plugin.php:1654
-msgid "Falló la verificación de seguridad"
-msgstr ""
+msgid "Security check failed"
+msgstr "Falló la verificación de seguridad"
 
 #: src/Core/Plugin.php:544 src/Core/Plugin.php:1467 src/Core/Plugin.php:1536
 #: src/Core/Plugin.php:1601 src/Core/Plugin.php:1663
-msgid "ID de entrada inválido"
-msgstr ""
+msgid "Invalid post ID"
+msgstr "ID de entrada inválido"
 
 #: src/Core/Plugin.php:551 src/Core/Plugin.php:691 src/Core/Plugin.php:1474
 #: src/Core/Plugin.php:1543 src/Core/Plugin.php:1608 src/Core/Plugin.php:1670
-msgid "No tienes permiso para editar esta entrada"
-msgstr ""
+msgid "You are not allowed to edit this post"
+msgstr "No tienes permiso para editar esta entrada"
 
 #: src/Core/Plugin.php:583
-msgid "Falló la generación de audio: Resultado inválido devuelto"
-msgstr ""
+msgid "Audio generation failed: invalid result returned"
+msgstr "Falló la generación de audio: Resultado inválido devuelto"
 
-#: src/Core/Plugin.php:594
-msgid "Falló la generación de audio"
-msgstr ""
+#: src/Core/Plugin.php:594 templates/admin/meta-box.php:327
+#: templates/admin/meta-box.php:855 templates/admin/meta-box.php:860
+msgid "Audio generation failed"
+msgstr "Falló la generación del audio"
 
 #: src/Core/Plugin.php:615 src/Services/TTSService.php:634
-msgid "Proveedor desconocido."
-msgstr ""
+msgid "Unknown provider."
+msgstr "Proveedor desconocido."
 
 #: src/Core/Plugin.php:633
-msgid "Falló la validación del proveedor"
-msgstr ""
+msgid "Provider validation failed"
+msgstr "Falló la validación del proveedor"
 
 #: src/Core/Plugin.php:754
-msgid "Audio eliminado exitosamente"
-msgstr ""
+msgid "Audio deleted successfully"
+msgstr "Audio eliminado exitosamente"
 
-#: src/Core/Plugin.php:768
-msgid "Falló la eliminación del audio"
-msgstr ""
+#: src/Core/Plugin.php:768 templates/admin/meta-box.php:906
+#: templates/admin/meta-box.php:910
+msgid "Could not delete the audio"
+msgstr "No se pudo eliminar el audio"
 
 #. translators: %s: edit post URL
 #: src/Core/Plugin.php:1028
 #, php-format
 msgid ""
-"TTS: aún no hay audio generado para esta entrada. <a href=\"%s\">Generar "
-"audio</a> (este aviso solo lo ven los editores)."
-msgstr ""
+"TTS: no audio has been generated for this post yet. <a href=\"%s\">Generate "
+"audio</a> (only editors see this notice)."
+msgstr "TTS: aún no hay audio generado para esta entrada. <a href=\"%s\">Generar audio</a> (este aviso solo lo ven los editores)."
 
 #: src/Core/Plugin.php:1496
-msgid "Estado de TTS habilitado guardado"
-msgstr ""
+msgid "TTS enabled state saved"
+msgstr "Estado de TTS habilitado guardado"
 
 #: src/Core/Plugin.php:1502
-msgid "Falló al guardar el estado de TTS habilitado"
-msgstr ""
+msgid "Could not save the TTS enabled state"
+msgstr "Falló al guardar el estado de TTS habilitado"
 
 #: src/Core/Plugin.php:1507 src/Core/Plugin.php:1571 src/Core/Plugin.php:1635
 #: src/Core/Plugin.php:1706
-msgid "TTSMetaManager no disponible"
-msgstr ""
+msgid "TTSMetaManager not available"
+msgstr "TTSMetaManager no disponible"
 
 #: src/Core/Plugin.php:1512
-msgid "Error al guardar el estado de TTS habilitado"
-msgstr ""
+msgid "Error saving the TTS enabled state"
+msgstr "Error al guardar el estado de TTS habilitado"
 
 #: src/Core/Plugin.php:1561
-msgid "Proveedor de TTS guardado"
-msgstr ""
+msgid "TTS provider saved"
+msgstr "Proveedor de TTS guardado"
 
 #: src/Core/Plugin.php:1566
-msgid "Falló al guardar el proveedor de TTS"
-msgstr ""
+msgid "Could not save the TTS provider"
+msgstr "Falló al guardar el proveedor de TTS"
 
 #: src/Core/Plugin.php:1576
-msgid "Error al guardar el proveedor de TTS"
-msgstr ""
+msgid "Error saving the TTS provider"
+msgstr "Error al guardar el proveedor de TTS"
 
 #: src/Core/Plugin.php:1624
-msgid "Voz de TTS guardada"
-msgstr ""
+msgid "TTS voice saved"
+msgstr "Voz de TTS guardada"
 
 #: src/Core/Plugin.php:1630
-msgid "Falló al guardar la voz de TTS"
-msgstr ""
+msgid "Could not save the TTS voice"
+msgstr "Falló al guardar la voz de TTS"
 
 #: src/Core/Plugin.php:1640
-msgid "Error al guardar la voz de TTS"
-msgstr ""
+msgid "Error saving the TTS voice"
+msgstr "Error al guardar la voz de TTS"
 
 #: src/Core/Plugin.php:1696
-msgid "Recursos de audio por defecto cargados"
-msgstr ""
+msgid "Default audio assets loaded"
+msgstr "Recursos de audio por defecto cargados"
 
 #: src/Core/Plugin.php:1701
-msgid "Falló al cargar recursos de audio por defecto"
-msgstr ""
+msgid "Could not load the default audio assets"
+msgstr "Falló al cargar recursos de audio por defecto"
 
 #: src/Core/Plugin.php:1711
-msgid "No hay recursos de audio por defecto configurados"
-msgstr ""
+msgid "No default audio assets are configured"
+msgstr "No hay recursos de audio por defecto configurados"
 
 #: src/Core/Plugin.php:1716
-msgid "Error al cargar recursos de audio por defecto"
-msgstr ""
+msgid "Error loading the default audio assets"
+msgstr "Error al cargar recursos de audio por defecto"
 
 #. translators: 1: file name, 2: storage provider
 #: src/Exceptions/StorageException.php:109
 #, php-format
-msgid "Error al subir el archivo \"%1$s\" al almacenamiento %2$s"
-msgstr ""
+msgid "Error uploading file \"%1$s\" to %2$s storage"
+msgstr "Error al subir el archivo \"%1$s\" al almacenamiento %2$s"
 
 #. translators: 1: file name, 2: storage provider
 #: src/Exceptions/StorageException.php:145
 #, php-format
-msgid "Error al eliminar el archivo \"%1$s\" del almacenamiento %2$s"
-msgstr ""
+msgid "Error deleting file \"%1$s\" from %2$s storage"
+msgstr "Error al eliminar el archivo \"%1$s\" del almacenamiento %2$s"
 
 #. translators: %s: storage provider
 #: src/Exceptions/StorageException.php:179
 #, php-format
-msgid "Falló la autenticación para el almacenamiento %s"
-msgstr ""
+msgid "Authentication failed for %s storage"
+msgstr "Falló la autenticación para el almacenamiento %s"
 
 #. translators: %s: storage provider
 #: src/Exceptions/StorageException.php:212
 #, php-format
-msgid "Cuota de almacenamiento superada para %s"
-msgstr ""
+msgid "Storage quota exceeded for %s"
+msgstr "Cuota de almacenamiento superada para %s"
 
 #. translators: 1: file name, 2: storage provider
 #: src/Exceptions/StorageException.php:241
 #, php-format
-msgid "Archivo \"%1$s\" no encontrado en el almacenamiento %2$s"
-msgstr ""
+msgid "File \"%1$s\" not found in %2$s storage"
+msgstr "Archivo \"%1$s\" no encontrado en el almacenamiento %2$s"
 
 #. translators: 1: file name, 2: file size, 3: storage provider, 4: max size
 #: src/Exceptions/StorageException.php:275
 #, php-format
-msgid ""
-"El archivo \"%1$s\" es demasiado grande (%2$s). El tamaño máximo para %3$s "
-"es %4$s"
-msgstr ""
+msgid "File \"%1$s\" is too large (%2$s). The maximum size for %3$s is %4$s"
+msgstr "El archivo \"%1$s\" es demasiado grande (%2$s). El tamaño máximo para %3$s es %4$s"
 
 #. translators: 1: operation name, 2: storage provider
 #: src/Exceptions/StorageException.php:313
 #, php-format
-msgid "Error de red durante la operación %1$s con el almacenamiento %2$s"
-msgstr ""
+msgid "Network error during the %1$s operation with %2$s storage"
+msgstr "Error de red durante la operación %1$s con el almacenamiento %2$s"
 
 #: src/Exceptions/TTSException.php:117
-msgid "El contenido del texto es inválido o está vacío."
-msgstr ""
+msgid "The text content is invalid or empty."
+msgstr "El contenido del texto es inválido o está vacío."
 
 #: src/Exceptions/TTSException.php:118
-msgid "Hubo un error con el servicio TTS. Por favor, inténtelo de nuevo."
-msgstr ""
+msgid "There was an error with the TTS service. Please try again."
+msgstr "Hubo un error con el servicio TTS. Por favor, inténtelo de nuevo."
 
 #: src/Exceptions/TTSException.php:119
-msgid ""
-"Se ha superado la cuota del servicio TTS. Por favor, inténtelo más tarde."
-msgstr ""
+msgid "The TTS service quota has been exceeded. Please try again later."
+msgstr "Se ha superado la cuota del servicio TTS. Por favor, inténtelo más tarde."
 
 #: src/Exceptions/TTSException.php:120
-msgid "La voz seleccionada no está disponible."
-msgstr ""
+msgid "The selected voice is not available."
+msgstr "La voz seleccionada no está disponible."
 
 #: src/Exceptions/TTSException.php:121
-msgid "Error de conexión de red. Por favor, verifique su conexión a internet."
-msgstr ""
+msgid "Network connection error. Please check your internet connection."
+msgstr "Error de conexión de red. Por favor, verifique su conexión a internet."
 
 #: src/Exceptions/TTSException.php:122
-msgid "Falló la autenticación. Por favor, verifique sus credenciales de API."
-msgstr ""
+msgid "Authentication failed. Please check your API credentials."
+msgstr "Falló la autenticación. Por favor, verifique sus credenciales de API."
 
 #: src/Exceptions/TTSException.php:123
-msgid "Límite de tasa superado. Por favor, espere antes de intentar de nuevo."
-msgstr ""
+msgid "Rate limit exceeded. Please wait before trying again."
+msgstr "Límite de tasa superado. Por favor, espere antes de intentar de nuevo."
 
 #: src/Exceptions/TTSException.php:124
-msgid "El formato de audio solicitado no es compatible."
-msgstr ""
+msgid "The requested audio format is not supported."
+msgstr "El formato de audio solicitado no es compatible."
 
 #: src/Exceptions/TTSException.php:125
-msgid "El texto es demasiado largo para procesarse."
-msgstr ""
+msgid "The text is too long to be processed."
+msgstr "El texto es demasiado largo para procesarse."
 
 #: src/Exceptions/TTSException.php:126
-msgid ""
-"Error de configuración del plugin. Por favor, verifique su configuración."
-msgstr ""
+msgid "Plugin configuration error. Please check your settings."
+msgstr "Error de configuración del plugin. Por favor, verifique su configuración."
 
 #. translators: %d: number of seconds to wait
 #: src/Services/TTSService.php:123
 #, php-format
-msgid "Límite de solicitudes excedido. Por favor espera %d segundos."
-msgstr ""
+msgid "Request limit exceeded. Please wait %d seconds."
+msgstr "Límite de solicitudes excedido. Por favor espera %d segundos."
 
 #: src/Services/TTSService.php:200
 msgid ""
-"No hay proveedores TTS configurados. Por favor configure al menos un "
-"proveedor en Configuración > Configuración TTS."
-msgstr ""
+"No TTS providers are configured. Please configure at least one provider in "
+"Settings > TTS Settings."
+msgstr "No hay proveedores TTS configurados. Por favor configure al menos un proveedor en Configuración > Configuración TTS."
 
 #. translators: 1: primary storage error, 2: fallback storage error
 #: src/Services/TTSService.php:369
 #, php-format
 msgid ""
-"La generación TTS fue exitosa pero falló el almacenamiento principal (%1$s) "
-"y el de respaldo (%2$s)"
-msgstr ""
+"TTS generation succeeded but both the primary storage (%1$s) and the "
+"fallback storage (%2$s) failed"
+msgstr "La generación TTS fue exitosa pero falló el almacenamiento principal (%1$s) y el de respaldo (%2$s)"
 
 #. translators: 1: provider name, 2: error message
 #: src/Services/TTSService.php:423
 #, php-format
-msgid "La generación TTS falló con %1$s: %2$s"
-msgstr ""
+msgid "TTS generation failed with %1$s: %2$s"
+msgstr "La generación TTS falló con %1$s: %2$s"
 
 #. translators: %s: provider name
 #: src/Services/TTSService.php:439
 #, php-format
 msgid ""
-"La generación TTS falló con el proveedor %s. Por favor verifique su "
-"configuración e intente nuevamente."
-msgstr ""
+"TTS generation failed with the %s provider. Please check its settings and "
+"try again."
+msgstr "La generación TTS falló con el proveedor %s. Por favor verifique su configuración e intente nuevamente."
 
 #: src/Services/TTSService.php:583
-msgid ""
-"Faltan credenciales: guarda la configuración del proveedor antes de probarla."
-msgstr ""
+msgid "Missing credentials: save the provider settings before testing them."
+msgstr "Faltan credenciales: guarda la configuración del proveedor antes de probarla."
 
 #: src/Services/TTSService.php:624
-msgid "No se pudo inicializar el proveedor (¿falta el SDK en vendor/?)."
-msgstr ""
+msgid "Could not initialize the provider (is the SDK missing from vendor/?)."
+msgstr "No se pudo inicializar el proveedor (¿falta el SDK en vendor/?)."
 
 #: src/Services/TTSService.php:628
-msgid "Conexión correcta."
-msgstr ""
+msgid "Connection successful."
+msgstr "Conexión correcta."
 
 #: src/Services/TTSService.php:629
-msgid "El proveedor respondió sin datos."
-msgstr ""
+msgid "The provider responded without data."
+msgstr "El proveedor respondió sin datos."
 
 #. translators: %s: network error message
 #: src/Services/TTSService.php:670
 #, php-format
-msgid "No se pudo conectar con el servicio: %s"
-msgstr ""
+msgid "Could not connect to the service: %s"
+msgstr "No se pudo conectar con el servicio: %s"
 
 #: src/Services/TTSService.php:677
-msgid "Conexión correcta: credenciales aceptadas."
-msgstr ""
+msgid "Connection successful: credentials accepted."
+msgstr "Conexión correcta: credenciales aceptadas."
 
 #: src/Services/TTSService.php:681
-msgid ""
-"Credenciales aceptadas, pero se alcanzó el límite de peticiones (HTTP 429)."
-msgstr ""
+msgid "Credentials accepted, but the request limit was reached (HTTP 429)."
+msgstr "Credenciales aceptadas, pero se alcanzó el límite de peticiones (HTTP 429)."
 
 #. translators: 1: HTTP status code, 2: error detail from the API
 #: src/Services/TTSService.php:688
 #, php-format
-msgid "Credenciales rechazadas (HTTP %1$d). %2$s"
-msgstr ""
+msgid "Credentials rejected (HTTP %1$d). %2$s"
+msgstr "Credenciales rechazadas (HTTP %1$d). %2$s"
 
 #. translators: 1: HTTP status code, 2: error detail from the API
 #: src/Services/TTSService.php:691
 #, php-format
-msgid "El servicio respondió con un error (HTTP %1$d). %2$s"
-msgstr ""
+msgid "The service responded with an error (HTTP %1$d). %2$s"
+msgstr "El servicio respondió con un error (HTTP %1$d). %2$s"
 
 #: src/Services/TTSService.php:780
 msgid ""
-"Ya hay una generación de audio en curso para esta entrada. Espera a que "
-"termine."
-msgstr ""
+"An audio generation is already running for this post. Wait for it to finish."
+msgstr "Ya hay una generación de audio en curso para esta entrada. Espera a que termine."
 
 #: src/Utils/TextProcessor.php:540
 msgid "The text contains too many special characters."
@@ -2058,10 +2149,6 @@ msgstr "Proveedor TTS"
 msgid "No TTS providers are currently enabled. Please go to"
 msgstr "No hay proveedores TTS activados. Ve a"
 
-#: templates/admin/meta-box.php:73
-msgid "TTS Settings"
-msgstr "Configuración TTS"
-
 #: templates/admin/meta-box.php:75
 msgid "to enable at least one provider."
 msgstr "para activar al menos un proveedor."
@@ -2069,10 +2156,6 @@ msgstr "para activar al menos un proveedor."
 #: templates/admin/meta-box.php:79
 msgid "No providers enabled"
 msgstr "No hay proveedores activados"
-
-#: templates/admin/meta-box.php:83
-msgid "Use default provider"
-msgstr "Usar el proveedor predeterminado"
 
 #: templates/admin/meta-box.php:90
 msgid "Default"
@@ -2082,22 +2165,9 @@ msgstr "Predeterminado"
 msgid "Select the TTS provider for this post"
 msgstr "Elige el proveedor TTS para esta entrada"
 
-#: templates/admin/meta-box.php:105 templates/frontend/tts-player.php:177
-msgid "Voice"
-msgstr "Voz"
-
-#: templates/admin/meta-box.php:109 templates/admin/meta-box.php:723
-#: templates/admin/meta-box.php:768 templates/admin/meta-box.php:784
-msgid "Use default voice"
-msgstr "Usar la voz predeterminada"
-
 #: templates/admin/meta-box.php:113
 msgid "Select the voice for text-to-speech conversion"
 msgstr "Elige la voz para la conversión de texto a voz"
-
-#: templates/admin/meta-box.php:126
-msgid "Audio Assets"
-msgstr "Recursos de audio"
 
 #: templates/admin/meta-box.php:127
 msgid "(click to expand)"
@@ -2123,27 +2193,13 @@ msgstr "Audio personalizado (reemplaza al TTS)"
 msgid "DEFAULT"
 msgstr "PREDETERMINADO"
 
-#: templates/admin/meta-box.php:198 templates/admin/meta-box.php:317
-#: templates/admin/meta-box.php:952 templates/frontend/audio-player.php:72
-#: templates/frontend/minimal-player.php:202
-msgid "Your browser does not support the audio element."
-msgstr "Tu navegador no es compatible con el elemento de audio."
-
 #: templates/admin/meta-box.php:205
 msgid "Select Audio"
 msgstr "Seleccionar audio"
 
-#: templates/admin/meta-box.php:206
-msgid "Remove"
-msgstr "Quitar"
-
 #: templates/admin/meta-box.php:208
 msgid "Use Default"
 msgstr "Usar predeterminado"
-
-#: templates/admin/meta-box.php:215
-msgid "Default Volume:"
-msgstr "Volumen predeterminado:"
 
 #: templates/admin/meta-box.php:227
 msgid "Configure audio assets for enhanced playback experience:"
@@ -2189,10 +2245,6 @@ msgstr "Formatos compatibles: MP3, WAV, OGG"
 msgid "Audio Status"
 msgstr "Estado del audio"
 
-#: templates/admin/meta-box.php:247
-msgid "Audio generated successfully"
-msgstr "Audio generado correctamente"
-
 #: templates/admin/meta-box.php:249
 msgid "Listen"
 msgstr "Escuchar"
@@ -2224,11 +2276,6 @@ msgstr "Tamaño del archivo:"
 #: templates/admin/meta-box.php:322
 msgid "Generating audio..."
 msgstr "Generando audio..."
-
-#: templates/admin/meta-box.php:327 templates/admin/meta-box.php:855
-#: templates/admin/meta-box.php:860
-msgid "Audio generation failed"
-msgstr "Falló la generación del audio"
 
 #: templates/admin/meta-box.php:332
 msgid "Audio not generated yet"
@@ -2266,15 +2313,6 @@ msgid ""
 "page to see them in this panel."
 msgstr "Se aplicaron los audios predeterminados (introducción/cierre/fondo). Recarga la página para verlos en este panel."
 
-#: templates/admin/meta-box.php:709 templates/admin/meta-box.php:772
-msgid "Loading voices..."
-msgstr "Cargando voces..."
-
-#: templates/admin/meta-box.php:730 templates/admin/meta-box.php:734
-#: templates/admin/meta-box.php:789 templates/admin/meta-box.php:793
-msgid "Error loading voices"
-msgstr "Error al cargar las voces"
-
 #: templates/admin/meta-box.php:829
 msgid "Please save the post first"
 msgstr "Guarda la entrada primero"
@@ -2298,18 +2336,6 @@ msgstr "¿Seguro que quieres eliminar el audio generado? Esta acción no se pued
 #: templates/admin/meta-box.php:892
 msgid "Deleting..."
 msgstr "Eliminando..."
-
-#: templates/admin/meta-box.php:906 templates/admin/meta-box.php:910
-msgid "Could not delete the audio"
-msgstr "No se pudo eliminar el audio"
-
-#: templates/admin/meta-box.php:931
-msgid "Select Audio File"
-msgstr "Seleccionar archivo de audio"
-
-#: templates/admin/meta-box.php:933
-msgid "Use this audio"
-msgstr "Usar este audio"
 
 #. translators: %s: post title
 #: templates/frontend/audio-player.php:69
@@ -2409,13 +2435,13 @@ msgid "Service:"
 msgstr "Servicio:"
 
 #: wp-tts-plugin.php:98
-msgid "Configuración"
-msgstr ""
+msgid "Settings"
+msgstr "Configuración"
 
 #: wp-tts-plugin.php:109
-msgid "Documentación"
-msgstr ""
+msgid "Documentation"
+msgstr "Documentación"
 
 #: wp-tts-plugin.php:110
-msgid "Soporte"
-msgstr ""
+msgid "Support"
+msgstr "Soporte"

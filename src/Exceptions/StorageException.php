@@ -106,7 +106,7 @@ class StorageException extends TTSException {
 	): self {
 		$message = sprintf(
 			/* translators: 1: file name, 2: storage provider */
-			__( 'Error al subir el archivo "%1$s" al almacenamiento %2$s', 'tts-sesolibre' ),
+			__( 'Error uploading file "%1$s" to %2$s storage', 'tts-sesolibre' ),
 			$filename,
 			$provider
 		);
@@ -142,7 +142,7 @@ class StorageException extends TTSException {
 	): self {
 		$message = sprintf(
 			/* translators: 1: file name, 2: storage provider */
-			__( 'Error al eliminar el archivo "%1$s" del almacenamiento %2$s', 'tts-sesolibre' ),
+			__( 'Error deleting file "%1$s" from %2$s storage', 'tts-sesolibre' ),
 			$fileUrl,
 			$provider
 		);
@@ -176,7 +176,7 @@ class StorageException extends TTSException {
 	): self {
 		$message = sprintf(
 			/* translators: %s: storage provider */
-			__( 'Falló la autenticación para el almacenamiento %s', 'tts-sesolibre' ),
+			__( 'Authentication failed for %s storage', 'tts-sesolibre' ),
 			$provider
 		);
 
@@ -209,7 +209,7 @@ class StorageException extends TTSException {
 	): self {
 		$message = sprintf(
 			/* translators: %s: storage provider */
-			__( 'Cuota de almacenamiento superada para %s', 'tts-sesolibre' ),
+			__( 'Storage quota exceeded for %s', 'tts-sesolibre' ),
 			$provider
 		);
 
@@ -238,7 +238,7 @@ class StorageException extends TTSException {
 	): self {
 		$message = sprintf(
 			/* translators: 1: file name, 2: storage provider */
-			__( 'Archivo "%1$s" no encontrado en el almacenamiento %2$s', 'tts-sesolibre' ),
+			__( 'File "%1$s" not found in %2$s storage', 'tts-sesolibre' ),
 			$filename,
 			$provider
 		);
@@ -272,7 +272,7 @@ class StorageException extends TTSException {
 	): self {
 		$message = sprintf(
 			/* translators: 1: file name, 2: file size, 3: storage provider, 4: max size */
-			__( 'El archivo "%1$s" es demasiado grande (%2$s). El tamaño máximo para %3$s es %4$s', 'tts-sesolibre' ),
+			__( 'File "%1$s" is too large (%2$s). The maximum size for %3$s is %4$s', 'tts-sesolibre' ),
 			$filename,
 			size_format( $fileSize ),
 			$provider,
@@ -310,7 +310,7 @@ class StorageException extends TTSException {
 	): self {
 		$message = sprintf(
 			/* translators: 1: operation name, 2: storage provider */
-			__( 'Error de red durante la operación %1$s con el almacenamiento %2$s', 'tts-sesolibre' ),
+			__( 'Network error during the %1$s operation with %2$s storage', 'tts-sesolibre' ),
 			$operation,
 			$provider
 		);

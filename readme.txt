@@ -4,7 +4,7 @@ Tags: text-to-speech, tts, audio, accessibility, podcast
 Requires at least: 6.1
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 2.2.0
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,9 +24,9 @@ Features:
 * Text editing before generation, with per-provider cost estimates.
 * Provider API keys encrypted at rest.
 * Text editor before generation with language-aware cleaning for Spanish and English (abbreviations, symbols, links, headings).
-* Post editor and player in English with a bundled Spanish translation.
+* English interface with a complete bundled Spanish translation.
 
-Languages: the post editor box and the front-end player are translatable (English source, Spanish translation included for all Spanish locales). The settings screens currently use Spanish.
+Languages: the plugin is written in English and includes a complete Spanish translation, used for every Spanish locale (es_ES, es_MX, es_AR…).
 
 == Installation ==
 
@@ -50,6 +50,11 @@ Locally in `wp-content/uploads/tts-audio/` by default. You can also publish epis
 Provider keys are encrypted at rest (AES-256-GCM, keyed from your WordPress salts) before being stored in the database.
 
 == Changelog ==
+
+= 2.3.0 =
+* Settings, tools and all remaining admin and server messages now use English as the source language; the bundled Spanish translation covers the whole plugin, so English sites get an English admin and Spanish sites keep the same Spanish texts as before.
+* Admin JavaScript messages (voice loading, tools, connection tests) are translatable.
+* The tools page test result no longer inserts server messages as HTML.
 
 = 2.2.0 =
 * Rewritten "Edit Text for TTS Generation" editor: text language (Spanish/English, auto-detected), language-aware "Clean text for speech" (links, formatting marks, abbreviations, symbols, headings) with undo, estimated audio duration, unsaved-changes warning, in-dialog messages instead of pop-ups, keyboard support (Esc, Ctrl+S) and accessible dialog markup.

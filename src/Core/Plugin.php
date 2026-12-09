@@ -532,7 +532,7 @@ class Plugin {
 		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) ), 'wp_tts_generate_audio' ) ||
 			! current_user_can( 'edit_posts' ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Falló la verificación de seguridad', 'tts-sesolibre' )
+				'message' => __( 'Security check failed', 'tts-sesolibre' )
 			], 403 );
 			return;
 		}
@@ -541,14 +541,14 @@ class Plugin {
 
 		if ( ! $post_id ) {
 			wp_send_json_error( [
-				'message' => __( 'ID de entrada inválido', 'tts-sesolibre' )
+				'message' => __( 'Invalid post ID', 'tts-sesolibre' )
 			] );
 			return;
 		}
 
 		if ( ! current_user_can( 'edit_post', $post_id ) ) {
 			wp_send_json_error( [
-				'message' => __( 'No tienes permiso para editar esta entrada', 'tts-sesolibre' )
+				'message' => __( 'You are not allowed to edit this post', 'tts-sesolibre' )
 			], 403 );
 			return;
 		}
@@ -571,7 +571,7 @@ class Plugin {
 					'audio_url' => $result->url,
 					'duration'  => $result->duration ?? 0,
 					'provider'  => $result->provider ?? '',
-					'message'   => __( 'Audio generado exitosamente', 'tts-sesolibre' ),
+					'message'   => __( 'Audio generated successfully', 'tts-sesolibre' ),
 				] );
 			} else {
 				$this->container->get( 'logger' )->error( 'Audio generation returned invalid result', [
@@ -580,7 +580,7 @@ class Plugin {
 				] );
 
 				wp_send_json_error( [
-					'message' => __( 'Falló la generación de audio: Resultado inválido devuelto', 'tts-sesolibre' ),
+					'message' => __( 'Audio generation failed: invalid result returned', 'tts-sesolibre' ),
 				] );
 			}
 		} catch ( \Exception $e ) {
@@ -591,7 +591,7 @@ class Plugin {
 			] );
 
 			wp_send_json_error( [
-				'message' => __( 'Falló la generación de audio', 'tts-sesolibre' ),
+				'message' => __( 'Audio generation failed', 'tts-sesolibre' ),
 				'error'   => $e->getMessage(),
 			] );
 		}
@@ -607,12 +607,12 @@ class Plugin {
 		// which is created for the 'wp_tts_admin' action.
 		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) ), 'wp_tts_admin' ) ||
 			! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Falló la verificación de seguridad', 'tts-sesolibre' ) );
+			wp_die( esc_html__( 'Security check failed', 'tts-sesolibre' ) );
 		}
 
 		$provider = sanitize_key( wp_unslash( $_POST['provider'] ?? '' ) );
 		if ( ! in_array( $provider, array( 'google', 'openai', 'elevenlabs', 'cartesia', 'azure_tts', 'amazon_polly' ), true ) ) {
-			wp_send_json_error( array( 'message' => __( 'Proveedor desconocido.', 'tts-sesolibre' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Unknown provider.', 'tts-sesolibre' ) ), 400 );
 		}
 
 		try {
@@ -630,7 +630,7 @@ class Plugin {
 		} catch ( \Exception $e ) {
 			wp_send_json_error(
 				array(
-					'message' => __( 'Falló la validación del proveedor', 'tts-sesolibre' ),
+					'message' => __( 'Provider validation failed', 'tts-sesolibre' ),
 					'error'   => $e->getMessage(),
 				)
 			);
@@ -645,7 +645,7 @@ class Plugin {
 		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) ), 'wp_tts_admin' ) ||
 			! current_user_can( 'edit_posts' ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Falló la verificación de seguridad', 'tts-sesolibre' )
+				'message' => __( 'Security check failed', 'tts-sesolibre' )
 			], 403 );
 			return;
 		}
@@ -682,13 +682,13 @@ class Plugin {
 		// Verify nonce and permissions
 		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) ), 'wp_tts_delete_audio' ) ||
 			! current_user_can( 'edit_posts' ) ) {
-			wp_die( esc_html__( 'Falló la verificación de seguridad', 'tts-sesolibre' ) );
+			wp_die( esc_html__( 'Security check failed', 'tts-sesolibre' ) );
 		}
 
 		$post_id = intval( $_POST['post_id'] );
 
 		if ( ! $post_id || ! current_user_can( 'edit_post', $post_id ) ) {
-			wp_die( esc_html__( 'No tienes permiso para editar esta entrada', 'tts-sesolibre' ) );
+			wp_die( esc_html__( 'You are not allowed to edit this post', 'tts-sesolibre' ) );
 		}
 
 		try {
@@ -751,7 +751,7 @@ class Plugin {
 
 			wp_send_json_success(
 				array(
-					'message' => __( 'Audio eliminado exitosamente', 'tts-sesolibre' ),
+					'message' => __( 'Audio deleted successfully', 'tts-sesolibre' ),
 				)
 			);
 		} catch ( \Exception $e ) {
@@ -765,7 +765,7 @@ class Plugin {
 
 			wp_send_json_error(
 				array(
-					'message' => __( 'Falló la eliminación del audio', 'tts-sesolibre' ),
+					'message' => __( 'Could not delete the audio', 'tts-sesolibre' ),
 					'error'   => $e->getMessage(),
 				)
 			);
@@ -981,8 +981,8 @@ class Plugin {
 			'adminNonce' => wp_create_nonce( 'wp_tts_admin' ),
 			'generateNonce' => wp_create_nonce( 'wp_tts_generate_audio' ),
 			'deleteNonce' => wp_create_nonce( 'wp_tts_delete_audio' ),
-			'mediaTitle' => __( 'Seleccionar Archivo de Audio', 'tts-sesolibre' ),
-			'mediaButton' => __( 'Usar este audio', 'tts-sesolibre' ),
+			'mediaTitle' => __( 'Select Audio File', 'tts-sesolibre' ),
+			'mediaButton' => __( 'Use this audio', 'tts-sesolibre' ),
 		] );
 		
 	}
@@ -1025,7 +1025,7 @@ class Plugin {
 				return '<div class="wp-tts-editor-notice" style="padding:8px 12px;border-left:4px solid #dba617;background:#fcf9e8;font-size:13px;">'
 					. sprintf(
 						/* translators: %s: edit post URL */
-						__( 'TTS: aún no hay audio generado para esta entrada. <a href="%s">Generar audio</a> (este aviso solo lo ven los editores).', 'tts-sesolibre' ),
+						__( 'TTS: no audio has been generated for this post yet. <a href="%s">Generate audio</a> (only editors see this notice).', 'tts-sesolibre' ),
 						esc_url( get_edit_post_link( $post_id ) )
 					)
 					. '</div>';
@@ -1454,7 +1454,7 @@ class Plugin {
 		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) ), 'wp_tts_auto_save' ) ||
 			! current_user_can( 'edit_posts' ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Falló la verificación de seguridad', 'tts-sesolibre' )
+				'message' => __( 'Security check failed', 'tts-sesolibre' )
 			], 403 );
 			return;
 		}
@@ -1464,14 +1464,14 @@ class Plugin {
 
 		if ( ! $post_id ) {
 			wp_send_json_error( [
-				'message' => __( 'ID de entrada inválido', 'tts-sesolibre' )
+				'message' => __( 'Invalid post ID', 'tts-sesolibre' )
 			] );
 			return;
 		}
 
 		if ( ! current_user_can( 'edit_post', $post_id ) ) {
 			wp_send_json_error( [
-				'message' => __( 'No tienes permiso para editar esta entrada', 'tts-sesolibre' )
+				'message' => __( 'You are not allowed to edit this post', 'tts-sesolibre' )
 			], 403 );
 			return;
 		}
@@ -1493,23 +1493,23 @@ class Plugin {
 				
 				if ( $result ) {
 					wp_send_json_success( [
-						'message' => __( 'Estado de TTS habilitado guardado', 'tts-sesolibre' ),
+						'message' => __( 'TTS enabled state saved', 'tts-sesolibre' ),
 						'enabled' => $enabled,
 						'load_defaults' => $is_first_time
 					] );
 				} else {
 					wp_send_json_error( [
-						'message' => __( 'Falló al guardar el estado de TTS habilitado', 'tts-sesolibre' )
+						'message' => __( 'Could not save the TTS enabled state', 'tts-sesolibre' )
 					] );
 				}
 			} else {
 				wp_send_json_error( [
-					'message' => __( 'TTSMetaManager no disponible', 'tts-sesolibre' )
+					'message' => __( 'TTSMetaManager not available', 'tts-sesolibre' )
 				] );
 			}
 		} catch ( \Exception $e ) {
 			wp_send_json_error( [
-				'message' => __( 'Error al guardar el estado de TTS habilitado', 'tts-sesolibre' ),
+				'message' => __( 'Error saving the TTS enabled state', 'tts-sesolibre' ),
 				'error' => $e->getMessage()
 			] );
 		}
@@ -1523,7 +1523,7 @@ class Plugin {
 		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) ), 'wp_tts_auto_save' ) ||
 			! current_user_can( 'edit_posts' ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Falló la verificación de seguridad', 'tts-sesolibre' )
+				'message' => __( 'Security check failed', 'tts-sesolibre' )
 			], 403 );
 			return;
 		}
@@ -1533,14 +1533,14 @@ class Plugin {
 
 		if ( ! $post_id ) {
 			wp_send_json_error( [
-				'message' => __( 'ID de entrada inválido', 'tts-sesolibre' )
+				'message' => __( 'Invalid post ID', 'tts-sesolibre' )
 			] );
 			return;
 		}
 
 		if ( ! current_user_can( 'edit_post', $post_id ) ) {
 			wp_send_json_error( [
-				'message' => __( 'No tienes permiso para editar esta entrada', 'tts-sesolibre' )
+				'message' => __( 'You are not allowed to edit this post', 'tts-sesolibre' )
 			], 403 );
 			return;
 		}
@@ -1558,22 +1558,22 @@ class Plugin {
 				
 				if ( $result ) {
 					wp_send_json_success( [
-						'message' => __( 'Proveedor de TTS guardado', 'tts-sesolibre' ),
+						'message' => __( 'TTS provider saved', 'tts-sesolibre' ),
 						'provider' => $provider
 					] );
 				} else {
 					wp_send_json_error( [
-						'message' => __( 'Falló al guardar el proveedor de TTS', 'tts-sesolibre' )
+						'message' => __( 'Could not save the TTS provider', 'tts-sesolibre' )
 					] );
 				}
 			} else {
 				wp_send_json_error( [
-					'message' => __( 'TTSMetaManager no disponible', 'tts-sesolibre' )
+					'message' => __( 'TTSMetaManager not available', 'tts-sesolibre' )
 				] );
 			}
 		} catch ( \Exception $e ) {
 			wp_send_json_error( [
-				'message' => __( 'Error al guardar el proveedor de TTS', 'tts-sesolibre' ),
+				'message' => __( 'Error saving the TTS provider', 'tts-sesolibre' ),
 				'error' => $e->getMessage()
 			] );
 		}
@@ -1587,7 +1587,7 @@ class Plugin {
 		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) ), 'wp_tts_auto_save' ) ||
 			! current_user_can( 'edit_posts' ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Falló la verificación de seguridad', 'tts-sesolibre' )
+				'message' => __( 'Security check failed', 'tts-sesolibre' )
 			], 403 );
 			return;
 		}
@@ -1598,14 +1598,14 @@ class Plugin {
 
 		if ( ! $post_id ) {
 			wp_send_json_error( [
-				'message' => __( 'ID de entrada inválido', 'tts-sesolibre' )
+				'message' => __( 'Invalid post ID', 'tts-sesolibre' )
 			] );
 			return;
 		}
 
 		if ( ! current_user_can( 'edit_post', $post_id ) ) {
 			wp_send_json_error( [
-				'message' => __( 'No tienes permiso para editar esta entrada', 'tts-sesolibre' )
+				'message' => __( 'You are not allowed to edit this post', 'tts-sesolibre' )
 			], 403 );
 			return;
 		}
@@ -1621,23 +1621,23 @@ class Plugin {
 				
 				if ( $result ) {
 					wp_send_json_success( [
-						'message' => __( 'Voz de TTS guardada', 'tts-sesolibre' ),
+						'message' => __( 'TTS voice saved', 'tts-sesolibre' ),
 						'provider' => $provider,
 						'voice_id' => $voice_id
 					] );
 				} else {
 					wp_send_json_error( [
-						'message' => __( 'Falló al guardar la voz de TTS', 'tts-sesolibre' )
+						'message' => __( 'Could not save the TTS voice', 'tts-sesolibre' )
 					] );
 				}
 			} else {
 				wp_send_json_error( [
-					'message' => __( 'TTSMetaManager no disponible', 'tts-sesolibre' )
+					'message' => __( 'TTSMetaManager not available', 'tts-sesolibre' )
 				] );
 			}
 		} catch ( \Exception $e ) {
 			wp_send_json_error( [
-				'message' => __( 'Error al guardar la voz de TTS', 'tts-sesolibre' ),
+				'message' => __( 'Error saving the TTS voice', 'tts-sesolibre' ),
 				'error' => $e->getMessage()
 			] );
 		}
@@ -1651,7 +1651,7 @@ class Plugin {
 		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) ), 'wp_tts_auto_save' ) ||
 			! current_user_can( 'edit_posts' ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Falló la verificación de seguridad', 'tts-sesolibre' )
+				'message' => __( 'Security check failed', 'tts-sesolibre' )
 			], 403 );
 			return;
 		}
@@ -1660,14 +1660,14 @@ class Plugin {
 
 		if ( ! $post_id ) {
 			wp_send_json_error( [
-				'message' => __( 'ID de entrada inválido', 'tts-sesolibre' )
+				'message' => __( 'Invalid post ID', 'tts-sesolibre' )
 			] );
 			return;
 		}
 
 		if ( ! current_user_can( 'edit_post', $post_id ) ) {
 			wp_send_json_error( [
-				'message' => __( 'No tienes permiso para editar esta entrada', 'tts-sesolibre' )
+				'message' => __( 'You are not allowed to edit this post', 'tts-sesolibre' )
 			], 403 );
 			return;
 		}
@@ -1693,27 +1693,27 @@ class Plugin {
 					
 					if ( $result ) {
 						wp_send_json_success( [
-							'message' => __( 'Recursos de audio por defecto cargados', 'tts-sesolibre' ),
+							'message' => __( 'Default audio assets loaded', 'tts-sesolibre' ),
 							'assets' => $audio_assets
 						] );
 					} else {
 						wp_send_json_error( [
-							'message' => __( 'Falló al cargar recursos de audio por defecto', 'tts-sesolibre' )
+							'message' => __( 'Could not load the default audio assets', 'tts-sesolibre' )
 						] );
 					}
 				} else {
 					wp_send_json_error( [
-						'message' => __( 'TTSMetaManager no disponible', 'tts-sesolibre' )
+						'message' => __( 'TTSMetaManager not available', 'tts-sesolibre' )
 					] );
 				}
 			} else {
 				wp_send_json_success( [
-					'message' => __( 'No hay recursos de audio por defecto configurados', 'tts-sesolibre' )
+					'message' => __( 'No default audio assets are configured', 'tts-sesolibre' )
 				] );
 			}
 		} catch ( \Exception $e ) {
 			wp_send_json_error( [
-				'message' => __( 'Error al cargar recursos de audio por defecto', 'tts-sesolibre' ),
+				'message' => __( 'Error loading the default audio assets', 'tts-sesolibre' ),
 				'error' => $e->getMessage()
 			] );
 		}

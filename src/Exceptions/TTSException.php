@@ -114,16 +114,16 @@ class TTSException extends \Exception {
 	 */
 	public function getUserMessage(): string {
 		$userMessages = array(
-			'INVALID_TEXT'         => __( 'El contenido del texto es inválido o está vacío.', 'tts-sesolibre' ),
-			'PROVIDER_ERROR'       => __( 'Hubo un error con el servicio TTS. Por favor, inténtelo de nuevo.', 'tts-sesolibre' ),
-			'QUOTA_EXCEEDED'       => __( 'Se ha superado la cuota del servicio TTS. Por favor, inténtelo más tarde.', 'tts-sesolibre' ),
-			'INVALID_VOICE'        => __( 'La voz seleccionada no está disponible.', 'tts-sesolibre' ),
-			'NETWORK_ERROR'        => __( 'Error de conexión de red. Por favor, verifique su conexión a internet.', 'tts-sesolibre' ),
-			'AUTHENTICATION_ERROR' => __( 'Falló la autenticación. Por favor, verifique sus credenciales de API.', 'tts-sesolibre' ),
-			'RATE_LIMIT_EXCEEDED'  => __( 'Límite de tasa superado. Por favor, espere antes de intentar de nuevo.', 'tts-sesolibre' ),
-			'UNSUPPORTED_FORMAT'   => __( 'El formato de audio solicitado no es compatible.', 'tts-sesolibre' ),
-			'TEXT_TOO_LONG'        => __( 'El texto es demasiado largo para procesarse.', 'tts-sesolibre' ),
-			'CONFIGURATION_ERROR'  => __( 'Error de configuración del plugin. Por favor, verifique su configuración.', 'tts-sesolibre' ),
+			'INVALID_TEXT'         => __( 'The text content is invalid or empty.', 'tts-sesolibre' ),
+			'PROVIDER_ERROR'       => __( 'There was an error with the TTS service. Please try again.', 'tts-sesolibre' ),
+			'QUOTA_EXCEEDED'       => __( 'The TTS service quota has been exceeded. Please try again later.', 'tts-sesolibre' ),
+			'INVALID_VOICE'        => __( 'The selected voice is not available.', 'tts-sesolibre' ),
+			'NETWORK_ERROR'        => __( 'Network connection error. Please check your internet connection.', 'tts-sesolibre' ),
+			'AUTHENTICATION_ERROR' => __( 'Authentication failed. Please check your API credentials.', 'tts-sesolibre' ),
+			'RATE_LIMIT_EXCEEDED'  => __( 'Rate limit exceeded. Please wait before trying again.', 'tts-sesolibre' ),
+			'UNSUPPORTED_FORMAT'   => __( 'The requested audio format is not supported.', 'tts-sesolibre' ),
+			'TEXT_TOO_LONG'        => __( 'The text is too long to be processed.', 'tts-sesolibre' ),
+			'CONFIGURATION_ERROR'  => __( 'Plugin configuration error. Please check your settings.', 'tts-sesolibre' ),
 		);
 
 		return $userMessages[ $this->getErrorType() ] ?? $this->getMessage();

@@ -7,6 +7,18 @@ jQuery(document).ready(function($) {
         return;
     }
 
+    // Translated UI strings (AdminInterface::getAdminScriptStrings()), with
+    // English fallbacks.
+    const t = function(key, fallback) {
+        return (wpTtsAdmin.i18n && wpTtsAdmin.i18n[key]) || fallback;
+    };
+    const $message = function(text, isError) {
+        return $('<p>').css('color', isError ? '#d63638' : '').text(text);
+    };
+    const $option = function(text) {
+        return $('<option value="">').text(text);
+    };
+
     // Debug: Log that admin.js is loading
 
     // Test TTS Generation on Tools Page
@@ -16,12 +28,12 @@ jQuery(document).ready(function($) {
         const resultDiv = $('#test-result');
 
         if (!testText.trim()) {
-            resultDiv.html('<p style="color: red;">Please enter some text to generate audio.</p>');
+            resultDiv.empty().append($message(t('enterTestText', 'Please enter some text to generate audio.'), true));
             return;
         }
 
-        button.prop('disabled', true).text('Generating...');
-        resultDiv.html('<p>Processing...</p>');
+        button.prop('disabled', true).text(t('generating', 'Generating…'));
+        resultDiv.empty().append($message(t('processing', 'Processing…')));
 
         $.ajax({
             url: wpTtsAdmin.ajaxUrl, // Localized from PHP
@@ -33,25 +45,25 @@ jQuery(document).ready(function($) {
             },
             success: function(response) {
                 if (response.success) {
-                    let audioPlayer = '<p>Test audio generated successfully:</p>';
-                    audioPlayer += '<audio controls src="' + response.data.audio_url + '"></audio>';
-                    if(response.data.provider) {
-                        audioPlayer += '<p><small>Provider used: ' + response.data.provider + '</small></p>';
+                    resultDiv.empty().append(
+                        $message(t('testAudioOk', 'Test audio generated successfully:')),
+                        $('<audio controls>').attr('src', response.data.audio_url)
+                    );
+                    if (response.data.provider) {
+                        resultDiv.append($('<p>').append($('<small>').text(t('providerUsed', 'Provider used:') + ' ' + response.data.provider)));
                     }
-                    resultDiv.html(audioPlayer);
                 } else {
-                    let errorMessage = '<p style="color: red;">Error: ' + (response.data.message || 'Unknown error occurred.') + '</p>';
+                    resultDiv.empty().append($message(t('errorPrefix', 'Error:') + ' ' + (response.data.message || t('unknownError', 'Unexpected error.')), true));
                     if (response.data.error_details) {
-                        errorMessage += '<p style="color: red;"><small>Details: ' + response.data.error_details + '</small></p>';
+                        resultDiv.append($message(t('details', 'Details:') + ' ' + response.data.error_details, true));
                     }
-                    resultDiv.html(errorMessage);
                 }
             },
             error: function(jqXHR, textStatus, errorThrown) {
-                resultDiv.html('<p style="color: red;">AJAX Error: ' + textStatus + ' - ' + errorThrown + '</p>');
+                resultDiv.empty().append($message(t('connectionError', 'Connection error') + ': ' + textStatus + ' ' + errorThrown, true));
             },
             complete: function() {
-                button.prop('disabled', false).text('Generate Test Audio');
+                button.prop('disabled', false).text(t('generateTestAudio', 'Generate Test Audio'));
             }
         });
     });
@@ -116,12 +128,12 @@ jQuery(document).ready(function($) {
                     });
                 } else {
                     console.error('Failed to save player settings:', response.data.message);
-                    alert('Error saving settings: ' + response.data.message);
+                    alert(t('settingsSaveError', 'Error saving settings:') + ' ' + response.data.message);
                 }
             },
             error: function(jqXHR, textStatus, errorThrown) {
                 console.error('AJAX error saving player settings:', textStatus, errorThrown);
-                alert('AJAX error saving settings');
+                alert(t('settingsSaveError', 'Error saving settings:') + ' ' + t('connectionError', 'Connection error'));
             }
         });
     });
@@ -145,10 +157,10 @@ jQuery(document).ready(function($) {
     // Voice Preview Tool - with robust event handling
     function loadVoicesForProvider(providerElement, voiceElement, provider) {
         
-        voiceElement.prop('disabled', true).html('<option>Cargando voces...</option>');
+        voiceElement.prop('disabled', true).html($option(t('loadingVoices', 'Loading voices...')));
         
         if (!provider) {
-            voiceElement.html('<option value="">Selecciona primero un proveedor</option>').prop('disabled', true);
+            voiceElement.html($option(t('selectProviderFirst', 'Select a provider first'))).prop('disabled', true);
             return;
         }
         
@@ -170,11 +182,11 @@ jQuery(document).ready(function($) {
                     });
                     voiceElement.prop('disabled', false);
                 } else {
-                    voiceElement.html('<option value="">No hay voces disponibles</option>').prop('disabled', true);
+                    voiceElement.html($option(t('noVoices', 'No voices available'))).prop('disabled', true);
                 }
             },
             error: function(xhr, status, error) {
-                voiceElement.html('<option value="">Error cargando voces</option>').prop('disabled', true);
+                voiceElement.html($option(t('errorLoadingVoices', 'Error loading voices'))).prop('disabled', true);
                 console.error('Error loading voices:', error);
             }
         });
@@ -224,11 +236,11 @@ jQuery(document).ready(function($) {
         const resultDiv = $('#preview_result');
         
         if (!provider || !voice || !text.trim()) {
-            alert('Por favor completa todos los campos');
+            alert(t('fillAllFields', 'Please fill in all fields'));
             return;
         }
         
-        button.prop('disabled', true).text('Generando...');
+        button.prop('disabled', true).text(t('generating', 'Generating…'));
         
         $.ajax({
             url: wpTtsAdmin.ajaxUrl,
@@ -245,14 +257,14 @@ jQuery(document).ready(function($) {
                     $('#preview_audio_source').attr('src', response.data.audio_url);
                     resultDiv.show();
                 } else {
-                    alert('Error: ' + (response.data.message || 'Error generando preview'));
+                    alert(t('errorPrefix', 'Error:') + ' ' + (response.data.message || t('previewFailed', 'Preview failed')));
                 }
             },
             error: function() {
-                alert('Error de conexión generando preview');
+                alert(t('connectionError', 'Connection error'));
             },
             complete: function() {
-                button.prop('disabled', false).text('Generar Vista Previa');
+                button.prop('disabled', false).text(t('generatePreview', 'Generate Preview'));
             }
         });
     });
@@ -263,7 +275,7 @@ jQuery(document).ready(function($) {
         const voiceSelect = $('#custom_voice');
         
         if (!provider) {
-            voiceSelect.html('<option value="">Usar voz predeterminada</option>').prop('disabled', false);
+            voiceSelect.html($option(t('useDefaultVoice', 'Use default voice'))).prop('disabled', false);
             return;
         }
         
@@ -274,11 +286,11 @@ jQuery(document).ready(function($) {
     function loadVoicesForCustomProvider(providerElement, voiceElement, provider) {
         
         if (!provider) {
-            voiceElement.html('<option value="">Usar voz predeterminada</option>').prop('disabled', false);
+            voiceElement.html($option(t('useDefaultVoice', 'Use default voice'))).prop('disabled', false);
             return;
         }
         
-        voiceElement.prop('disabled', true).html('<option>Cargando voces...</option>');
+        voiceElement.prop('disabled', true).html($option(t('loadingVoices', 'Loading voices...')));
         
         $.ajax({
             url: wpTtsAdmin.ajaxUrl,
@@ -298,11 +310,11 @@ jQuery(document).ready(function($) {
                     });
                     voiceElement.prop('disabled', false);
                 } else {
-                    voiceElement.html('<option value="">No hay voces disponibles</option>').prop('disabled', true);
+                    voiceElement.html($option(t('noVoices', 'No voices available'))).prop('disabled', true);
                 }
             },
             error: function(xhr, status, error) {
-                voiceElement.html('<option value="">Error cargando voces</option>').prop('disabled', true);
+                voiceElement.html($option(t('errorLoadingVoices', 'Error loading voices'))).prop('disabled', true);
                 console.error('Error loading custom voices:', error);
             }
         });
@@ -341,14 +353,14 @@ jQuery(document).ready(function($) {
         const button = $(this);
         
         if (!text.trim()) {
-            alert('Por favor ingresa el texto a generar');
+            alert(t('enterTextToGenerate', 'Please enter some text to generate'));
             return;
         }
         
-        button.prop('disabled', true).text('Generando...');
+        button.prop('disabled', true).text(t('generating', 'Generating…'));
         $('#custom_generation_progress').show();
         $('#custom_progress_fill').css('width', '20%');
-        $('#custom_progress_text').text('Enviando solicitud...');
+        $('#custom_progress_text').text(t('sendingRequest', 'Sending request…'));
         
         $.ajax({
             url: wpTtsAdmin.ajaxUrl,
@@ -362,21 +374,21 @@ jQuery(document).ready(function($) {
             },
             success: function(response) {
                 $('#custom_progress_fill').css('width', '100%');
-                $('#custom_progress_text').text('Completado');
+                $('#custom_progress_text').text(t('completed', 'Completed'));
                 
                 if (response.success && response.data.audio_url) {
                     $('#custom_audio_source').attr('src', response.data.audio_url);
                     $('#custom_download_link').attr('href', response.data.audio_url);
                     $('#custom_result').show();
                 } else {
-                    alert('Error: ' + (response.data.message || 'Error generando audio'));
+                    alert(t('errorPrefix', 'Error:') + ' ' + (response.data.message || t('errorGeneratingAudio', 'Error generating audio')));
                 }
             },
             error: function() {
-                alert('Error de conexión generando audio');
+                alert(t('connectionErrorGenerating', 'Connection error while generating audio'));
             },
             complete: function() {
-                button.prop('disabled', false).text('Generar Audio');
+                button.prop('disabled', false).text(t('generateAudio', 'Generate Audio'));
                 setTimeout(function() {
                     $('#custom_generation_progress').hide();
                     $('#custom_progress_fill').css('width', '0%');
@@ -391,11 +403,11 @@ jQuery(document).ready(function($) {
         const button = $(this);
         
         if (!postId) {
-            alert('Por favor ingresa un ID de post válido');
+            alert(t('enterValidPostId', 'Please enter a valid post ID'));
             return;
         }
         
-        button.prop('disabled', true).text('Extrayendo...');
+        button.prop('disabled', true).text(t('extracting', 'Extracting…'));
         
         $.ajax({
             url: wpTtsAdmin.ajaxUrl,
@@ -409,16 +421,16 @@ jQuery(document).ready(function($) {
                 if (response.success && response.data.content) {
                     $('#editor_text').val(response.data.content);
                     $('#editor_text_row, #editor_controls_row').show();
-                    $('#editor_post_title').text(response.data.title || 'Post #' + postId);
+                    $('#editor_post_title').text(response.data.title || ('#' + postId));
                 } else {
-                    alert('Error: ' + (response.data.message || 'No se pudo extraer el contenido'));
+                    alert(t('errorPrefix', 'Error:') + ' ' + (response.data.message || t('errorExtracting', 'Error extracting content')));
                 }
             },
             error: function() {
-                alert('Error de conexión extrayendo contenido');
+                alert(t('connectionErrorExtracting', 'Connection error while extracting content'));
             },
             complete: function() {
-                button.prop('disabled', false).text('Extraer Contenido');
+                button.prop('disabled', false).text(t('extractContent', 'Extract Content'));
             }
         });
     });
@@ -429,11 +441,11 @@ jQuery(document).ready(function($) {
         const button = $(this);
         
         if (!postId || !content.trim()) {
-            alert('ID de post y contenido son requeridos');
+            alert(t('postIdAndTextRequired', 'Post ID and text are required'));
             return;
         }
         
-        button.prop('disabled', true).text('Guardando...');
+        button.prop('disabled', true).text(t('saving', 'Saving…'));
         
         $.ajax({
             url: wpTtsAdmin.ajaxUrl,
@@ -446,16 +458,16 @@ jQuery(document).ready(function($) {
             },
             success: function(response) {
                 if (response.success) {
-                    alert('Texto guardado exitosamente');
+                    alert(t('textSaved', 'Text saved successfully'));
                 } else {
-                    alert('Error: ' + (response.data.message || 'Error guardando texto'));
+                    alert(t('errorPrefix', 'Error:') + ' ' + (response.data.message || t('errorSavingText', 'Error saving text')));
                 }
             },
             error: function() {
-                alert('Error de conexión guardando texto');
+                alert(t('connectionErrorSaving', 'Connection error while saving text'));
             },
             complete: function() {
-                button.prop('disabled', false).text('Guardar Texto Editado');
+                button.prop('disabled', false).text(t('saveEditedText', 'Save Edited Text'));
             }
         });
     });
@@ -466,11 +478,11 @@ jQuery(document).ready(function($) {
         const button = $(this);
         
         if (!postId || !content.trim()) {
-            alert('ID de post y contenido son requeridos');
+            alert(t('postIdAndTextRequired', 'Post ID and text are required'));
             return;
         }
         
-        button.prop('disabled', true).text('Generando TTS...');
+        button.prop('disabled', true).text(t('generating', 'Generating…'));
         
         $.ajax({
             url: wpTtsAdmin.ajaxUrl,
@@ -483,16 +495,16 @@ jQuery(document).ready(function($) {
             },
             success: function(response) {
                 if (response.success) {
-                    alert('Audio TTS generado exitosamente para el post #' + postId);
+                    alert(t('audioGeneratedForPost', 'TTS audio generated for post #%d').replace('%d', postId));
                 } else {
-                    alert('Error: ' + (response.data.message || 'Error generando TTS'));
+                    alert(t('errorPrefix', 'Error:') + ' ' + (response.data.message || t('errorGeneratingAudio', 'Error generating audio')));
                 }
             },
             error: function() {
-                alert('Error de conexión generando TTS');
+                alert(t('connectionErrorGenerating', 'Connection error while generating audio'));
             },
             complete: function() {
-                button.prop('disabled', false).text('Generar TTS desde Texto Editado');
+                button.prop('disabled', false).text(t('generateFromEdited', 'Generate Audio from Edited Text'));
             }
         });
     });
@@ -503,7 +515,7 @@ jQuery(document).ready(function($) {
         const voiceSelect = $('#editor_voice');
         
         if (!provider) {
-            voiceSelect.html('<option value="">Seleccionar Voz</option>').prop('disabled', false);
+            voiceSelect.html($option(t('selectVoice', 'Select Voice'))).prop('disabled', false);
             return;
         }
         
@@ -514,11 +526,11 @@ jQuery(document).ready(function($) {
     function loadVoicesForEditor(providerElement, voiceElement, provider) {
         
         if (!provider) {
-            voiceElement.html('<option value="">Seleccionar Voz</option>').prop('disabled', false);
+            voiceElement.html($option(t('selectVoice', 'Select Voice'))).prop('disabled', false);
             return;
         }
         
-        voiceElement.prop('disabled', true).html('<option>Cargando voces...</option>');
+        voiceElement.prop('disabled', true).html($option(t('loadingVoices', 'Loading voices...')));
         
         $.ajax({
             url: wpTtsAdmin.ajaxUrl,
@@ -538,11 +550,11 @@ jQuery(document).ready(function($) {
                     });
                     voiceElement.prop('disabled', false);
                 } else {
-                    voiceElement.html('<option value="">No hay voces disponibles</option>').prop('disabled', true);
+                    voiceElement.html($option(t('noVoices', 'No voices available'))).prop('disabled', true);
                 }
             },
             error: function(xhr, status, error) {
-                voiceElement.html('<option value="">Error cargando voces</option>').prop('disabled', true);
+                voiceElement.html($option(t('errorLoadingVoices', 'Error loading voices'))).prop('disabled', true);
                 console.error('Error loading editor voices:', error);
             }
         });
@@ -571,8 +583,8 @@ jQuery(document).ready(function($) {
         const resultSpan = $('#test-result-' + provider);
         const originalLabel = button.text();
 
-        button.prop('disabled', true).text('Probando…');
-        resultSpan.removeClass('success error').text('Conectando con el proveedor…');
+        button.prop('disabled', true).text(t('testing', 'Testing…'));
+        resultSpan.removeClass('success error').text(t('connectingProvider', 'Connecting to the provider…'));
 
         $.ajax({
             url: wpTtsAdmin.ajaxUrl,
@@ -591,11 +603,11 @@ jQuery(document).ready(function($) {
                     }
                     resultSpan.addClass(ok ? 'success' : 'error').text(message);
                 } else {
-                    resultSpan.addClass('error').text('✗ ' + ((response.data && response.data.message) || 'No se pudo probar la conexión.'));
+                    resultSpan.addClass('error').text('✗ ' + ((response.data && response.data.message) || t('testFailed', 'Could not test the connection.')));
                 }
             },
             error: function(jqXHR) {
-                resultSpan.addClass('error').text('✗ Error de comunicación con WordPress (HTTP ' + jqXHR.status + ').');
+                resultSpan.addClass('error').text('✗ ' + t('wpCommError', 'Could not reach WordPress') + ' (HTTP ' + jqXHR.status + ').');
             },
             complete: function() {
                 button.prop('disabled', false).text(originalLabel);
