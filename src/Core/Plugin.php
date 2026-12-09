@@ -163,6 +163,10 @@ class Plugin {
 
 	/**
 	 * Load plugin text domain for internationalization
+	 *
+	 * Only a generic Spanish translation (es_ES) ships with the plugin; any
+	 * other Spanish locale (es_MX, es_AR, es_CO…) falls back to it when there
+	 * is no locale-specific file.
 	 */
 	public function loadTextDomain(): void {
 		load_plugin_textdomain(
@@ -170,6 +174,111 @@ class Plugin {
 			false,
 			dirname( WP_TTS_PLUGIN_BASENAME ) . '/languages'
 		);
+
+		$locale = determine_locale();
+		if ( ! is_textdomain_loaded( 'tts-sesolibre' ) && 0 === strpos( $locale, 'es_' ) && 'es_ES' !== $locale ) {
+			load_textdomain( 'tts-sesolibre', WP_TTS_PLUGIN_DIR . 'languages/tts-sesolibre-es_ES.mo' );
+		}
+	}
+
+	/**
+	 * Translated strings for the front-end player scripts.
+	 *
+	 * @return array
+	 */
+	private function getPlayerScriptStrings(): array {
+		return [
+			'play'              => __( 'Play', 'tts-sesolibre' ),
+			'pause'             => __( 'Pause', 'tts-sesolibre' ),
+			'noMainAudio'       => __( 'No main audio available', 'tts-sesolibre' ),
+			'playError'         => __( 'Could not play the audio', 'tts-sesolibre' ),
+			'playMainError'     => __( 'Could not play the main audio', 'tts-sesolibre' ),
+			'loadAborted'       => __( 'Audio loading cancelled', 'tts-sesolibre' ),
+			'networkError'      => __( 'Network error while loading the audio', 'tts-sesolibre' ),
+			'decodeError'       => __( 'The audio could not be decoded', 'tts-sesolibre' ),
+			'unsupportedFormat' => __( 'Unsupported audio format', 'tts-sesolibre' ),
+			'unknownLoadError'  => __( 'Unknown error while loading the audio', 'tts-sesolibre' ),
+			'metadataError'     => __( 'Could not load the audio metadata', 'tts-sesolibre' ),
+			'loadErrorDownload' => __( 'Error loading audio. Please try downloading the file.', 'tts-sesolibre' ),
+			'phaseIntro'        => __( 'Intro', 'tts-sesolibre' ),
+			'phaseMain'         => __( 'Main audio', 'tts-sesolibre' ),
+			'phaseOutro'        => __( 'Outro', 'tts-sesolibre' ),
+		];
+	}
+
+	/**
+	 * Data and translated strings for assets/js/tts-text-editor.js.
+	 *
+	 * @return array
+	 */
+	private function getTextEditorScriptData(): array {
+		$config = get_option( 'wp_tts_config', [] );
+
+		return [
+			'ajaxUrl'         => admin_url( 'admin-ajax.php' ),
+			'nonce'           => wp_create_nonce( 'wp_tts_admin' ),
+			'locale'          => determine_locale(),
+			'minLength'       => \WP_TTS\Utils\TextProcessor::MIN_TTS_LENGTH,
+			'maxLength'       => \WP_TTS\Utils\TextProcessor::MAX_TTS_LENGTH,
+			'defaultProvider' => $config['defaults']['default_provider'] ?? ( $config['default_provider'] ?? 'openai' ),
+			// Approximate USD per character (mirrors each provider's getCostPerCharacter()).
+			'costPerChar'     => [
+				'openai'       => 0.000015,
+				'elevenlabs'   => 0.00003,
+				'cartesia'     => 0.00004,
+				'google'       => 0.000004,
+				'azure_tts'    => 0.000004,
+				'amazon_polly' => 0.000004,
+			],
+			'i18n'            => [
+				'title'                 => __( 'Edit Text for TTS Generation', 'tts-sesolibre' ),
+				'close'                 => __( 'Close', 'tts-sesolibre' ),
+				'post'                  => __( 'Post:', 'tts-sesolibre' ),
+				'sourceOriginal'        => __( 'Text extracted from the post content.', 'tts-sesolibre' ),
+				'sourceEdited'          => __( 'Edited text (used instead of the post content).', 'tts-sesolibre' ),
+				/* translators: %s: date and time the text was last saved */
+				'sourceEditedAt'        => __( 'Edited text saved on %s (used instead of the post content).', 'tts-sesolibre' ),
+				'language'              => __( 'Text language:', 'tts-sesolibre' ),
+				'spanish'               => __( 'Spanish', 'tts-sesolibre' ),
+				'english'               => __( 'English', 'tts-sesolibre' ),
+				'cleanText'             => __( 'Clean text for speech', 'tts-sesolibre' ),
+				'cleanHelp'             => __( 'Removes links and formatting marks, expands abbreviations and symbols for the selected language (Dr., etc., %, &…) and ends headings and list items with a period so they are read with a pause. Paragraph breaks are kept.', 'tts-sesolibre' ),
+				/* translators: %d: number of changes made */
+				'cleanApplied'          => __( 'Text cleaned: %d changes.', 'tts-sesolibre' ),
+				'cleanNoChanges'        => __( 'Nothing to clean: the text is already ready for speech.', 'tts-sesolibre' ),
+				'cleanUndone'           => __( 'Cleaning undone.', 'tts-sesolibre' ),
+				'undo'                  => __( 'Undo', 'tts-sesolibre' ),
+				'resetOriginal'         => __( 'Reset to original', 'tts-sesolibre' ),
+				'confirmReset'          => __( 'Replace the current text with the text extracted from the post? Unsaved changes will be lost.', 'tts-sesolibre' ),
+				'resetDone'             => __( 'Original text restored. Save to keep it.', 'tts-sesolibre' ),
+				'alreadyOriginal'       => __( 'The text is already the original post content.', 'tts-sesolibre' ),
+				'usePostContent'        => __( 'Use post content instead', 'tts-sesolibre' ),
+				'confirmUsePostContent' => __( 'Delete the edited text and generate the audio from the post content again?', 'tts-sesolibre' ),
+				'textLabel'             => __( 'Text to convert to speech', 'tts-sesolibre' ),
+				'characters'            => __( 'characters', 'tts-sesolibre' ),
+				'words'                 => __( 'words', 'tts-sesolibre' ),
+				'minutes'               => __( 'min of audio', 'tts-sesolibre' ),
+				'approxCost'            => __( 'approx. cost', 'tts-sesolibre' ),
+				'unsaved'               => __( 'Unsaved changes', 'tts-sesolibre' ),
+				'textEmpty'             => __( 'The text is empty.', 'tts-sesolibre' ),
+				/* translators: %d: minimum number of characters */
+				'textTooShort'          => sprintf( __( 'The text is too short (minimum %d characters).', 'tts-sesolibre' ), \WP_TTS\Utils\TextProcessor::MIN_TTS_LENGTH ),
+				/* translators: %s: maximum number of characters, already formatted */
+				'textTooLong'           => sprintf( __( 'The text is too long (maximum %s characters).', 'tts-sesolibre' ), number_format_i18n( \WP_TTS\Utils\TextProcessor::MAX_TTS_LENGTH ) ),
+				'textReady'             => __( 'The text is ready for TTS.', 'tts-sesolibre' ),
+				'saveAndGenerate'       => __( 'Save & Generate Audio', 'tts-sesolibre' ),
+				'saveOnly'              => __( 'Save Only', 'tts-sesolibre' ),
+				'cancel'                => __( 'Cancel', 'tts-sesolibre' ),
+				'saving'                => __( 'Saving…', 'tts-sesolibre' ),
+				'generating'            => __( 'Generating…', 'tts-sesolibre' ),
+				'generatingLong'        => __( 'Saving the text and generating the audio. Long texts can take a minute or more; do not close this window.', 'tts-sesolibre' ),
+				'generated'             => __( 'Audio generated. Reloading the page…', 'tts-sesolibre' ),
+				'confirmDiscardChanges' => __( 'You have unsaved changes. Close the editor and discard them?', 'tts-sesolibre' ),
+				'savePostFirst'         => __( 'Please save the post first.', 'tts-sesolibre' ),
+				'connectionError'       => __( 'Could not connect to the server.', 'tts-sesolibre' ),
+				'unknownError'          => __( 'Unexpected error.', 'tts-sesolibre' ),
+			],
+		];
 	}
 
 	/**
@@ -247,7 +356,7 @@ class Plugin {
 		foreach ( $post_types as $post_type ) {
 			add_meta_box(
 				'wp-tts-settings',
-				__( 'Configuración de Texto a Voz', 'tts-sesolibre' ),
+				__( 'Text to Speech', 'tts-sesolibre' ),
 				array( $this, 'renderTTSMetaBox' ),
 				$post_type,
 				'side',
@@ -700,6 +809,7 @@ class Plugin {
 			$this->version,
 			true
 		);
+		wp_localize_script( 'wp-tts-frontend', 'wpTtsPlayerI18n', $this->getPlayerScriptStrings() );
 	}
 
 	/**
@@ -730,6 +840,7 @@ class Plugin {
 			$this->version,
 			true
 		);
+		wp_localize_script( 'wp-tts-player-core', 'wpTtsPlayerI18n', $this->getPlayerScriptStrings() );
 
 		switch ( $style ) {
 			case 'sesolibre':
@@ -837,6 +948,7 @@ class Plugin {
 			$this->version,
 			true
 		);
+		wp_localize_script( 'wp-tts-player-core', 'wpTtsPlayerI18n', $this->getPlayerScriptStrings() );
 
 		wp_enqueue_script(
 			'wp-tts-player-admin',
@@ -846,6 +958,22 @@ class Plugin {
 			true
 		);
 		
+		// "Edit Text for TTS Generation" modal.
+		wp_enqueue_style(
+			'wp-tts-text-editor',
+			WP_TTS_PLUGIN_URL . 'assets/css/tts-text-editor.css',
+			[],
+			$this->version
+		);
+		wp_enqueue_script(
+			'wp-tts-text-editor',
+			WP_TTS_PLUGIN_URL . 'assets/js/tts-text-editor.js',
+			[ 'jquery' ],
+			$this->version,
+			true
+		);
+		wp_localize_script( 'wp-tts-text-editor', 'wpTtsTextEditor', $this->getTextEditorScriptData() );
+
 		// Localize script for AJAX calls
 		wp_localize_script( 'wp-tts-admin', 'wpTtsMetabox', [
 			'ajaxUrl' => admin_url( 'admin-ajax.php' ),

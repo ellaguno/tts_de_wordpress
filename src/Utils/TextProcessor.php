@@ -487,52 +487,101 @@ class TextProcessor {
 	}
 	
 	/**
-	 * Validate text for TTS generation
+	 * Minimum and maximum text length (characters) accepted for TTS.
+	 */
+	const MIN_TTS_LENGTH = 5;
+	const MAX_TTS_LENGTH = 50000;
+
+	/**
+	 * Validate text for TTS conversion
 	 *
-	 * @param string $text Text to validate
-	 * @return array Validation result with 'valid' boolean and 'message' string
+	 * Lengths are counted in characters (mb_strlen), not bytes, so accented
+	 * Spanish text is not penalized.
+	 *
+	 * @param string $text Text to validate.
+	 * @return array{valid: bool, message: string}
 	 */
 	public static function validateTextForTTS( string $text ): array {
 		$text = trim( $text );
-		
-		if ( empty( $text ) ) {
+
+		if ( '' === $text ) {
 			return [
-				'valid' => false,
-				'message' => 'El texto está vacío.'
+				'valid'   => false,
+				'message' => __( 'The text is empty.', 'tts-sesolibre' ),
 			];
 		}
-		
+
 		$char_length = mb_strlen( $text );
 
-		if ( $char_length < 5 ) {
+		if ( $char_length < self::MIN_TTS_LENGTH ) {
 			return [
-				'valid' => false,
-				'message' => 'El texto es demasiado corto (mínimo 5 caracteres).'
+				'valid'   => false,
+				/* translators: %d: minimum number of characters */
+				'message' => sprintf( __( 'The text is too short (minimum %d characters).', 'tts-sesolibre' ), self::MIN_TTS_LENGTH ),
 			];
 		}
 
-		if ( $char_length > 50000 ) {
+		if ( $char_length > self::MAX_TTS_LENGTH ) {
 			return [
-				'valid' => false,
-				'message' => 'El texto es demasiado largo (máximo 50,000 caracteres).'
+				'valid'   => false,
+				/* translators: %s: maximum number of characters, already formatted */
+				'message' => sprintf( __( 'The text is too long (maximum %s characters).', 'tts-sesolibre' ), number_format_i18n( self::MAX_TTS_LENGTH ) ),
 			];
 		}
 
 		// Check for too many special characters. Unicode-aware: letters (á, ñ),
-		// digits, whitespace and normal Spanish punctuation (¿ ¡ « » — …) do
-		// NOT count as special.
-		$special_char_count = preg_match_all( '/[^\p{L}\p{N}\s\.,;:\!\?\-\(\)¿¡«»"\'—–…%$€]/u', $text );
+		// digits, whitespace and normal Spanish/English punctuation (¿ ¡ « » — …)
+		// do NOT count as special.
+		$special_char_count = preg_match_all( '/[^\p{L}\p{N}\s\.,;:\!\?\-\(\)¿¡«»"\'“”‘’—–…%$€&]/u', $text );
 
 		if ( $special_char_count > ( $char_length * 0.1 ) ) {
 			return [
-				'valid' => false,
-				'message' => 'El texto contiene demasiados caracteres especiales.'
+				'valid'   => false,
+				'message' => __( 'The text contains too many special characters.', 'tts-sesolibre' ),
 			];
 		}
-		
+
 		return [
-			'valid' => true,
-			'message' => 'El texto es válido para TTS.'
+			'valid'   => true,
+			'message' => __( 'The text is ready for TTS.', 'tts-sesolibre' ),
 		];
+	}
+
+	/**
+	 * Count words in a Unicode-aware way.
+	 *
+	 * str_word_count() only knows ASCII letters and splits words such as
+	 * "canción" or "año" in two.
+	 *
+	 * @param string $text Text.
+	 * @return int Word count.
+	 */
+	public static function countWords( string $text ): int {
+		return (int) preg_match_all( "/[\\p{L}\\p{N}]+(?:['’\\-][\\p{L}\\p{N}]+)*/u", $text );
+	}
+
+	/**
+	 * Guess whether a text is Spanish or English.
+	 *
+	 * Counts very frequent function words of each language; when the text
+	 * gives no clear signal, falls back to the site locale.
+	 *
+	 * @param string $text Text to analyse.
+	 * @return string 'es' or 'en'.
+	 */
+	public static function detectLanguage( string $text ): string {
+		$sample = mb_strtolower( mb_substr( $text, 0, 5000 ) );
+
+		$es_score = preg_match_all( '/(?<![\\p{L}])(el|la|los|las|de|del|que|y|en|un|una|por|con|para|es|se|no|su|al|lo|como|más|pero|sus|le|ya|o|este|esta|también|muy|sobre|entre|cuando|porque)(?![\\p{L}])/u', $sample );
+		$en_score = preg_match_all( '/(?<![\\p{L}])(the|of|and|to|in|is|that|it|for|was|on|are|as|with|his|they|be|at|this|have|from|or|by|but|not|what|all|were|we|when|your|can|which|their|will|would|there)(?![\\p{L}])/u', $sample );
+
+		// Spanish-only characters are a strong signal.
+		$es_score += 3 * preg_match_all( '/[ñ¿¡áéíóú]/u', $sample );
+
+		if ( $es_score + $en_score >= 5 ) {
+			return $es_score >= $en_score ? 'es' : 'en';
+		}
+
+		return 0 === strpos( determine_locale(), 'es' ) ? 'es' : 'en';
 	}
 }

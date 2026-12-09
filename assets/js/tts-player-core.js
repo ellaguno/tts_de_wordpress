@@ -18,6 +18,19 @@
  * The classic style keeps using the native <audio controls> enhancement in
  * audio-player.js and does not go through this engine.
  */
+/**
+ * Translated player strings (wp_localize_script → wpTtsPlayerI18n), with
+ * English fallbacks so the player still works if the object is missing.
+ *
+ * @param {string} key
+ * @param {string} fallback
+ * @returns {string}
+ */
+function ttsPlayerText(key, fallback) {
+    const strings = window.wpTtsPlayerI18n || {};
+    return strings[key] || fallback;
+}
+
 class TTSPlayerCore {
     /**
      * @param {HTMLElement} container Player root element.
@@ -347,7 +360,7 @@ class TTSPlayerCore {
 
     async play() {
         if (!this.audio.main) {
-            this.showError('No hay audio principal disponible');
+            this.showError(ttsPlayerText('noMainAudio', 'No main audio available'));
             return;
         }
 
@@ -369,7 +382,7 @@ class TTSPlayerCore {
             this.trackAnalytics('play');
         } catch (error) {
             console.error('Error playing audio:', error);
-            this.showError('Error al reproducir el audio');
+            this.showError(ttsPlayerText('playError', 'Could not play the audio'));
             this.pause();
         }
     }
@@ -454,7 +467,7 @@ class TTSPlayerCore {
             try {
                 await this.playMain();
             } catch (e) {
-                this.showError('Error al reproducir el audio principal');
+                this.showError(ttsPlayerText('playMainError', 'Could not play the main audio'));
                 this.pause();
             }
         }
@@ -621,7 +634,7 @@ class TTSPlayerCore {
         }
         this.el.playBtn.classList.toggle('playing', this.isPlaying);
         this.el.playBtn.setAttribute('aria-pressed', this.isPlaying ? 'true' : 'false');
-        this.el.playBtn.setAttribute('aria-label', this.isPlaying ? 'Pausar' : 'Reproducir');
+        this.el.playBtn.setAttribute('aria-label', this.isPlaying ? ttsPlayerText('pause', 'Pause') : ttsPlayerText('play', 'Play'));
         this.renderPlayState(this.isPlaying);
     }
 
@@ -683,19 +696,19 @@ class TTSPlayerCore {
         if (audio && audio.error) {
             switch (audio.error.code) {
                 case audio.error.MEDIA_ERR_ABORTED:
-                    errorMessage = 'Carga de audio cancelada';
+                    errorMessage = ttsPlayerText('loadAborted', 'Audio loading cancelled');
                     break;
                 case audio.error.MEDIA_ERR_NETWORK:
-                    errorMessage = 'Error de red al cargar audio';
+                    errorMessage = ttsPlayerText('networkError', 'Network error while loading the audio');
                     break;
                 case audio.error.MEDIA_ERR_DECODE:
-                    errorMessage = 'Error al decodificar audio';
+                    errorMessage = ttsPlayerText('decodeError', 'The audio could not be decoded');
                     break;
                 case audio.error.MEDIA_ERR_SRC_NOT_SUPPORTED:
-                    errorMessage = 'Formato de audio no soportado';
+                    errorMessage = ttsPlayerText('unsupportedFormat', 'Unsupported audio format');
                     break;
                 default:
-                    errorMessage = 'Error desconocido al cargar audio';
+                    errorMessage = ttsPlayerText('unknownLoadError', 'Unknown error while loading the audio');
             }
         } else {
             // External (e.g. Buzzsprout) audio may not expose metadata due to
@@ -704,7 +717,7 @@ class TTSPlayerCore {
                 console.info(`External audio (${track}): metadata may be limited by CORS policy`);
                 return;
             }
-            errorMessage = 'Error al cargar los metadatos de audio';
+            errorMessage = ttsPlayerText('metadataError', 'Could not load the audio metadata');
         }
 
         if (track === 'main') {

@@ -4,11 +4,11 @@ Tags: text-to-speech, tts, audio, accessibility, podcast
 Requires at least: 6.1
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 2.1.1
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Convert your posts to audio using multiple TTS providers (OpenAI, Google, Azure, Amazon Polly, ElevenLabs, Cartesia), with a Spanish-language focus.
+Convert your posts to audio using multiple TTS providers (OpenAI, Google, Azure, Amazon Polly, ElevenLabs, Cartesia), in Spanish or English.
 
 == Description ==
 
@@ -23,16 +23,17 @@ Features:
 * Optional publishing of generated audio as Buzzsprout podcast episodes.
 * Text editing before generation, with per-provider cost estimates.
 * Provider API keys encrypted at rest.
-* Spanish-language focus: text cleaning and sentence handling tuned for Spanish content.
+* Text editor before generation with language-aware cleaning for Spanish and English (abbreviations, symbols, links, headings).
+* Post editor and player in English with a bundled Spanish translation.
 
-Idioma: el plugin está enfocado en sitios en español; la interfaz de administración está disponible en español.
+Languages: the post editor box and the front-end player are translatable (English source, Spanish translation included for all Spanish locales). The settings screens currently use Spanish.
 
 == Installation ==
 
 1. Upload the plugin files to `/wp-content/plugins/tts-sesolibre/`, or install through the WordPress plugins screen.
 2. Activate the plugin through the 'Plugins' screen.
 3. Go to Settings → TTS Settings to configure at least one provider (API key) and choose a player style.
-4. Edit any post, enable TTS in the "Configuración de Texto a Voz" box and generate the audio.
+4. Edit any post, enable TTS in the "Text to Speech" box and generate the audio.
 
 == Frequently Asked Questions ==
 
@@ -49,6 +50,15 @@ Locally in `wp-content/uploads/tts-audio/` by default. You can also publish epis
 Provider keys are encrypted at rest (AES-256-GCM, keyed from your WordPress salts) before being stored in the database.
 
 == Changelog ==
+
+= 2.2.0 =
+* Rewritten "Edit Text for TTS Generation" editor: text language (Spanish/English, auto-detected), language-aware "Clean text for speech" (links, formatting marks, abbreviations, symbols, headings) with undo, estimated audio duration, unsaved-changes warning, in-dialog messages instead of pop-ups, keyboard support (Esc, Ctrl+S) and accessible dialog markup.
+* "Reset to original" now restores the post content even when an edited text was loaded; new "Use post content instead" discards the edited text.
+* The meta box shows when an edited text replaces the post content.
+* Fixed: post text was inserted into the editor as HTML, so content with "<", "&lt;" or "</textarea>" was altered or broke the dialog.
+* Fixed: character and word counts used bytes and ASCII words, miscounting Spanish text (accents, ñ).
+* Post editor box and front-end player strings are now English-source and translatable; bundled Spanish translation (es_ES, also used for es_MX and other Spanish locales). Updated translation template.
+* Player script messages (errors, play/pause labels) are translatable.
 
 = 2.1.1 =
 * "Probar conexión" button on every provider card: makes a real authenticated request with the saved credentials (lists models/voices or issues a token; no audio is synthesized, so no credits are used) and shows the API's error message and latency.

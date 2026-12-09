@@ -44,9 +44,9 @@ class TTSSesoLibrePlayer extends TTSPlayerCore {
             this.phaseIndicator.classList.add('active', phase);
 
             const phaseNames = {
-                intro: 'Introducción',
-                main: 'Audio Principal',
-                outro: 'Cierre'
+                intro: ttsPlayerText('phaseIntro', 'Intro'),
+                main: ttsPlayerText('phaseMain', 'Main audio'),
+                outro: ttsPlayerText('phaseOutro', 'Outro')
             };
             this.phaseIndicator.textContent = phaseNames[phase] || '';
         } else {

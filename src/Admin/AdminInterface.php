@@ -67,6 +67,7 @@ class AdminInterface {
 		add_action( 'wp_ajax_tts_extract_post_content', [ $this, 'handleExtractPostContent' ] );
 		add_action( 'wp_ajax_tts_save_edited_text', [ $this, 'handleSaveEditedText' ] );
 		add_action( 'wp_ajax_tts_generate_from_edited', [ $this, 'handleGenerateFromEdited' ] );
+		add_action( 'wp_ajax_tts_discard_edited_text', [ $this, 'handleDiscardEditedText' ] );
 	}
 	
 	/**
@@ -3879,359 +3880,196 @@ class AdminInterface {
 	}
 	
 	/**
-	 * Handle post content extraction for editing
+	 * Common checks for the text-editor AJAX endpoints.
+	 *
+	 * Verifies the nonce and that the user can edit the requested post.
+	 * Sends a JSON error and exits on failure.
+	 *
+	 * @return int Post ID.
+	 */
+	private function verifyEditorRequest(): int {
+		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, 'wp_tts_admin' ) ) {
+			wp_send_json_error( [ 'message' => __( 'Security check failed. Reload the page and try again.', 'tts-sesolibre' ) ], 403 );
+		}
+
+		$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
+		if ( ! $post_id || ! get_post( $post_id ) ) {
+			wp_send_json_error( [ 'message' => __( 'Post not found. Save the post and try again.', 'tts-sesolibre' ) ], 400 );
+		}
+
+		if ( ! current_user_can( 'edit_post', $post_id ) ) {
+			wp_send_json_error( [ 'message' => __( 'You are not allowed to edit this post.', 'tts-sesolibre' ) ], 403 );
+		}
+
+		return $post_id;
+	}
+
+	/**
+	 * Normalize a language code coming from the editor.
+	 *
+	 * @param string $language Raw value.
+	 * @return string 'es' or 'en' ('' if not valid).
+	 */
+	private function sanitizeEditorLanguage( string $language ): string {
+		$language = strtolower( substr( $language, 0, 2 ) );
+		return in_array( $language, [ 'es', 'en' ], true ) ? $language : '';
+	}
+
+	/**
+	 * Text statistics returned to the editor.
+	 *
+	 * @param string $text Text.
+	 * @return array{character_count: int, word_count: int}
+	 */
+	private function getEditorTextStats( string $text ): array {
+		return [
+			'character_count' => mb_strlen( $text ),
+			'word_count'      => \WP_TTS\Utils\TextProcessor::countWords( $text ),
+		];
+	}
+
+	/**
+	 * Handle extract post content AJAX request (text editor).
+	 *
+	 * Returns the text to edit (the saved edited text if there is one) plus
+	 * the text extracted from the current post content, so the editor can
+	 * offer "Reset to original" even when it opens an edited version.
 	 */
 	public function handleExtractPostContent(): void {
-		// Enhanced error logging for debugging
-		
-		if ( ! isset($_POST['nonce']) ) {
-			wp_send_json_error( [
-				'message' => __( 'Nonce no proporcionado.', 'tts-sesolibre' )
-			], 403 );
-			return;
-		}
-		
-		$nonce = sanitize_text_field(wp_unslash($_POST['nonce']));
-		
-		// Test direct nonce verification to bypass SecurityManager
-		$direct_verify = wp_verify_nonce( $nonce, 'wp_tts_admin' );
-		
-		if ( ! $direct_verify ) {
-			wp_send_json_error( [
-				'message' => __( 'Verificación de seguridad fallida.', 'tts-sesolibre' )
-			], 403 );
-			return;
-		}
-		
-		
-		// Test direct capability check to bypass SecurityManager
-		$can_edit = current_user_can( 'edit_posts' );
-		
-		if ( ! $can_edit ) {
-			wp_send_json_error( [
-				'message' => __( 'Permisos insuficientes.', 'tts-sesolibre' )
-			], 403 );
-			return;
-		}
-		
-
-		$post_id = isset($_POST['post_id']) ? intval($_POST['post_id']) : 0;
-		
-		if ( ! $post_id ) {
-			wp_send_json_error( [
-				'message' => __( 'ID de post requerido.', 'tts-sesolibre' )
-			] );
-			return;
-		}
-
-		if ( ! current_user_can( 'edit_post', $post_id ) ) {
-			wp_send_json_error( [
-				'message' => __( 'No tienes permiso para editar esta entrada.', 'tts-sesolibre' )
-			], 403 );
-			return;
-		}
+		$post_id = $this->verifyEditorRequest();
 
 		try {
-			
-			// Check if post exists first
-			$post = get_post( $post_id );
-			if ( ! $post ) {
-				wp_send_json_error( [
-					'message' => __( 'Post no encontrado.', 'tts-sesolibre' )
-				] );
-				return;
-			}
-			
-			
-			// FIRST: Check if there's previously edited text
-			$edited_text = get_post_meta( $post_id, '_tts_edited_text', true );
-			$use_edited = get_post_meta( $post_id, '_tts_use_edited_text', true );
-			$edited_timestamp = get_post_meta( $post_id, '_tts_edited_timestamp', true );
-			
-			
-			if ( !empty($edited_text) && $use_edited ) {
-				
-				// Return the previously edited text
-				wp_send_json_success( [
-					'text' => $edited_text,
-					'validation' => [
-						'valid' => strlen($edited_text) >= 10 && strlen($edited_text) <= 50000,
-						'message' => 'Texto previamente editado cargado.'
-					],
-					'character_count' => strlen( $edited_text ),
-					'word_count' => str_word_count( $edited_text ),
-					'post_title' => get_the_title( $post_id ),
-					'source' => 'edited',
-					'edited_timestamp' => $edited_timestamp
-				] );
-				return;
-			}
-			
-			
-			// If no edited text, extract original content
-			$post_content = $post->post_content;
-			$post_title = $post->post_title;
-			
-			// Try basic text extraction without TextProcessor first
-			$simple_text = $post_title . '. ' . wp_strip_all_tags( $post_content );
-			$simple_text = trim( preg_replace( '/\s+/', ' ', $simple_text ) );
-			
-			
-			// Try to load TextProcessor for better extraction
-			$textProcessorPath = plugin_dir_path( __FILE__ ) . '../Utils/TextProcessor.php';
-			$extracted_text = $simple_text; // fallback
-			
-			if ( file_exists( $textProcessorPath ) ) {
-				if ( ! class_exists( '\\WP_TTS\\Utils\\TextProcessor' ) ) {
-					require_once $textProcessorPath;
-				}
-				
-				if ( class_exists( '\\WP_TTS\\Utils\\TextProcessor' ) ) {
-					$extracted_text = \WP_TTS\Utils\TextProcessor::extractPostContent( $post_id );
-				} else {
-				}
-			} else {
-			}
-			
-			// Basic validation
-			$validation = [
-				'valid' => strlen($extracted_text) >= 10 && strlen($extracted_text) <= 50000,
-				'message' => strlen($extracted_text) >= 10 && strlen($extracted_text) <= 50000 ? 'Texto válido para TTS.' : 'Texto demasiado corto o largo.'
-			];
-			
-			
-			wp_send_json_success( [
-				'text' => $extracted_text,
-				'validation' => $validation,
-				'character_count' => strlen( $extracted_text ),
-				'word_count' => str_word_count( $extracted_text ),
-				'post_title' => get_the_title( $post_id ),
-				'source' => 'original'
-			] );
+			$original_text = \WP_TTS\Utils\TextProcessor::extractPostContent( $post_id );
 
-		} catch ( \Exception $e ) {
-			wp_send_json_error( [
-				'message' => __( 'Error al extraer el contenido del post.', 'tts-sesolibre' ),
-				'error' => $e->getMessage()
-			] );
-		} catch ( \Error $e ) {
-			wp_send_json_error( [
-				'message' => __( 'Error fatal al extraer el contenido del post.', 'tts-sesolibre' ),
-				'error' => $e->getMessage()
-			] );
+			$edited_text      = (string) get_post_meta( $post_id, '_tts_edited_text', true );
+			$use_edited       = (bool) get_post_meta( $post_id, '_tts_use_edited_text', true );
+			$edited_timestamp = (string) get_post_meta( $post_id, '_tts_edited_timestamp', true );
+			$is_edited        = '' !== $edited_text && $use_edited;
+
+			$text     = $is_edited ? $edited_text : $original_text;
+			$language = $this->sanitizeEditorLanguage( (string) get_post_meta( $post_id, '_tts_text_language', true ) );
+			if ( '' === $language ) {
+				$language = \WP_TTS\Utils\TextProcessor::detectLanguage( $text );
+			}
+
+			$edited_label = '';
+			if ( $is_edited && $edited_timestamp ) {
+				$edited_label = mysql2date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $edited_timestamp );
+			}
+
+			wp_send_json_success( array_merge(
+				[
+					'text'          => $text,
+					'original_text' => $original_text,
+					'source'        => $is_edited ? 'edited' : 'original',
+					'edited_at'     => $edited_label,
+					'language'      => $language,
+					'validation'    => \WP_TTS\Utils\TextProcessor::validateTextForTTS( $text ),
+					'post_title'    => wp_strip_all_tags( get_the_title( $post_id ) ),
+				],
+				$this->getEditorTextStats( $text )
+			) );
+		} catch ( \Throwable $e ) {
+			\WP_TTS\Utils\Logger::debugLog( '[WP_TTS] Text extraction failed for post ' . $post_id . ': ' . $e->getMessage() );
+			wp_send_json_error( [ 'message' => __( 'Could not extract the post content.', 'tts-sesolibre' ) ] );
 		}
 	}
-	
+
 	/**
-	 * Handle saving edited text temporarily
+	 * Handle save edited text AJAX request.
 	 */
 	public function handleSaveEditedText(): void {
-		
-		if ( ! isset($_POST['nonce']) ) {
-			wp_send_json_error( [
-				'message' => __( 'Nonce no proporcionado.', 'tts-sesolibre' )
-			], 403 );
-			return;
-		}
-		
-		$nonce = sanitize_text_field(wp_unslash($_POST['nonce']));
-		
-		// Test direct nonce verification
-		$direct_verify = wp_verify_nonce( $nonce, 'wp_tts_admin' );
-		
-		if ( ! $direct_verify ) {
-			wp_send_json_error( [
-				'message' => __( 'Verificación de seguridad fallida.', 'tts-sesolibre' )
-			], 403 );
-			return;
-		}
-		
-		// Test direct capability check
-		$can_edit = current_user_can( 'edit_posts' );
-		
-		if ( ! $can_edit ) {
-			wp_send_json_error( [
-				'message' => __( 'Permisos insuficientes.', 'tts-sesolibre' )
-			], 403 );
-			return;
+		$post_id = $this->verifyEditorRequest();
+
+		$edited_text = isset( $_POST['text'] ) ? trim( sanitize_textarea_field( wp_unslash( $_POST['text'] ) ) ) : '';
+		$language    = isset( $_POST['language'] ) ? $this->sanitizeEditorLanguage( sanitize_text_field( wp_unslash( $_POST['language'] ) ) ) : '';
+
+		$validation = \WP_TTS\Utils\TextProcessor::validateTextForTTS( $edited_text );
+		// Only length problems block saving; "too many special characters"
+		// is a warning the user may knowingly accept.
+		$length = mb_strlen( $edited_text );
+		if ( $length < \WP_TTS\Utils\TextProcessor::MIN_TTS_LENGTH || $length > \WP_TTS\Utils\TextProcessor::MAX_TTS_LENGTH ) {
+			wp_send_json_error( [ 'message' => $validation['message'] ] );
 		}
 
-		$post_id = isset($_POST['post_id']) ? intval($_POST['post_id']) : 0;
-		$edited_text = isset($_POST['text']) ? sanitize_textarea_field(wp_unslash($_POST['text'])) : '';
-		
-		
-		if ( ! $post_id ) {
-			wp_send_json_error( [
-				'message' => __( 'ID de post requerido.', 'tts-sesolibre' )
-			] );
-			return;
+		update_post_meta( $post_id, '_tts_edited_text', $edited_text );
+		update_post_meta( $post_id, '_tts_use_edited_text', '1' );
+		update_post_meta( $post_id, '_tts_edited_timestamp', current_time( 'mysql' ) );
+		if ( $language ) {
+			update_post_meta( $post_id, '_tts_text_language', $language );
 		}
 
-		if ( ! current_user_can( 'edit_post', $post_id ) ) {
-			wp_send_json_error( [
-				'message' => __( 'No tienes permiso para editar esta entrada.', 'tts-sesolibre' )
-			], 403 );
-			return;
-		}
-
-		try {
-			
-			// Basic text validation without external classes
-			$text_length = strlen( $edited_text );
-			
-			if ( empty( $edited_text ) ) {
-				wp_send_json_error( [
-					'message' => 'El texto está vacío.'
-				] );
-				return;
-			}
-			
-			if ( $text_length < 5 ) {
-				wp_send_json_error( [
-					'message' => 'El texto es demasiado corto (mínimo 5 caracteres).'
-				] );
-				return;
-			}
-			
-			if ( $text_length > 50000 ) {
-				wp_send_json_error( [
-					'message' => 'El texto es demasiado largo (máximo 50,000 caracteres).'
-				] );
-				return;
-			}
-			
-			
-			// Step 2: Save using simple WordPress meta functions
-			
-			$meta_result1 = update_post_meta( $post_id, '_tts_edited_text', $edited_text );
-			
-			$meta_result2 = update_post_meta( $post_id, '_tts_use_edited_text', '1' );
-			
-			// Also save timestamp for reference
-			$timestamp_result = update_post_meta( $post_id, '_tts_edited_timestamp', current_time( 'mysql' ) );
-			
-			$response_data = [
-				'message' => __( 'Texto guardado exitosamente.', 'tts-sesolibre' ),
-				'character_count' => strlen( $edited_text ),
-				'word_count' => str_word_count( $edited_text )
-			];
-			
-			wp_send_json_success( $response_data );
-
-		} catch ( \Exception $e ) {
-			wp_send_json_error( [
-				'message' => __( 'Error al guardar el texto editado.', 'tts-sesolibre' ),
-				'error' => $e->getMessage()
-			] );
-		} catch ( \Throwable $t ) {
-			wp_send_json_error( [
-				'message' => __( 'Error fatal al guardar el texto editado.', 'tts-sesolibre' ),
-				'error' => $t->getMessage()
-			] );
-		}
+		wp_send_json_success( array_merge(
+			[
+				'message'    => __( 'Text saved. It will be used for this post\'s audio instead of the post content.', 'tts-sesolibre' ),
+				'validation' => $validation,
+				'edited_at'  => date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ) ),
+			],
+			$this->getEditorTextStats( $edited_text )
+		) );
 	}
-	
+
 	/**
-	 * Handle TTS generation from edited text
+	 * Handle discard edited text AJAX request: go back to the post content.
+	 */
+	public function handleDiscardEditedText(): void {
+		$post_id = $this->verifyEditorRequest();
+
+		delete_post_meta( $post_id, '_tts_edited_text' );
+		delete_post_meta( $post_id, '_tts_use_edited_text' );
+		delete_post_meta( $post_id, '_tts_edited_timestamp' );
+
+		$original_text = \WP_TTS\Utils\TextProcessor::extractPostContent( $post_id );
+
+		wp_send_json_success( array_merge(
+			[
+				'message'       => __( 'Edited text discarded. The audio will be generated from the post content.', 'tts-sesolibre' ),
+				'original_text' => $original_text,
+				'validation'    => \WP_TTS\Utils\TextProcessor::validateTextForTTS( $original_text ),
+			],
+			$this->getEditorTextStats( $original_text )
+		) );
+	}
+
+	/**
+	 * Handle generate audio from the saved edited text AJAX request.
 	 */
 	public function handleGenerateFromEdited(): void {
-		
-		if ( ! isset($_POST['nonce']) ) {
-			wp_send_json_error( [
-				'message' => __( 'Nonce no proporcionado.', 'tts-sesolibre' )
-			], 403 );
-			return;
-		}
-		
-		$nonce = sanitize_text_field(wp_unslash($_POST['nonce']));
-		
-		// Test direct nonce verification
-		$direct_verify = wp_verify_nonce( $nonce, 'wp_tts_admin' );
-		
-		if ( ! $direct_verify ) {
-			wp_send_json_error( [
-				'message' => __( 'Verificación de seguridad fallida.', 'tts-sesolibre' )
-			], 403 );
-			return;
-		}
-		
-		// Test direct capability check
-		$can_edit = current_user_can( 'edit_posts' );
-		
-		if ( ! $can_edit ) {
-			wp_send_json_error( [
-				'message' => __( 'Permisos insuficientes.', 'tts-sesolibre' )
-			], 403 );
-			return;
-		}
+		$post_id  = $this->verifyEditorRequest();
+		$provider = isset( $_POST['provider'] ) ? sanitize_key( wp_unslash( $_POST['provider'] ) ) : '';
+		$voice    = isset( $_POST['voice'] ) ? sanitize_text_field( wp_unslash( $_POST['voice'] ) ) : '';
 
-		$post_id = isset($_POST['post_id']) ? intval($_POST['post_id']) : 0;
-		$provider = isset($_POST['provider']) ? sanitize_text_field(wp_unslash($_POST['provider'])) : '';
-		$voice = isset($_POST['voice']) ? sanitize_text_field(wp_unslash($_POST['voice'])) : '';
-		
-		
-		if ( ! $post_id ) {
-			wp_send_json_error( [
-				'message' => __( 'ID de post requerido.', 'tts-sesolibre' )
-			] );
-			return;
-		}
-
-		if ( ! current_user_can( 'edit_post', $post_id ) ) {
-			wp_send_json_error( [
-				'message' => __( 'No tienes permiso para editar esta entrada.', 'tts-sesolibre' )
-			], 403 );
-			return;
+		$edited_text = (string) get_post_meta( $post_id, '_tts_edited_text', true );
+		if ( '' === $edited_text ) {
+			wp_send_json_error( [ 'message' => __( 'No edited text found. Save the text first.', 'tts-sesolibre' ) ] );
 		}
 
 		try {
-			
-			// Get the edited text (it should have been saved previously)
-			$edited_text = '';
-			
-			$edited_text = get_post_meta( $post_id, '_tts_edited_text', true );
-			
-			$use_edited = get_post_meta( $post_id, '_tts_use_edited_text', true );
-			
-			$timestamp = get_post_meta( $post_id, '_tts_edited_timestamp', true );
-			
-			
-			if ( empty( $edited_text ) ) {
-				wp_send_json_error( [
-					'message' => __( 'No se encontró texto editado. Por favor guarde el texto primero.', 'tts-sesolibre' )
-				] );
-				return;
-			}
-			
-			// Prepare options for TTS generation
-			$options = [
-				'provider' => $provider,
-				'voice' => $voice,
-				'post_id' => $post_id,
-				'from_editor' => true
-			];
-			
-			// Generate audio using the TTS service
-			$result = $this->tts_service->generateAudio( $edited_text, $options );
-			
-			if ( $result && $result['success'] ) {
+			$result = $this->tts_service->generateAudio( $edited_text, [
+				'provider'    => $provider,
+				'voice'       => $voice,
+				'post_id'     => $post_id,
+				'from_editor' => true,
+			] );
+
+			if ( $result && ! empty( $result['success'] ) ) {
 				wp_send_json_success( [
-					'audio_url' => $result['audio_url'],
-					'provider' => $result['provider'] ?? $provider,
-					'voice' => $result['voice'] ?? $voice,
-					'message' => __( 'Audio generado exitosamente desde texto editado.', 'tts-sesolibre' ),
-					'character_count' => strlen( $edited_text )
-				] );
-			} else {
-				wp_send_json_error( [
-					'message' => $result['message'] ?? __( 'Falló la generación de audio.', 'tts-sesolibre' )
+					'audio_url'       => $result['audio_url'],
+					'provider'        => $result['provider'] ?? $provider,
+					'voice'           => $result['voice'] ?? $voice,
+					'message'         => __( 'Audio generated from the edited text.', 'tts-sesolibre' ),
+					'character_count' => mb_strlen( $edited_text ),
 				] );
 			}
 
-		} catch ( \Exception $e ) {
 			wp_send_json_error( [
-				'message' => __( 'Error al generar audio desde texto editado.', 'tts-sesolibre' ),
-				'error' => $e->getMessage()
+				'message' => ! empty( $result['message'] ) ? $result['message'] : __( 'Audio generation failed.', 'tts-sesolibre' ),
+			] );
+		} catch ( \Throwable $e ) {
+			wp_send_json_error( [
+				/* translators: %s: error message */
+				'message' => sprintf( __( 'Audio generation failed: %s', 'tts-sesolibre' ), $e->getMessage() ),
 			] );
 		}
 	}

@@ -107,7 +107,7 @@
             // Show error message if not already shown
             if (!$player.find('.wp-tts-error-message').length) {
                 var errorMsg = $('<div class="wp-tts-error-message">')
-                    .text('Error loading audio. Please try downloading the file.')
+                    .text((window.wpTtsPlayerI18n && window.wpTtsPlayerI18n.loadErrorDownload) || 'Error loading audio. Please try downloading the file.')
                     .css({
                         'color': '#d63638',
                         'font-size': '12px',

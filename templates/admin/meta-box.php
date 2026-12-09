@@ -124,7 +124,7 @@ if (empty($enabled_providers) && !empty($debug_enabled)) {
                 <span id="audio-assets-toggle" aria-hidden="true" style="margin-right: 8px;">▶</span>
                 <span class="wp-tts-field-label" style="font-weight:600;">
                     <?php esc_html_e('Audio Assets', 'tts-sesolibre'); ?>
-                    <small style="color: #666; font-weight: normal;"><?php esc_html_e('(clic para expandir)', 'tts-sesolibre'); ?></small>
+                    <small style="color: #666; font-weight: normal;"><?php esc_html_e('(click to expand)', 'tts-sesolibre'); ?></small>
                 </span>
             </button>
         </div>
@@ -335,10 +335,14 @@ if (empty($enabled_providers) && !empty($debug_enabled)) {
                     </div>
 
                     <div class="wp-tts-actions" style="margin-top: 15px;">
-                        <button type="button" id="tts_edit_text" class="button button-secondary" style="margin-bottom: 10px;">
-                            <span class="dashicons dashicons-edit"></span>
+                        <?php $tts_has_edited_text = get_post_meta($post->ID, '_tts_use_edited_text', true) && '' !== (string) get_post_meta($post->ID, '_tts_edited_text', true); ?>
+                        <button type="button" id="tts_edit_text" class="button button-secondary" style="margin-bottom: 10px;" aria-haspopup="dialog">
+                            <span class="dashicons dashicons-edit" aria-hidden="true"></span>
                             <?php esc_html_e('Edit Text Before Generate', 'tts-sesolibre'); ?>
                         </button>
+                        <span id="tts-edited-text-indicator" class="tts-edited-text-indicator"<?php echo $tts_has_edited_text ? '' : ' style="display:none"'; ?>>
+                            <?php esc_html_e('Using edited text instead of the post content.', 'tts-sesolibre'); ?>
+                        </span>
                         <br>
                         <button type="button" id="tts_generate_now" class="button button-primary" 
                                 <?php echo $status === 'processing' ? 'disabled' : ''; ?>>
@@ -362,7 +366,7 @@ if (empty($enabled_providers) && !empty($debug_enabled)) {
                         <div class="wp-tts-progress-bar">
                             <div class="wp-tts-progress-fill wp-tts-progress-indeterminate"></div>
                         </div>
-                        <p class="wp-tts-progress-text"><?php esc_html_e('Generando audio… puede tardar hasta un minuto según la longitud del artículo.', 'tts-sesolibre'); ?></p>
+                        <p class="wp-tts-progress-text"><?php esc_html_e('Generating audio… this can take up to a minute depending on the length of the post.', 'tts-sesolibre'); ?></p>
                     </div>
                     <div id="tts_metabox_notices" aria-live="polite"></div>
         </div>
@@ -627,193 +631,6 @@ if (empty($enabled_providers) && !empty($debug_enabled)) {
     }
 }
 
-/* Text Editor Modal Styles */
-.tts-modal-backdrop {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.7);
-    z-index: 100000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    box-sizing: border-box;
-}
-
-.tts-modal-container {
-    background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    max-width: 800px;
-    width: 100%;
-    max-height: 90vh;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-
-.tts-modal-header {
-    padding: 20px 25px;
-    border-bottom: 1px solid #e5e5e5;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #f8f9fa;
-}
-
-.tts-modal-header h2 {
-    margin: 0;
-    font-size: 18px;
-    color: #1d2327;
-}
-
-.tts-modal-close {
-    font-size: 24px;
-    color: #666;
-    cursor: pointer;
-    line-height: 1;
-    padding: 5px;
-    margin: -5px;
-    border-radius: 4px;
-    transition: all 0.2s;
-}
-
-.tts-modal-close:hover {
-    background: #e5e5e5;
-    color: #333;
-}
-
-.tts-modal-body {
-    padding: 25px;
-    flex: 1;
-    overflow-y: auto;
-}
-
-.tts-editor-info {
-    margin-bottom: 15px;
-    padding: 15px;
-    background: #f8f9fa;
-    border: 1px solid #e5e5e5;
-    border-radius: 4px;
-}
-
-.tts-validation-message {
-    margin-top: 8px;
-    padding: 8px 12px;
-    border-radius: 4px;
-    font-size: 13px;
-    font-weight: 500;
-}
-
-.tts-validation-message.tts-valid {
-    background: #d4edda;
-    color: #155724;
-    border: 1px solid #c3e6cb;
-}
-
-.tts-validation-message.tts-invalid {
-    background: #f8d7da;
-    color: #721c24;
-    border: 1px solid #f5c6cb;
-}
-
-.tts-editor-toolbar {
-    margin-bottom: 15px;
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.tts-editor-toolbar .button {
-    margin: 0;
-    font-size: 12px;
-    padding: 6px 12px;
-    height: auto;
-    line-height: 1.4;
-}
-
-#tts-editor-textarea {
-    width: 100%;
-    resize: vertical;
-    font-family: Monaco, Menlo, "Ubuntu Mono", monospace;
-    line-height: 1.6;
-    padding: 15px;
-    border: 1px solid #8c8f94;
-    border-radius: 4px;
-    background: #fff;
-    box-sizing: border-box;
-}
-
-.tts-editor-stats {
-    margin-top: 10px;
-    padding: 10px;
-    background: #f8f9fa;
-    border: 1px solid #e5e5e5;
-    border-radius: 4px;
-    font-size: 12px;
-    color: #666;
-    text-align: center;
-}
-
-.tts-modal-footer {
-    padding: 20px 25px;
-    border-top: 1px solid #e5e5e5;
-    background: #f8f9fa;
-    display: flex;
-    gap: 10px;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-}
-
-.tts-modal-footer .button {
-    margin: 0;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    white-space: nowrap;
-}
-
-.tts-modal-footer .button .dashicons {
-    margin-top: 1px;
-}
-
-/* Responsive modal */
-@media (max-width: 768px) {
-    .tts-modal-backdrop {
-        padding: 10px;
-    }
-    
-    .tts-modal-container {
-        max-height: 95vh;
-    }
-    
-    .tts-modal-header,
-    .tts-modal-body,
-    .tts-modal-footer {
-        padding: 15px;
-    }
-    
-    .tts-modal-footer {
-        flex-direction: column;
-    }
-    
-    .tts-modal-footer .button {
-        width: 100%;
-        justify-content: center;
-    }
-    
-    .tts-editor-toolbar {
-        flex-direction: column;
-    }
-    
-    .tts-editor-toolbar .button {
-        width: 100%;
-        text-align: center;
-    }
-}
 </style>
 
 <script>
@@ -873,7 +690,7 @@ jQuery(document).ready(function($) {
                     if (response.success) {
                         // No silent page reload: it would discard unsaved
                         // editor content. Tell the user what happened instead.
-                        ttsMetaboxNotice('<?php echo esc_js(__("Se aplicaron los audios predeterminados (intro/outro/fondo). Recarga la página para verlos en este panel.", "tts-sesolibre")); ?>', 'warning');
+                        ttsMetaboxNotice('<?php echo esc_js(__("The default audio clips (intro/outro/background) were applied. Reload the page to see them in this panel.", "tts-sesolibre")); ?>', 'warning');
                     }
                 },
                 error: function() {
@@ -1030,19 +847,19 @@ jQuery(document).ready(function($) {
             },
             success: function(response) {
                 if (response.success) {
-                    ttsMetaboxNotice('<?php echo esc_js(__("Audio generado correctamente. Actualizando…", "tts-sesolibre")); ?>', 'success');
+                    ttsMetaboxNotice('<?php echo esc_js(__("Audio generated. Reloading…", "tts-sesolibre")); ?>', 'success');
                     setTimeout(function() {
                         location.reload(); // Reload to show updated status
                     }, 1000);
                 } else {
-                    ttsMetaboxNotice((response.data && response.data.message) || '<?php echo esc_js(__("Falló la generación de audio", "tts-sesolibre")); ?>', 'error');
+                    ttsMetaboxNotice((response.data && response.data.message) || '<?php echo esc_js(__("Audio generation failed", "tts-sesolibre")); ?>', 'error');
                     $('#tts_generation_progress').hide();
                 }
             },
             error: function(xhr, status, error) {
-                let msg = '<?php echo esc_js(__("Falló la generación de audio", "tts-sesolibre")); ?>';
+                let msg = '<?php echo esc_js(__("Audio generation failed", "tts-sesolibre")); ?>';
                 if (status === 'timeout') {
-                    msg = '<?php echo esc_js(__("La generación tardó demasiado. Puede seguir procesándose en el servidor: recarga la página en unos minutos.", "tts-sesolibre")); ?>';
+                    msg = '<?php echo esc_js(__("Generation is taking too long. It may still be running on the server: reload the page in a few minutes.", "tts-sesolibre")); ?>';
                 }
                 ttsMetaboxNotice(msg, 'error');
                 $('#tts_generation_progress').hide();
@@ -1086,11 +903,11 @@ jQuery(document).ready(function($) {
                 if (response.success) {
                     location.reload(); // Reload to show updated status
                 } else {
-                    ttsMetaboxNotice((response.data && response.data.message) || '<?php echo esc_js(__("Falló la eliminación del audio", "tts-sesolibre")); ?>', 'error');
+                    ttsMetaboxNotice((response.data && response.data.message) || '<?php echo esc_js(__("Could not delete the audio", "tts-sesolibre")); ?>', 'error');
                 }
             },
             error: function() {
-                ttsMetaboxNotice('<?php echo esc_js(__("Falló la eliminación del audio", "tts-sesolibre")); ?>', 'error');
+                ttsMetaboxNotice('<?php echo esc_js(__("Could not delete the audio", "tts-sesolibre")); ?>', 'error');
             },
             complete: function() {
                 $button.prop('disabled', false).text(originalText);
@@ -1271,295 +1088,5 @@ jQuery(document).ready(function($) {
         }
     };
     
-    // Text Editor Modal Functionality
-    let originalPostText = '';
-    
-    // Open text editor modal
-    $('#tts_edit_text').on('click', function() {
-        const postId = $('#post_ID').val();
-        
-        if (!postId) {
-            alert('<?php echo esc_js(__("Please save the post first", "tts-sesolibre")); ?>');
-            return;
-        }
-        
-        // Show loading
-        $(this).prop('disabled', true).html('<span class="dashicons dashicons-update wp-tts-spin"></span> <?php echo esc_js(__("Loading...", "tts-sesolibre")); ?>');
-        
-        // Extract content via AJAX
-        $.ajax({
-            url: ajaxurl,
-            type: 'POST',
-            data: {
-                action: 'tts_extract_post_content',
-                post_id: postId,
-                nonce: '<?php echo esc_js(wp_create_nonce("wp_tts_admin")); ?>'
-            },
-            success: function(response) {
-                if (response.success) {
-                    originalPostText = response.data.text;
-                    showTextEditorModal(response.data);
-                } else {
-                    alert(response.data.message || '<?php echo esc_js(__("Error extracting content", "tts-sesolibre")); ?>');
-                }
-            },
-            error: function() {
-                alert('<?php echo esc_js(__("Error connecting to server", "tts-sesolibre")); ?>');
-            },
-            complete: function() {
-                $('#tts_edit_text').prop('disabled', false).html('<span class="dashicons dashicons-edit"></span> <?php echo esc_js(__("Edit Text Before Generate", "tts-sesolibre")); ?>');
-            }
-        });
-    });
-    
-    // Show text editor modal
-    function showTextEditorModal(data) {
-        // Create modal HTML
-        const modalHtml = `
-            <div id="tts-editor-modal" class="tts-modal-backdrop">
-                <div class="tts-modal-container">
-                    <div class="tts-modal-header">
-                        <h2><?php echo esc_js(__("Edit Text for TTS Generation", "tts-sesolibre")); ?></h2>
-                        <span class="tts-modal-close">&times;</span>
-                    </div>
-                    <div class="tts-modal-body">
-                        <div class="tts-editor-info">
-                            <strong><?php echo esc_js(__("Post:", "tts-sesolibre")); ?></strong> ${data.post_title}
-                            <div class="tts-validation-message ${data.validation.valid ? 'tts-valid' : 'tts-invalid'}">
-                                ${data.validation.valid ? '✓' : '⚠'} ${data.validation.message}
-                            </div>
-                        </div>
-                        <div class="tts-editor-toolbar">
-                            <button type="button" id="tts-clean-text" class="button button-small">
-                                <span class="dashicons dashicons-admin-tools"></span> <?php echo esc_js(__("Clean Text", "tts-sesolibre")); ?>
-                            </button>
-                            <button type="button" id="tts-reset-text" class="button button-small">
-                                <span class="dashicons dashicons-undo"></span> <?php echo esc_js(__("Reset to Original", "tts-sesolibre")); ?>
-                            </button>
-                        </div>
-                        <textarea id="tts-editor-textarea" rows="15" class="large-text">${data.text}</textarea>
-                        <div class="tts-editor-stats">
-                            <span id="tts-char-count">${data.character_count}</span> <?php echo esc_js(__("characters", "tts-sesolibre")); ?>
-                            <span style="margin: 0 10px;">|</span>
-                            <span id="tts-word-count">${data.word_count}</span> <?php echo esc_js(__("words", "tts-sesolibre")); ?>
-                            <span style="margin: 0 10px;">|</span>
-                            <span id="tts-cost-estimate">$${ttsEstimateEditorCost(data.character_count)}</span> <?php echo esc_js(__("costo aproximado", "tts-sesolibre")); ?>
-                        </div>
-                    </div>
-                    <div class="tts-modal-footer">
-                        <button type="button" id="tts-save-and-generate" class="button button-primary">
-                            <span class="dashicons dashicons-controls-play"></span> <?php echo esc_js(__("Save & Generate Audio", "tts-sesolibre")); ?>
-                        </button>
-                        <button type="button" id="tts-save-only" class="button button-secondary">
-                            <span class="dashicons dashicons-saved"></span> <?php echo esc_js(__("Save Only", "tts-sesolibre")); ?>
-                        </button>
-                        <button type="button" class="button tts-modal-close"><?php echo esc_js(__("Cancel", "tts-sesolibre")); ?></button>
-                    </div>
-                </div>
-            </div>
-        `;
-        
-        // Remove existing modal
-        $('#tts-editor-modal').remove();
-        
-        // Add modal to body
-        $('body').append(modalHtml);
-        
-        // Update stats on text change
-        $('#tts-editor-textarea').on('input', updateEditorStats);
-        
-        // Initial stats update
-        updateEditorStats();
-    }
-    
-    // Approximate USD cost per character by provider (mirrors each
-    // provider's getCostPerCharacter() in PHP). Uses the provider selected
-    // for this post, falling back to the OpenAI rate.
-    function ttsEstimateEditorCost(charCount) {
-        const rates = {
-            openai: 0.000015,
-            elevenlabs: 0.00003,
-            cartesia: 0.00004,
-            google: 0.000004,
-            azure_tts: 0.000004,
-            amazon_polly: 0.000004
-        };
-        const provider = $('#tts_voice_provider').val();
-        const rate = rates[provider] || 0.000015;
-        return (charCount * rate).toFixed(4);
-    }
-
-    // Update editor statistics
-    function updateEditorStats() {
-        const text = $('#tts-editor-textarea').val();
-        const charCount = text.length;
-        const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
-
-        $('#tts-char-count').text(charCount.toLocaleString());
-        $('#tts-word-count').text(wordCount.toLocaleString());
-        $('#tts-cost-estimate').text('$' + ttsEstimateEditorCost(charCount));
-    }
-    
-    // Close modal
-    $(document).on('click', '.tts-modal-close', function() {
-        $('#tts-editor-modal').remove();
-    });
-    
-    // Clean text
-    $(document).on('click', '#tts-clean-text', function() {
-        let text = $('#tts-editor-textarea').val();
-        text = text.replace(/\s+/g, ' '); // Multiple spaces
-        text = text.replace(/\[\s*\]/g, ''); // Empty brackets
-        text = text.replace(/\(\s*\)/g, ''); // Empty parentheses
-        text = text.trim();
-        $('#tts-editor-textarea').val(text);
-        updateEditorStats();
-    });
-    
-    // Reset text
-    $(document).on('click', '#tts-reset-text', function() {
-        if (originalPostText && confirm('<?php echo esc_js(__("Are you sure you want to reset to the original text? All changes will be lost.", "tts-sesolibre")); ?>')) {
-            $('#tts-editor-textarea').val(originalPostText);
-            updateEditorStats();
-        }
-    });
-    
-    // Save only
-    $(document).on('click', '#tts-save-only', function() {
-        const postId = $('#post_ID').val();
-        const text = $('#tts-editor-textarea').val().trim();
-        
-        
-        if (!text) {
-            alert('<?php echo esc_js(__("Text cannot be empty", "tts-sesolibre")); ?>');
-            return;
-        }
-        
-        const $button = $(this);
-        const originalText = $button.html();
-        $button.prop('disabled', true).html('<span class="dashicons dashicons-update wp-tts-spin"></span> <?php echo esc_js(__("Saving...", "tts-sesolibre")); ?>');
-        
-        
-        $.ajax({
-            url: ajaxurl,
-            type: 'POST',
-            data: {
-                action: 'tts_save_edited_text',
-                post_id: postId,
-                text: text,
-                nonce: '<?php echo esc_js(wp_create_nonce("wp_tts_admin")); ?>'
-            },
-            success: function(response) {
-                if (response.success) {
-                    const charCount = response.data.character_count || 0;
-                    const wordCount = response.data.word_count || 0;
-                    let message = '<?php echo esc_js(__("Text saved successfully!", "tts-sesolibre")); ?>';
-                    message += '\n<?php echo esc_js(__("Characters:", "tts-sesolibre")); ?> ' + charCount;
-                    message += '\n<?php echo esc_js(__("Words:", "tts-sesolibre")); ?> ' + wordCount;
-                    message += '\n\n<?php echo esc_js(__("You can now use the Generate Audio button to create TTS from your edited text.", "tts-sesolibre")); ?>';
-                    alert(message);
-                    $('#tts-editor-modal').remove();
-                } else {
-                    const errorMsg = response.data?.message || response.message || '<?php echo esc_js(__("Error saving text", "tts-sesolibre")); ?>';
-                    alert('<?php echo esc_js(__("Save failed:", "tts-sesolibre")); ?>\n\n' + errorMsg);
-                }
-            },
-            error: function(xhr, status, error) {
-                alert('<?php echo esc_js(__("Error connecting to server:", "tts-sesolibre")); ?> ' + error);
-            },
-            complete: function() {
-                $button.prop('disabled', false).html(originalText);
-            }
-        });
-    });
-    
-    // Save and generate
-    $(document).on('click', '#tts-save-and-generate', function() {
-        const postId = $('#post_ID').val();
-        const text = $('#tts-editor-textarea').val().trim();
-        const provider = $('#tts_voice_provider').val();
-        const voice = $('#tts_voice_id').val();
-        
-        
-        if (!text) {
-            alert('<?php echo esc_js(__("Text cannot be empty", "tts-sesolibre")); ?>');
-            return;
-        }
-        
-        const $button = $(this);
-        const originalText = $button.html();
-        $button.prop('disabled', true).html('<span class="dashicons dashicons-update wp-tts-spin"></span> <?php echo esc_js(__("Saving & Generating...", "tts-sesolibre")); ?>');
-        
-        
-        // First save the text
-        $.ajax({
-            url: ajaxurl,
-            type: 'POST',
-            data: {
-                action: 'tts_save_edited_text',
-                post_id: postId,
-                text: text,
-                nonce: '<?php echo esc_js(wp_create_nonce("wp_tts_admin")); ?>'
-            },
-            success: function(response) {
-                if (response.success) {
-                    // Then generate audio
-                    $.ajax({
-                        url: ajaxurl,
-                        type: 'POST',
-                        data: {
-                            action: 'tts_generate_from_edited',
-                            post_id: postId,
-                            provider: provider,
-                            voice: voice,
-                            nonce: '<?php echo esc_js(wp_create_nonce("wp_tts_admin")); ?>'
-                        },
-                        success: function(genResponse) {
-                            if (genResponse.success) {
-                                // Show detailed success message
-                                const audioUrl = genResponse.data.audio_url || '';
-                                let message = '<?php echo esc_js(__("Audio generated successfully!", "tts-sesolibre")); ?>';
-                                if (audioUrl) {
-                                    message += '\n<?php echo esc_js(__("Audio URL:", "tts-sesolibre")); ?> ' + audioUrl;
-                                }
-                                alert(message);
-                                
-                                $('#tts-editor-modal').remove();
-                                
-                                // Force reload after short delay to ensure modal is closed
-                                setTimeout(function() {
-                                    window.location.reload();
-                                }, 500);
-                            } else {
-                                const errorMsg = genResponse.data?.message || genResponse.message || '<?php echo esc_js(__("Error generating audio", "tts-sesolibre")); ?>';
-                                alert('<?php echo esc_js(__("Generation failed:", "tts-sesolibre")); ?> ' + errorMsg);
-                            }
-                        },
-                        error: function(xhr, status, error) {
-                            alert('<?php echo esc_js(__("Error generating audio:", "tts-sesolibre")); ?> ' + error);
-                        },
-                        complete: function() {
-                            $button.prop('disabled', false).html(originalText);
-                        }
-                    });
-                } else {
-                    const errorMsg = response.data?.message || response.message || '<?php echo esc_js(__("Error saving text", "tts-sesolibre")); ?>';
-                    alert('<?php echo esc_js(__("Save failed:", "tts-sesolibre")); ?>\n\n' + errorMsg);
-                    $button.prop('disabled', false).html(originalText);
-                }
-            },
-            error: function(xhr, status, error) {
-                alert('<?php echo esc_js(__("Error saving text", "tts-sesolibre")); ?>');
-                $button.prop('disabled', false).html(originalText);
-            }
-        });
-    });
-    
-    // Close modal on background click
-    $(document).on('click', '.tts-modal-backdrop', function(e) {
-        if (e.target === this) {
-            $(this).remove();
-        }
-    });
 });
 </script>

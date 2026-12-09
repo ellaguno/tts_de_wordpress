@@ -1,0 +1,297 @@
+/**
+ * TTS SesoLibre — "Edit Text for TTS Generation" modal (post editor).
+ * Loaded together with assets/js/tts-text-editor.js.
+ */
+
+/* Text Editor Modal Styles */
+.tts-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.tts-modal-container {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.tts-modal-header {
+    padding: 20px 25px;
+    border-bottom: 1px solid #e5e5e5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8f9fa;
+}
+
+.tts-modal-header h2 {
+    margin: 0;
+    font-size: 18px;
+    color: #1d2327;
+}
+
+.tts-modal-close {
+    font-size: 24px;
+    color: #666;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    line-height: 1;
+    padding: 5px;
+    margin: -5px;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.tts-modal-close:hover {
+    background: #e5e5e5;
+    color: #333;
+}
+
+.tts-modal-body {
+    padding: 25px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.tts-editor-info {
+    margin-bottom: 15px;
+    padding: 15px;
+    background: #f8f9fa;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+}
+
+.tts-validation-message {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.tts-validation-message.tts-valid {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.tts-validation-message.tts-invalid {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.tts-editor-toolbar {
+    margin-bottom: 15px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tts-editor-toolbar .button {
+    margin: 0;
+    font-size: 12px;
+    padding: 6px 12px;
+    height: auto;
+    line-height: 1.4;
+}
+
+#tts-editor-textarea {
+    width: 100%;
+    resize: vertical;
+    font-family: Monaco, Menlo, "Ubuntu Mono", monospace;
+    line-height: 1.6;
+    padding: 15px;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.tts-editor-stats {
+    margin-top: 10px;
+    padding: 10px;
+    background: #f8f9fa;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #666;
+    text-align: center;
+}
+
+.tts-modal-footer {
+    padding: 20px 25px;
+    border-top: 1px solid #e5e5e5;
+    background: #f8f9fa;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+.tts-modal-footer .button {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.tts-modal-footer .button .dashicons {
+    margin-top: 1px;
+}
+
+/* Responsive modal */
+@media (max-width: 768px) {
+    .tts-modal-backdrop {
+        padding: 10px;
+    }
+    
+    .tts-modal-container {
+        max-height: 95vh;
+    }
+    
+    .tts-modal-header,
+    .tts-modal-body,
+    .tts-modal-footer {
+        padding: 15px;
+    }
+    
+    .tts-modal-footer {
+        flex-direction: column;
+    }
+    
+    .tts-modal-footer .button {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .tts-editor-toolbar {
+        flex-direction: column;
+    }
+    
+    .tts-editor-toolbar .button {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+body.tts-modal-open {
+    overflow: hidden;
+}
+
+.tts-modal-close:focus-visible,
+.tts-editor-notice .button-link:focus-visible {
+    outline: 2px solid #2271b1;
+    outline-offset: 2px;
+}
+
+.tts-editor-source {
+    margin-top: 6px;
+    color: #50575e;
+    font-size: 12px;
+}
+
+.tts-editor-toolbar {
+    align-items: center;
+}
+
+.tts-editor-language {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.tts-editor-language select {
+    min-height: 28px;
+    font-size: 12px;
+}
+
+.tts-editor-help {
+    margin: -8px 0 12px;
+    font-size: 12px;
+}
+
+#tts-editor-textarea {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+}
+
+#tts-editor-validation {
+    margin: 8px 0 0;
+}
+
+.tts-editor-stats .tts-sep {
+    margin: 0 10px;
+    color: #c3c4c7;
+}
+
+.tts-editor-dirty {
+    color: #996800;
+    font-weight: 600;
+}
+
+.tts-editor-notice {
+    margin: 0 0 15px;
+    padding: 10px 12px;
+    border-left: 4px solid #72aee6;
+    background: #f0f6fc;
+    font-size: 13px;
+}
+
+.tts-editor-notice.is-success {
+    border-left-color: #00a32a;
+    background: #edfaef;
+}
+
+.tts-editor-notice.is-error {
+    border-left-color: #d63638;
+    background: #fcf0f1;
+}
+
+.tts-editor-notice .button-link {
+    margin-left: 6px;
+    font-weight: 600;
+}
+
+.tts-edited-text-indicator {
+    display: block;
+    margin: -4px 0 10px;
+    font-size: 12px;
+    color: #996800;
+}
+
+.wp-tts-spin {
+    display: inline-block;
+    animation: wp-tts-editor-spin 1s linear infinite;
+}
+
+@keyframes wp-tts-editor-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wp-tts-spin {
+        animation: none;
+    }
+}

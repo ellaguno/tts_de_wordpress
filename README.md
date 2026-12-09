@@ -1,142 +1,129 @@
 # TTS SesoLibre
 
-Un plugin avanzado de Text-to-Speech (TTS) para WordPress que soporta múltiples proveedores de TTS y almacenamiento en la nube.
+A WordPress plugin that turns your posts into audio with the text-to-speech (TTS) provider of your choice and embeds an accessible audio player in the post. It was built with Spanish-language sites in mind and works just as well for English.
 
-## Características
+## Features
 
-- **Múltiples Proveedores TTS**: Amazon Polly, Azure TTS, Google Cloud TTS, OpenAI TTS, ElevenLabs, Cartesia
-- **Almacenamiento en la Nube**: Buzzsprout para hosting de archivos de audio
-- **Sistema Round-Robin**: Distribución automática de carga entre proveedores
-- **Cache Inteligente**: Sistema de cache para optimizar rendimiento
-- **Interfaz de Administración**: Panel de control completo en WordPress
-- **Modo Mock**: Funcionalidad de prueba sin necesidad de credenciales API
+- **Six TTS providers**: OpenAI, Google Cloud Text-to-Speech, Microsoft Azure Speech, Amazon Polly, ElevenLabs and Cartesia (Sonic).
+- **Per-post provider and voice**, chosen from the post editor.
+- **Text editor before generation**: review and edit the text that will be read, clean it for speech in Spanish or English, and see characters, words, estimated duration and estimated cost.
+- **Long articles**: text is split into chunks within each provider's limits and the audio is joined.
+- **Four player styles** (classic, SesoLibre, minimal, enhanced) with keyboard-accessible controls.
+- **Intro, outro and background music** mixing.
+- **Auto-generation** for posts published in selected categories.
+- **Podcast publishing** of generated audio as Buzzsprout episodes (optional).
+- **Connection test** for every provider from the settings page, with no synthesis credits used.
+- **Provider API keys encrypted at rest** (AES-256-GCM, keyed from your WordPress salts).
+- **Bilingual**: post editor and player in English with a bundled Spanish translation (used for every `es_*` locale).
 
-## Instalación
+## Requirements
 
-1. Descarga el plugin desde este repositorio
-2. Sube el archivo ZIP a tu WordPress en `Plugins > Añadir nuevo > Subir plugin`
-3. Activa el plugin desde el panel de administración
-4. Configura los proveedores TTS en `Configuración > TTS Settings`
+- WordPress 6.1 or later
+- PHP 7.4 or later
+- Composer dependencies (`vendor/`) for Google Cloud TTS and Amazon Polly
 
-## Configuración
+## Installation
 
-### Proveedores TTS Soportados
+1. Download the plugin from this repository (including `vendor/`, or run `composer install`).
+2. Upload it to `wp-content/plugins/tts-sesolibre/`, or upload the ZIP in **Plugins → Add New → Upload Plugin**.
+3. Activate it on the **Plugins** screen.
+4. Go to **Settings → Configuración TTS**, enable at least one provider, enter its credentials, save, and use **Probar conexión** to check them.
+5. Edit a post, enable TTS in the *Text to Speech* box and click **Generate Audio Now**.
 
-#### Amazon Polly
-- AWS Access Key ID
-- AWS Secret Access Key
-- Región AWS
-- Selección de voz
+## Provider configuration
 
-#### Azure TTS
-- Subscription Key
-- Región del servicio
-- Selección de voz
+| Provider | What you need | Notes |
+|---|---|---|
+| **OpenAI** | API key | Multilingual voices (alloy, nova, shimmer…). |
+| **Google Cloud TTS** | Path to a service-account JSON file | Voices are loaded from the API (Neural2, WaveNet, Studio…). |
+| **Microsoft Azure** | Subscription key and region | Neural voices for es-MX, es-ES, en-US, en-GB and more. |
+| **Amazon Polly** | AWS access key, secret key and region | Neural and standard voices. |
+| **ElevenLabs** | API key | Your account's voices are listed from the API. |
+| **Cartesia** | API key (`sk_car_…` from [play.cartesia.ai](https://play.cartesia.ai/keys)) | Sonic 3.6 / 3.5 / 3 models, language/accent and speed (0.6–1.5). Voices for the chosen language, including your cloned voices, are listed from the API. |
 
-#### Google Cloud TTS
-- Service Account JSON
-- Selección de voz
+### Storage
 
-#### OpenAI TTS
-- API Key
-- Modelo de voz
-- Selección de voz
+- **Local** (default): `wp-content/uploads/tts-audio/`.
+- **Buzzsprout**: API token and podcast ID; episodes can be published automatically.
 
-#### ElevenLabs
-- API Key
-- Selección de voz
+## Usage
 
-#### Cartesia
-- API Key (`sk_car_...`, desde [play.cartesia.ai](https://play.cartesia.ai/keys))
-- Selección de voz (lista de voces en español de la API, incluidas tus voces clonadas)
-- Modelo (Sonic 3.6 recomendado), idioma/acento y velocidad (0.6–1.5)
+### From the post editor
 
-### Almacenamiento
+1. In the *Text to Speech* box choose a provider and a voice (or keep the defaults).
+2. Optionally click **Edit Text Before Generate** to review the text:
+   - **Text language**: detected automatically (Spanish or English) and can be changed.
+   - **Clean text for speech** removes links and formatting marks, expands abbreviations and symbols for that language (*Dr.*, *etc.*, *e.g.*, *%*, *&*, *°C*…) and ends headings and list items with a period so they are read with a pause. It can be undone.
+   - **Save Only** stores the edited text, and it is used instead of the post content from then on. **Use post content instead** discards it.
+3. Click **Generate Audio Now** (or **Save & Generate Audio** in the editor).
 
-#### Buzzsprout
-- API Token
-- Podcast ID
+### Shortcode
 
-## Uso
+The player is added to posts automatically. You can also place it manually:
 
-### Generación Automática
-El plugin puede generar automáticamente archivos de audio TTS para:
-- Entradas de blog
-- Páginas
-- Contenido personalizado
-
-### Shortcodes
-```php
-[tts_audio text="Tu texto aquí"]
+```text
+[wp_tts_player]
+[wp_tts_player post_id="123" style="minimal"]
 ```
 
-### API Programática
-```php
-$tts_service = wp_tts_get_service();
-$audio_url = $tts_service->generateSpeech('Tu texto aquí');
+`style` accepts `classic`, `sesolibre`, `minimal` or `enhanced_sesolibre`. By default it uses the style set in the settings.
+
+## Translations
+
+The text domain is `tts-sesolibre`. Translation files live in `languages/`:
+
+- `tts-sesolibre.pot`: template with every translatable string.
+- `tts-sesolibre-es_ES.po` / `.mo`: Spanish translation of the post editor and player. Other Spanish locales (`es_MX`, `es_AR`, `es_CO`…) fall back to it automatically.
+
+To regenerate the template after changing strings:
+
+```bash
+wp i18n make-pot . languages/tts-sesolibre.pot --exclude=vendor
 ```
 
-## Arquitectura
+> The settings and tools screens currently use Spanish as their source language.
 
-### Estructura del Proyecto
-```
+## Architecture
+
+```text
 src/
-├── Admin/              # Interfaz de administración
-├── Core/               # Núcleo del plugin
-├── Exceptions/         # Manejo de excepciones
-├── Interfaces/         # Interfaces del sistema
-├── Providers/          # Proveedores TTS y almacenamiento
-├── Services/           # Servicios principales
-└── Utils/              # Utilidades
+├── Admin/        # Settings, tools and post-editor AJAX endpoints
+├── Core/         # Plugin bootstrap, configuration, storage factory
+├── Exceptions/   # Provider and storage exceptions
+├── Interfaces/   # TTS and storage provider contracts
+├── Providers/    # TTS providers (OpenAI, Google, Azure, Polly, ElevenLabs, Cartesia) and storage (local, Buzzsprout)
+├── Services/     # TTSService, cache, round-robin
+└── Utils/        # Text processing, chunking, security, logging
+assets/           # Admin and player CSS/JS
+templates/        # Post meta box and player templates
+languages/        # Translation template and Spanish translation
 ```
 
-### Componentes Principales
+Main components:
 
-- **TTSService**: Servicio principal de TTS
-- **RoundRobinManager**: Gestión de proveedores
-- **CacheService**: Sistema de cache
-- **AdminInterface**: Panel de administración
-- **SecurityManager**: Gestión de seguridad
+- **TTSService**: provider selection, generation, caching, storage and connection tests.
+- **TextProcessor**: extracts readable text from posts (filters Gutenberg blocks, shortcodes and excluded elements), validates it and detects its language.
+- **ConfigurationManager**: the single `wp_tts_config` option, with defaults and validation.
+- **SecurityManager**: nonces, capabilities and encryption of API keys.
 
-## Desarrollo
+## Development
 
-### Requisitos
-- PHP 7.4+
-- WordPress 5.0+
-- Composer
-
-### Instalación para Desarrollo
 ```bash
 git clone https://github.com/ellaguno/tts_de_wordpress.git
 cd tts_de_wordpress
 composer install
 ```
 
-### Testing
-El plugin incluye modo mock para testing sin credenciales API reales.
+Contributions are welcome. Fork the repository, create a branch, commit your changes and open a pull request.
 
-## Contribución
+## License
 
-1. Fork el repositorio
-2. Crea una rama para tu feature (`git checkout -b feature/nueva-caracteristica`)
-3. Commit tus cambios (`git commit -am 'Añade nueva característica'`)
-4. Push a la rama (`git push origin feature/nueva-caracteristica`)
-5. Crea un Pull Request
+GPL v2 or later.
 
-## Licencia
+## Support
 
-Este proyecto está licenciado bajo la Licencia GPL v2 o posterior.
-
-## Soporte
-
-Para soporte y reportes de bugs, por favor abre un issue en este repositorio.
+Please open an issue in this repository for questions and bug reports.
 
 ## Changelog
 
-### v1.0.0
-- Implementación inicial con soporte para 5 proveedores TTS
-- Sistema round-robin
-- Interfaz de administración completa
-- Modo mock para testing
-- Sistema de cache
-- Integración con Buzzsprout
+See `readme.txt` for the full changelog.

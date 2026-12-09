@@ -127,7 +127,7 @@ $player_id = 'tts-sesolibre-player-' . $post_id;
      data-show-background-volume="<?php echo esc_attr($show_background_volume ? 'true' : 'false'); ?>">
      
     <div class="tts-branding">
-        <?php esc_html_e('Reproductor SesoLibre', 'tts-sesolibre'); ?> 
+        <?php esc_html_e('SesoLibre player', 'tts-sesolibre'); ?> 
     </div> 
     
     <div class="tts-controls">
@@ -138,11 +138,11 @@ $player_id = 'tts-sesolibre-player-' . $post_id;
         <?php endif; ?>
         
         <div class="tts-main-controls">
-            <button class="tts-play-pause" style="border-radius: 50%;" type="button" aria-label="<?php esc_attr_e('Reproducir/Pausar', 'tts-sesolibre'); ?>">
+            <button class="tts-play-pause" style="border-radius: 50%;" type="button" aria-label="<?php esc_attr_e('Play/Pause', 'tts-sesolibre'); ?>">
                 ▶
             </button>
             
-            <div class="tts-progress" role="slider" tabindex="0" aria-label="<?php esc_attr_e('Posición de reproducción', 'tts-sesolibre'); ?>" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="tts-progress" role="slider" tabindex="0" aria-label="<?php esc_attr_e('Playback position', 'tts-sesolibre'); ?>" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                 <div class="tts-progress-bar"></div>
             </div>
             
@@ -152,7 +152,7 @@ $player_id = 'tts-sesolibre-player-' . $post_id;
             
             <?php if ($player_config['show_speed_control'] ?? true): ?>
             <div class="tts-speed-control">
-                <button class="tts-speed-btn" type="button" aria-label="<?php esc_attr_e('Control de velocidad', 'tts-sesolibre'); ?>">
+                <button class="tts-speed-btn" type="button" aria-label="<?php esc_attr_e('Playback speed', 'tts-sesolibre'); ?>">
                     <svg viewBox="0 0 24 24" fill="currentColor">
                         <path d="M13,2.05V5.08C16.39,5.57 19,8.47 19,12C19,12.9 18.82,13.75 18.5,14.54L21.12,16.07C21.68,14.83 22,13.45 22,12C22,6.82 18.05,2.55 13,2.05M12,19A7,7 0 0,1 5,12C5,8.47 7.61,5.57 11,5.08V2.05C5.94,2.55 2,6.81 2,12A10,10 0 0,0 12,22C15.3,22 18.23,20.39 20.09,17.93L17.97,16.54C16.64,18.34 14.47,19.5 12,19.5M8,8V16L16,12L8,8Z"></path>
                     </svg>
@@ -174,27 +174,27 @@ $player_id = 'tts-sesolibre-player-' . $post_id;
                 <?php if ($show_voice_volume): ?>
                 <div class="tts-volume-control">
                     <label for="tts-voice-volume-<?php echo esc_attr($post_id); ?>">
-                        <?php esc_html_e('Voz', 'tts-sesolibre'); ?>
+                        <?php esc_html_e('Voice', 'tts-sesolibre'); ?>
                     </label>
                     <input type="range" 
                            id="tts-voice-volume-<?php echo esc_attr($post_id); ?>"
                            class="tts-volume-slider tts-voice-slider" 
                            min="0" max="1" step="0.1" value="1"
-                           aria-label="<?php esc_attr_e('Volumen de Voz', 'tts-sesolibre'); ?>">
+                           aria-label="<?php esc_attr_e('Voice volume', 'tts-sesolibre'); ?>">
                 </div>
                 <?php endif; ?>
                 
                 <?php if ($show_background_volume && !empty($background_url)): ?>
                 <div class="tts-volume-control">
                     <label for="tts-background-volume-<?php echo esc_attr($post_id); ?>">
-                        <?php esc_html_e('Música', 'tts-sesolibre'); ?>
+                        <?php esc_html_e('Music', 'tts-sesolibre'); ?>
                     </label>
                     <input type="range" 
                            id="tts-background-volume-<?php echo esc_attr($post_id); ?>"
                            class="tts-volume-slider tts-background-slider" 
                            min="0" max="1" step="0.1" 
                            value="<?php echo esc_attr($background_volume); ?>"
-                           aria-label="<?php esc_attr_e('Volumen de Música de Fondo', 'tts-sesolibre'); ?>">
+                           aria-label="<?php esc_attr_e('Background music volume', 'tts-sesolibre'); ?>">
                 </div>
                 <?php endif; ?>
 
@@ -210,13 +210,13 @@ $player_id = 'tts-sesolibre-player-' . $post_id;
     <div class="tts-info-bar">
         <?php if ($show_tts_service && !empty($provider_display)): ?>
             <span class="tts-info-item tts-service">
-                <strong><?php esc_html_e('Servicio:', 'tts-sesolibre'); ?></strong> <?php echo esc_html($provider_display); ?>
+                <strong><?php esc_html_e('Service:', 'tts-sesolibre'); ?></strong> <?php echo esc_html($provider_display); ?>
             </span>
         <?php endif; ?>
         
         <?php if ($show_voice_name && !empty($voice_id)): ?>
             <span class="tts-info-item tts-voice">
-                <strong><?php esc_html_e('Voz:', 'tts-sesolibre'); ?></strong> <?php echo esc_html($voice_id); ?>
+                <strong><?php esc_html_e('Voice:', 'tts-sesolibre'); ?></strong> <?php echo esc_html($voice_id); ?>
             </span>
         <?php endif; ?>
         
@@ -224,7 +224,7 @@ $player_id = 'tts-sesolibre-player-' . $post_id;
             <span class="tts-info-item tts-download">
                 <a href="<?php echo esc_url($main_audio_url); ?>" download class="tts-download-link">
                     <span class="tts-headphones">🎧</span>
-                    <?php esc_html_e('Descargar', 'tts-sesolibre'); ?>
+                    <?php esc_html_e('Download', 'tts-sesolibre'); ?>
                 </a>
             </span>
         <?php endif; ?>
@@ -237,6 +237,6 @@ $player_id = 'tts-sesolibre-player-' . $post_id;
 
 <?php if ($use_custom_audio): ?>
 <p class="tts-custom-audio-notice" style="font-size: 12px; color: #666; margin-top: 10px; font-style: italic;">
-    <?php esc_html_e('Reproduciendo archivo de audio personalizado', 'tts-sesolibre'); ?>
+    <?php esc_html_e('Playing a custom audio file', 'tts-sesolibre'); ?>
 </p>
 <?php endif; ?>
