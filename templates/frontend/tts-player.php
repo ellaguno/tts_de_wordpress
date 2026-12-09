@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template included from a class method; variables are local to that method.
 /**
  * TTS SesoLibre Player Template
  * 

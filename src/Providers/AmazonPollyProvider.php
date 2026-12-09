@@ -85,11 +85,6 @@ class AmazonPollyProvider implements TTSProviderInterface {
 			throw new ProviderException( 'Amazon Polly provider is not properly configured (credentials missing)' );
 		}
 
-		if ( ! class_exists( '\Aws\Polly\PollyClient' ) ) {
-			$this->logger->error( 'AWS SDK for PHP (Polly) not found. Please install it via Composer.' );
-			throw new ProviderException( 'AWS SDK for PHP (Polly) not found. Run "composer require aws/aws-sdk-php".' );
-		}
-		
 		$voice_id = $options['voice'] ?? $this->credentials['default_voice'] ?? 'Lucia'; // Use valid Polly voice
 		
 		// Validate and fix voice
@@ -115,15 +110,6 @@ class AmazonPollyProvider implements TTSProviderInterface {
 		}
 		
 		try {
-			$pollyClient = new \Aws\Polly\PollyClient( [
-				'version'     => 'latest',
-				'region'      => $this->credentials['region'],
-				'credentials' => [
-					'key'    => $this->credentials['access_key'],
-					'secret' => $this->credentials['secret_key'],
-				],
-			] );
-
 			$request_args = [
 				'Text'         => $text,
 				'OutputFormat' => $output_format,
@@ -132,7 +118,7 @@ class AmazonPollyProvider implements TTSProviderInterface {
 				// 'SampleRate' => $sample_rate, // Only for PCM or if specific control needed
 			];
 			if ($output_format === 'pcm') { // SampleRate is required for PCM
-		              $request_args['SampleRate'] = $sample_rate;
+			$request_args['SampleRate'] = (string) $sample_rate;
 		          }
 
 
@@ -142,14 +128,7 @@ class AmazonPollyProvider implements TTSProviderInterface {
 			
 			$this->logger->debug( 'Amazon Polly API Request arguments', $request_args);
 
-			$result = $pollyClient->synthesizeSpeech( $request_args );
-			
-			$audio_stream = $result->get( 'AudioStream' );
-			if ( ! $audio_stream ) {
-				$this->logger->error( 'Invalid response from Amazon Polly: No AudioStream.', ['result' => $result]);
-				throw new ProviderException( 'Invalid response from Amazon Polly: No AudioStream' );
-			}
-			$audio_data = $audio_stream->getContents();
+			$audio_data = $this->synthesizeRequest( $request_args );
 
 			// Return raw audio data; the TTSService persists it via the configured
 			// storage provider. We intentionally do NOT write to uploads/tts-audio/
@@ -204,15 +183,6 @@ class AmazonPollyProvider implements TTSProviderInterface {
 		] );
 
 		try {
-			$pollyClient = new \Aws\Polly\PollyClient( [
-				'version'     => 'latest',
-				'region'      => $this->credentials['region'],
-				'credentials' => [
-					'key'    => $this->credentials['access_key'],
-					'secret' => $this->credentials['secret_key'],
-				],
-			] );
-
 			foreach ( $chunks as $index => $chunk ) {
 				$this->logger->debug( "Amazon Polly: Processing chunk " . ($index + 1) . "/" . count( $chunks ), [
 					'chunk_length' => strlen( $chunk )
@@ -223,17 +193,10 @@ class AmazonPollyProvider implements TTSProviderInterface {
 					'VoiceId'      => $voice_id,
 					'OutputFormat' => $output_format,
 					'Engine'       => $engine,
-					'SampleRate'   => $sample_rate,
+					'SampleRate'   => (string) $sample_rate,
 				];
 
-				$result = $pollyClient->synthesizeSpeech( $request_args );
-				
-				if ( ! isset( $result['AudioStream'] ) ) {
-					throw new ProviderException( esc_html( "Amazon Polly: Invalid response for chunk " . ($index + 1) . ": No AudioStream" ) );
-				}
-				
-				$audio_data = $result['AudioStream']->getContents();
-				$audio_chunks[] = $audio_data;
+				$audio_chunks[] = $this->synthesizeRequest( $request_args );
 			}
 
 			// Combine all audio chunks
@@ -541,7 +504,7 @@ class AmazonPollyProvider implements TTSProviderInterface {
 
 		try {
 			// Test with a simple describe voices request
-			$response = $this->makePollyRequest( 'describe-voices', [] );
+			$response = json_decode( $this->pollyRequest( 'GET', '/v1/voices' ), true );
 			return isset( $response['Voices'] );
 		} catch ( \Exception $e ) {
 			throw new ProviderException( esc_html( 'Amazon Polly connection test failed: ' . $e->getMessage() ) );
@@ -563,55 +526,91 @@ class AmazonPollyProvider implements TTSProviderInterface {
 	}
 
 	/**
-	 * Make request to Amazon Polly API
+	 * Call SynthesizeSpeech and return the raw audio bytes.
 	 *
-	 * @param string $action      API action.
-	 * @param array  $parameters  Request parameters.
-	 * @return array API response.
-	 * @throws ProviderException If request fails.
+	 * @param array $request_args Polly SynthesizeSpeech parameters.
+	 * @return string Audio data.
+	 * @throws ProviderException On failure.
 	 */
-	private function makePollyRequest( string $action, array $parameters ): array {
+	private function synthesizeRequest( array $request_args ): string {
+		$this->logger->debug( 'Amazon Polly API Request arguments', $request_args );
+
+		$audio = $this->pollyRequest( 'POST', '/v1/speech', wp_json_encode( $request_args ) );
+		if ( '' === $audio ) {
+			throw new ProviderException( 'Invalid response from Amazon Polly: empty audio' );
+		}
+		return $audio;
+	}
+
+	/**
+	 * Signed request to the Amazon Polly REST API (AWS Signature Version 4).
+	 *
+	 * @param string $method HTTP method.
+	 * @param string $path   Request path (e.g. /v1/speech).
+	 * @param string $body   Request body.
+	 * @return string Raw response body.
+	 * @throws ProviderException If the request fails.
+	 */
+	private function pollyRequest( string $method, string $path, string $body = '' ): string {
 		if ( ! $this->isConfigured() ) {
-			$this->logger->error('[AmazonPollyProvider::makePollyRequest] Not configured.');
-			throw new ProviderException( 'Amazon Polly provider is not configured for makePollyRequest.' );
-		}
-		if ( ! class_exists( '\Aws\Polly\PollyClient' ) ) {
-			$this->logger->error('[AmazonPollyProvider::makePollyRequest] AWS SDK PollyClient not found.');
-			throw new ProviderException( 'AWS SDK for PHP (Polly) not found for makePollyRequest.' );
+			throw new ProviderException( 'Amazon Polly provider is not configured' );
 		}
 
-		$pollyClient = new \Aws\Polly\PollyClient( [
-			'version'     => 'latest',
-			'region'      => $this->credentials['region'],
-			'credentials' => [
-				'key'    => $this->credentials['access_key'],
-				'secret' => $this->credentials['secret_key'],
+		$region  = preg_replace( '/[^a-z0-9-]/', '', strtolower( $this->credentials['region'] ) );
+		$service = 'polly';
+		$host    = "polly.{$region}.amazonaws.com"; // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- Polly API endpoint, not offloaded assets.
+		$amzdate = gmdate( 'Ymd\THis\Z' );
+		$date    = substr( $amzdate, 0, 8 );
+
+		$payload_hash = hash( 'sha256', $body );
+		$headers      = [
+			'host'       => $host,
+			'x-amz-date' => $amzdate,
+		];
+		$signed_headers    = implode( ';', array_keys( $headers ) );
+		$canonical_headers = '';
+		foreach ( $headers as $k => $v ) {
+			$canonical_headers .= $k . ':' . $v . "\n";
+		}
+
+		$canonical_request = implode( "\n", [ $method, $path, '', $canonical_headers, $signed_headers, $payload_hash ] );
+		$scope             = "{$date}/{$region}/{$service}/aws4_request";
+		$string_to_sign    = implode( "\n", [ 'AWS4-HMAC-SHA256', $amzdate, $scope, hash( 'sha256', $canonical_request ) ] );
+
+		$k_date    = hash_hmac( 'sha256', $date, 'AWS4' . $this->credentials['secret_key'], true );
+		$k_region  = hash_hmac( 'sha256', $region, $k_date, true );
+		$k_service = hash_hmac( 'sha256', $service, $k_region, true );
+		$k_signing = hash_hmac( 'sha256', 'aws4_request', $k_service, true );
+		$signature = hash_hmac( 'sha256', $string_to_sign, $k_signing );
+
+		$args = [
+			'method'  => $method,
+			'timeout' => 60,
+			'headers' => [
+				'Content-Type'  => 'application/json',
+				'X-Amz-Date'    => $amzdate,
+				'Authorization' => "AWS4-HMAC-SHA256 Credential={$this->credentials['access_key']}/{$scope}, SignedHeaders={$signed_headers}, Signature={$signature}",
 			],
-		] );
-
-		try {
-			if ( $action === 'describe-voices' ) {
-				$this->logger->debug('[AmazonPollyProvider::makePollyRequest] Action: describe-voices', $parameters);
-				$result = $pollyClient->describeVoices( $parameters );
-				return $result->toArray(); // Convert AWS Result object to array
-			}
-			// synthesizeSpeech is handled directly in generateSpeech method.
-			// Other Polly actions (e.g., StartSpeechSynthesisTask) could be added here if needed.
-
-		} catch ( \Aws\Exception\AwsException $e ) {
-			$this->logger->error( "[AmazonPollyProvider::makePollyRequest] AWS Polly API Exception for action {$action}", [
-				'aws_error_code' => $e->getAwsErrorCode(),
-				'aws_error_message' => $e->getAwsErrorMessage(),
-				'message' => $e->getMessage(),
-			]);
-			throw new ProviderException( esc_html( "Amazon Polly API request for {$action} failed: " . $e->getAwsErrorMessage() ) );
-		} catch ( \Exception $e ) {
-			$this->logger->error( "[AmazonPollyProvider::makePollyRequest] Generic Exception for Polly action {$action}", [ 'message' => $e->getMessage() ]);
-			throw new ProviderException( esc_html( "Amazon Polly request for {$action} failed: " . $e->getMessage() ) );
+		];
+		if ( '' !== $body ) {
+			$args['body'] = $body;
 		}
-		
-		$this->logger->warn('[AmazonPollyProvider::makePollyRequest] Unknown or unhandled Polly action.', ['action' => $action]);
-		throw new ProviderException( esc_html( 'Unknown or unhandled Polly action in makePollyRequest: ' . $action ) );
+
+		$response = wp_remote_request( 'https://' . $host . $path, $args );
+		if ( is_wp_error( $response ) ) {
+			throw new ProviderException( esc_html( 'Amazon Polly request failed: ' . $response->get_error_message() ) );
+		}
+
+		$code     = wp_remote_retrieve_response_code( $response );
+		$raw_body = wp_remote_retrieve_body( $response );
+		if ( $code < 200 || $code >= 300 ) {
+			$data = json_decode( $raw_body, true );
+			$msg  = is_array( $data ) ? ( $data['message'] ?? $data['Message'] ?? 'HTTP ' . $code ) : 'HTTP ' . $code;
+			$this->logger->error( 'Amazon Polly API error', [ 'status' => $code, 'message' => $msg ] );
+			throw new ProviderException( esc_html( 'Amazon Polly API error: ' . $msg ) );
+		}
+
+		return $raw_body;
 	}
 
 	/**

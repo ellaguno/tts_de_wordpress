@@ -2111,8 +2111,8 @@ msgid "Missing credentials: save the provider settings before testing them."
 msgstr "Faltan credenciales: guarda la configuración del proveedor antes de probarla."
 
 #: src/Services/TTSService.php:628
-msgid "Could not initialize the provider (is the SDK missing from vendor/?)."
-msgstr "No se pudo inicializar el proveedor (¿falta el SDK en vendor/?)."
+msgid "Could not initialize the provider (check its credentials)."
+msgstr "No se pudo inicializar el proveedor (revisa sus credenciales)."
 
 #: src/Services/TTSService.php:632
 msgid "Connection successful."

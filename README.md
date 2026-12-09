@@ -19,12 +19,13 @@ A WordPress plugin that turns your posts into audio with the text-to-speech (TTS
 ## Requirements
 
 - WordPress 6.1 or later
-- PHP 7.4 or later
-- Composer dependencies (`vendor/`) for Google Cloud TTS and Amazon Polly
+- PHP 7.4 or later, with the `openssl` extension
+
+No Composer libraries are needed: every provider is called through the WordPress HTTP API.
 
 ## Installation
 
-1. Download the plugin from this repository (including `vendor/`, or run `composer install`).
+1. Download the plugin from this repository (or build the ZIP with `bin/build-zip.sh`).
 2. Upload it to `wp-content/plugins/tts-sesolibre/`, or upload the ZIP in **Plugins → Add New → Upload Plugin**.
 3. Activate it on the **Plugins** screen.
 4. Go to **Settings → TTS Settings**, enable at least one provider, enter its credentials, save, and use **Test connection** to check them.
@@ -111,7 +112,8 @@ Main components:
 ```bash
 git clone https://github.com/ellaguno/tts_de_wordpress.git
 cd tts_de_wordpress
-composer install
+composer install   # optional: only installs PHP_CodeSniffer / WPCS for `composer phpcs`
+bin/build-zip.sh   # builds dist/tts-sesolibre-<version>.zip without development files
 ```
 
 Contributions are welcome. Fork the repository, create a branch, commit your changes and open a pull request.

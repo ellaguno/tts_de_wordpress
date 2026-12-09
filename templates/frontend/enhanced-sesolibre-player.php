@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template included from a class method; variables are local to that method.
 /**
  * Enhanced TTS SesoLibre Player Template
  * 
@@ -100,7 +101,7 @@ $player_id = 'tts-enhanced-sesolibre-player-' . $post_id;
 <?php if (!empty($custom_css)): ?>
 /* Custom CSS from admin settings (tags stripped so it can never close
    the <style> block and inject markup) */
-<?php echo wp_strip_all_tags( $custom_css ); ?>
+<?php echo wp_strip_all_tags( $custom_css ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS context; tags stripped so it cannot break out of <style>. ?>
 <?php endif; ?>
 </style>
 

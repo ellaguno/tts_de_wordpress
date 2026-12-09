@@ -49,14 +49,14 @@ class Activator {
 		// Check WordPress version
 		if ( version_compare( $wp_version, '5.0', '<' ) ) {
 			throw new \Exception(
-				__( 'TTS SesoLibre requires WordPress 5.0 or later.', 'tts-sesolibre' )
+				esc_html__( 'TTS SesoLibre requires WordPress 5.0 or later.', 'tts-sesolibre' )
 			);
 		}
 
 		// Check PHP version
 		if ( version_compare( PHP_VERSION, '7.4', '<' ) ) {
 			throw new \Exception(
-				__( 'TTS SesoLibre requires PHP 7.4 or later.', 'tts-sesolibre' )
+				esc_html__( 'TTS SesoLibre requires PHP 7.4 or later.', 'tts-sesolibre' )
 			);
 		}
 
@@ -65,10 +65,12 @@ class Activator {
 		foreach ( $required_extensions as $extension ) {
 			if ( ! extension_loaded( $extension ) ) {
 				throw new \Exception(
-					sprintf(
-						/* translators: %s: PHP extension name */
-						__( 'TTS SesoLibre requires the %s PHP extension.', 'tts-sesolibre' ),
-						$extension
+					esc_html(
+						sprintf(
+							/* translators: %s: PHP extension name */
+							__( 'TTS SesoLibre requires the %s PHP extension.', 'tts-sesolibre' ),
+							$extension
+						)
 					)
 				);
 			}
@@ -78,7 +80,7 @@ class Activator {
 		$upload_dir = wp_upload_dir();
 		if ( ! wp_is_writable( $upload_dir['basedir'] ) ) {
 			throw new \Exception(
-				__( 'TTS SesoLibre requires write permission on the uploads directory.', 'tts-sesolibre' )
+				esc_html__( 'TTS SesoLibre requires write permission on the uploads directory.', 'tts-sesolibre' )
 			);
 		}
 	}

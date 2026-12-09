@@ -16,15 +16,9 @@ namespace WP_TTS\Utils;
  *
  * 1. If a path is configured (and isn't the placeholder), resolve relative
  *    paths against ABSPATH and use it when the file exists.
- * 2. Otherwise look in uploads/private/: first the legacy known filename,
- *    then any *.json file.
+ * 2. Otherwise use the first *.json file found in uploads/private/.
  */
 class GoogleCredentialsResolver {
-
-	/**
-	 * Legacy filename kept for existing installs
-	 */
-	private const LEGACY_FILENAME = 'sesolibre-tts-13985ba22d36.json';
 
 	/**
 	 * Resolve the credentials file path
@@ -47,11 +41,6 @@ class GoogleCredentialsResolver {
 
 		$upload_dir = wp_upload_dir();
 		$private_dir = $upload_dir['basedir'] . '/private';
-
-		$legacy = $private_dir . '/' . self::LEGACY_FILENAME;
-		if ( file_exists( $legacy ) ) {
-			return $legacy;
-		}
 
 		$candidates = glob( $private_dir . '/*.json' );
 		if ( ! empty( $candidates ) ) {

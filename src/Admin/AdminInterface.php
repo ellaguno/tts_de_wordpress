@@ -2552,7 +2552,7 @@ class AdminInterface {
 	 */
 	public function handleTestProvider(): void {
 		// Check nonce (wpTtsAdmin.nonce is 'wp_tts_admin')
-		if ( ! isset($_POST['nonce']) || ! $this->security->verifyNonce( sanitize_text_field(wp_unslash($_POST['nonce'])), 'wp_tts_admin' ) ) {
+		if ( ! isset($_POST['nonce']) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'wp_tts_admin' ) ) {
 			wp_send_json_error( [
 				'message' => __( 'Security check failed (nonce).', 'tts-sesolibre' ),
 				'debug_info' => [
@@ -2629,7 +2629,7 @@ class AdminInterface {
 	 * Handle get voices AJAX request
 	 */
 	public function handleGetVoices(): void {
-		if ( ! isset($_POST['nonce']) || ! $this->security->verifyNonce( sanitize_text_field(wp_unslash($_POST['nonce'])), 'wp_tts_admin' ) ) {
+		if ( ! isset($_POST['nonce']) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'wp_tts_admin' ) ) {
 			wp_send_json_error( [
 				'message' => __( 'Security check failed.', 'tts-sesolibre' )
 			], 403 );
@@ -2689,7 +2689,7 @@ class AdminInterface {
 	 * Handle voice preview AJAX request
 	 */
 	public function handlePreviewVoice(): void {
-		if ( ! isset($_POST['nonce']) || ! $this->security->verifyNonce( sanitize_text_field(wp_unslash($_POST['nonce'])), 'wp_tts_admin' ) ) {
+		if ( ! isset($_POST['nonce']) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'wp_tts_admin' ) ) {
 			wp_send_json_error( [
 				'message' => __( 'Security check failed.', 'tts-sesolibre' )
 			], 403 );
@@ -2739,7 +2739,7 @@ class AdminInterface {
 	 * Handle custom audio generation
 	 */
 	public function handleGenerateCustom(): void {
-		if ( ! isset($_POST['nonce']) || ! $this->security->verifyNonce( sanitize_text_field(wp_unslash($_POST['nonce'])), 'wp_tts_admin' ) ) {
+		if ( ! isset($_POST['nonce']) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'wp_tts_admin' ) ) {
 			wp_send_json_error( [
 				'message' => __( 'Security check failed.', 'tts-sesolibre' )
 			], 403 );
@@ -2957,7 +2957,7 @@ class AdminInterface {
 	 * Handle auto-save for audio assets (intro/outro)
 	 */
 	public function handleAutoSaveAudioAsset(): void {
-		if ( ! isset($_POST['nonce']) || ! $this->security->verifyNonce( sanitize_text_field(wp_unslash($_POST['nonce'])), 'wp_tts_auto_save' ) ) {
+		if ( ! isset($_POST['nonce']) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'wp_tts_auto_save' ) ) {
 			wp_send_json_error( [
 				'message' => __( 'Security check failed.', 'tts-sesolibre' )
 			], 403 );
@@ -3332,7 +3332,7 @@ class AdminInterface {
 	 */
 	public function handleAutoSaveBackgroundVolume(): void {
 		// Security check with nonce verification
-		if ( ! isset($_POST['nonce']) || ! $this->security->verifyNonce( sanitize_text_field(wp_unslash($_POST['nonce'])), 'wp_tts_auto_save' ) ) {
+		if ( ! isset($_POST['nonce']) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'wp_tts_auto_save' ) ) {
 			wp_send_json_error( [
 				'message' => __( 'Security check failed.', 'tts-sesolibre' )
 			], 403 );
@@ -3913,7 +3913,7 @@ class AdminInterface {
 			];
 			foreach ( $bool_fields as $field ) {
 				if ( isset( $_POST[ $field ] ) ) {
-					$player_settings[ $field ] = $_POST[ $field ] === '1';
+					$player_settings[ $field ] = '1' === sanitize_text_field( wp_unslash( $_POST[ $field ] ) );
 				}
 			}
 
@@ -3928,7 +3928,7 @@ class AdminInterface {
 			}
 
 			if ( isset( $_POST['enhanced_player_css'] ) ) {
-				$player_settings['enhanced_player_css'] = wp_strip_all_tags( $_POST['enhanced_player_css'], true );
+				$player_settings['enhanced_player_css'] = wp_strip_all_tags( wp_unslash( $_POST['enhanced_player_css'] ), true ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- custom CSS; tags stripped
 			}
 
 			// Save directly to ConfigurationManager
@@ -4049,6 +4049,7 @@ class AdminInterface {
 	 */
 	public function handleSaveEditedText(): void {
 		$post_id = $this->verifyEditorRequest();
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- nonce verified in verifyEditorRequest().
 
 		$edited_text = isset( $_POST['text'] ) ? trim( sanitize_textarea_field( wp_unslash( $_POST['text'] ) ) ) : '';
 		$language    = isset( $_POST['language'] ) ? $this->sanitizeEditorLanguage( sanitize_text_field( wp_unslash( $_POST['language'] ) ) ) : '';
@@ -4076,6 +4077,7 @@ class AdminInterface {
 			],
 			$this->getEditorTextStats( $edited_text )
 		) );
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 	}
 
 	/**
@@ -4105,6 +4107,7 @@ class AdminInterface {
 	 */
 	public function handleGenerateFromEdited(): void {
 		$post_id  = $this->verifyEditorRequest();
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- nonce verified in verifyEditorRequest().
 		$provider = isset( $_POST['provider'] ) ? sanitize_key( wp_unslash( $_POST['provider'] ) ) : '';
 		$voice    = isset( $_POST['voice'] ) ? sanitize_text_field( wp_unslash( $_POST['voice'] ) ) : '';
 
@@ -4140,6 +4143,7 @@ class AdminInterface {
 				'message' => sprintf( __( 'Audio generation failed: %s', 'tts-sesolibre' ), $e->getMessage() ),
 			] );
 		}
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 	}
 
 	/**

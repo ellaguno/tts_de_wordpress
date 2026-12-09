@@ -8,6 +8,7 @@ use WP_TTS\Exceptions\ProviderException;
 use WP_TTS\Utils\Logger;
 use WP_TTS\Utils\TextChunker;
 use WP_TTS\Utils\GoogleCredentialsResolver;
+use WP_TTS\Utils\GoogleAuth;
 
 /**
  * Google Cloud TTS Provider
@@ -97,27 +98,7 @@ class GoogleCloudTTSProvider implements TTSProviderInterface {
 			throw new ProviderException( 'Google Cloud TTS: credentials file not found' );
 		}
 
-
-		// Verificar diferentes rutas de clase
-		$client_class = null;
-		$possible_classes = [
-			'\Google\Cloud\TextToSpeech\V1\TextToSpeechClient',
-			'\Google\Cloud\TextToSpeech\V1\Client\TextToSpeechClient'
-		];
-		
-		foreach ($possible_classes as $class_name) {
-			if (class_exists($class_name)) {
-				$client_class = $class_name;
-				break;
-			}
-		}
-		
-		if (!$client_class) {
-			$this->logger->error( 'Google Cloud SDK for PHP not found. Please install it via Composer.' );
-			throw new ProviderException( 'Google Cloud SDK for PHP not found. Run "composer require google/cloud-text-to-speech".' );
-		}
-		
-		$voice_id = (!empty($options['voice'])) ? $options['voice'] : ($this->config['default_voice'] ?? 'es-ES-Standard-A');
+		$voice_id = ( ! empty( $options['voice'] ) ) ? $options['voice'] : ( $this->config['default_voice'] ?? 'es-ES-Standard-A' );
 
 		// Note: we deliberately do NOT reject the voice against getAvailableVoices()
 		// here. That list only contains the built-in Standard voices, so validating
@@ -129,95 +110,71 @@ class GoogleCloudTTSProvider implements TTSProviderInterface {
 		}
 
 		// Google voice names are like 'es-ES-Standard-A'. We need language code and name separately.
-		$language_code = substr( $voice_id, 0, 5 ); // e.g., es-ES
-		$voice_name = $voice_id;
-		
-		$output_format_enum = \Google\Cloud\TextToSpeech\V1\AudioEncoding::MP3; // Default to MP3
+		$language_code     = substr( $voice_id, 0, 5 ); // e.g., es-ES
+		$voice_name        = $voice_id;
 		$output_format_ext = 'mp3';
 
-		// Potentially map other $options['output_format'] to Google enums if needed
-		// e.g., if ($options['output_format'] === 'wav') $output_format_enum = \Google\Cloud\TextToSpeech\V1\AudioEncoding::LINEAR16;
-
 		$speaking_rate = $options['speaking_rate'] ?? $this->config['speaking_rate'] ?? 1.0;
-		$pitch = $options['pitch'] ?? $this->config['pitch'] ?? 0.0;
-
+		$pitch         = $options['pitch'] ?? $this->config['pitch'] ?? 0.0;
 
 		$this->logger->info( 'Starting Google Cloud TTS generation', [
-			'text_length' => strlen( $text ),
-			'voice_name' => $voice_name,
+			'text_length'   => strlen( $text ),
+			'voice_name'    => $voice_name,
 			'language_code' => $language_code,
 			'speaking_rate' => $speaking_rate,
-			'pitch' => $pitch,
+			'pitch'         => $pitch,
 		] );
-		
+
 		try {
-			$client = new $client_class( [
-				'credentials' => $credentials_path,
-			] );
-
-			$voice_selection_params = ( new \Google\Cloud\TextToSpeech\V1\VoiceSelectionParams() )
-				->setLanguageCode( $language_code )
-				->setName( $voice_name );
-
-			$audio_config = ( new \Google\Cloud\TextToSpeech\V1\AudioConfig() )
-				->setAudioEncoding( $output_format_enum )
-				->setSpeakingRate( (float) $speaking_rate )
-				->setPitch( (float) $pitch );
-
-			$this->logger->debug( 'Google Cloud API Request details', [
-				'language_code' => $language_code,
-				'voice_name' => $voice_name,
-				'audio_encoding' => $output_format_enum,
-			]);
-
 			// Google rejects requests over 5000 bytes: chunk long text and
 			// concatenate the audio (same pattern as Azure/Polly providers).
-			$chunks = TextChunker::chunkText( $text, 'google' );
+			$chunks       = TextChunker::chunkText( $text, 'google' );
 			$audio_chunks = [];
 
 			foreach ( $chunks as $index => $chunk ) {
-				$synthesis_input = ( new \Google\Cloud\TextToSpeech\V1\SynthesisInput() )
-					->setText( $chunk );
+				$response = $this->apiRequest( 'POST', 'text:synthesize', [
+					'input'       => [ 'text' => $chunk ],
+					'voice'       => [
+						'languageCode' => $language_code,
+						'name'         => $voice_name,
+					],
+					'audioConfig' => [
+						'audioEncoding' => 'MP3',
+						'speakingRate'  => (float) $speaking_rate,
+						'pitch'         => (float) $pitch,
+					],
+				], $credentials_path );
 
-				$request = new \Google\Cloud\TextToSpeech\V1\SynthesizeSpeechRequest();
-				$request->setInput( $synthesis_input );
-				$request->setVoice( $voice_selection_params );
-				$request->setAudioConfig( $audio_config );
-
-				$response = $client->synthesizeSpeech( $request );
-				$chunk_audio = $response->getAudioContent();
+				$chunk_audio = ! empty( $response['audioContent'] ) ? base64_decode( $response['audioContent'] ) : ''; // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- API returns base64 audio.
 
 				if ( empty( $chunk_audio ) ) {
-					$client->close();
 					throw new ProviderException( esc_html( 'Google Cloud TTS: empty audio for chunk ' . ( $index + 1 ) . '/' . count( $chunks ) ) );
 				}
 
 				$audio_chunks[] = $chunk_audio;
 			}
 
-			$client->close();
-
 			$audio_data = implode( '', $audio_chunks );
 
 			$this->logger->info( 'Google Cloud TTS generation completed', [
-				'audio_data_size' => strlen( $audio_data ),
+				'audio_data_size'  => strlen( $audio_data ),
 				'chunks_processed' => count( $chunks ),
-				'voice_id' => $voice_id
+				'voice_id'         => $voice_id,
 			] );
 
 			// Return raw audio data instead of saving to file
 			// The TTSService will handle storage using the configured storage provider
 			return [
-				'success' => true,
+				'success'    => true,
 				'audio_data' => $audio_data,
-				'provider' => $this->name,
-				'voice' => $voice_id,
-				'format' => $output_format_ext,
-				'duration' => $this->estimateAudioDuration( $text ),
-				'metadata' => [
-					'characters' => strlen( $text ),
+				'provider'   => $this->name,
+				'voice'      => $voice_id,
+				'format'     => $output_format_ext,
+				'duration'   => $this->estimateAudioDuration( $text ),
+				'metadata'   => [
+					'characters'       => strlen( $text ),
 					'chunks_processed' => count( $chunks ),
-					'data_size' => strlen( $audio_data ),
+					'data_size'        => strlen( $audio_data ),
 				],
 			];
 
@@ -227,6 +184,49 @@ class GoogleCloudTTSProvider implements TTSProviderInterface {
 			] );
 			throw new ProviderException( esc_html( 'Google Cloud TTS generation failed: ' . $e->getMessage() ) );
 		}
+	}
+
+	/**
+	 * Call the Google Cloud Text-to-Speech REST API.
+	 *
+	 * @param string      $method           HTTP method.
+	 * @param string      $path             Path relative to /v1/ (may include query string).
+	 * @param array|null  $body             JSON body.
+	 * @param string|null $credentials_path Resolved credentials path.
+	 * @return array Decoded JSON response.
+	 * @throws ProviderException On HTTP or API error.
+	 */
+	private function apiRequest( string $method, string $path, ?array $body = null, ?string $credentials_path = null ): array {
+		$credentials_path = $credentials_path ?? GoogleCredentialsResolver::resolve( $this->config['credentials_path'] ?? '' );
+		if ( null === $credentials_path ) {
+			throw new ProviderException( 'Google Cloud TTS: credentials file not found or not readable' );
+		}
+
+		$args = [
+			'method'  => $method,
+			'timeout' => 60,
+			'headers' => [
+				'Authorization' => 'Bearer ' . GoogleAuth::getAccessToken( $credentials_path ),
+				'Content-Type'  => 'application/json; charset=utf-8',
+			],
+		];
+		if ( null !== $body ) {
+			$args['body'] = wp_json_encode( $body );
+		}
+
+		$response = wp_remote_request( 'https://texttospeech.googleapis.com/v1/' . $path, $args );
+		if ( is_wp_error( $response ) ) {
+			throw new ProviderException( esc_html( $response->get_error_message() ) );
+		}
+
+		$code = wp_remote_retrieve_response_code( $response );
+		$data = json_decode( wp_remote_retrieve_body( $response ), true );
+		if ( $code < 200 || $code >= 300 ) {
+			$msg = is_array( $data ) && isset( $data['error']['message'] ) ? $data['error']['message'] : 'HTTP ' . $code;
+			throw new ProviderException( esc_html( $msg ) );
+		}
+
+		return is_array( $data ) ? $data : [];
 	}
 
 	/**
@@ -254,25 +254,13 @@ class GoogleCloudTTSProvider implements TTSProviderInterface {
 	 * @throws ProviderException With the API error if the call fails.
 	 */
 	public function testConnection(): bool {
-		$credentials_path = GoogleCredentialsResolver::resolve( $this->config['credentials_path'] ?? '' );
-		if ( null === $credentials_path ) {
-			throw new ProviderException( 'Google Cloud TTS: credentials file not found or not readable' );
-		}
-
-		$client_class = '\Google\Cloud\TextToSpeech\V1\Client\TextToSpeechClient';
-		if ( ! class_exists( $client_class ) ) {
-			throw new ProviderException( 'Google Cloud TTS SDK not found (run composer install)' );
-		}
-
 		try {
-			$client = new $client_class( [ 'credentials' => $credentials_path ] );
-			$response = $client->listVoices( ( new \Google\Cloud\TextToSpeech\V1\ListVoicesRequest() )->setLanguageCode( 'es' ) );
-			$client->close();
+			$response = $this->apiRequest( 'GET', 'voices?languageCode=es' );
 		} catch ( \Throwable $e ) {
 			throw new ProviderException( esc_html( 'Google Cloud TTS connection failed: ' . $e->getMessage() ) );
 		}
 
-		return count( $response->getVoices() ) > 0;
+		return ! empty( $response['voices'] );
 	}
 
 	/**
@@ -287,53 +275,21 @@ class GoogleCloudTTSProvider implements TTSProviderInterface {
 		}
 
 		try {
-			$credentials_path = GoogleCredentialsResolver::resolve( $this->config['credentials_path'] ?? '' );
-			if ( null === $credentials_path ) {
-				return [];
-			}
-
-			// Find the correct client class
-			$client_class = null;
-			$possible_classes = [
-				'\Google\Cloud\TextToSpeech\V1\TextToSpeechClient',
-				'\Google\Cloud\TextToSpeech\V1\Client\TextToSpeechClient',
-			];
-
-			foreach ( $possible_classes as $class_name ) {
-				if ( class_exists( $class_name ) ) {
-					$client_class = $class_name;
-					break;
-				}
-			}
-
-			if ( ! $client_class ) {
-				return [];
-			}
-
-			$client = new $client_class( [
-				'credentials' => $credentials_path,
-			] );
-
-			// Fetch voices from the API. The current (V1\Client) SDK requires
-			// a ListVoicesRequest; calling it without one is a fatal ArgumentCountError.
-			$response = $client->listVoices( new \Google\Cloud\TextToSpeech\V1\ListVoicesRequest() );
-			$client->close();
+			$response = $this->apiRequest( 'GET', 'voices' );
 
 			$voices = [];
-			foreach ( $response->getVoices() as $voice ) {
-				$voice_name = $voice->getName();
-				$language_codes = $voice->getLanguageCodes();
-				$ssml_gender = $voice->getSsmlGender();
+			foreach ( $response['voices'] ?? [] as $voice ) {
+				$voice_name     = $voice['name'] ?? '';
+				$language_codes = $voice['languageCodes'] ?? [];
+				$ssml_gender    = $voice['ssmlGender'] ?? '';
 
 				// Map gender enum to string
-				$gender = 'Unknown';
-				if ( $ssml_gender === \Google\Cloud\TextToSpeech\V1\SsmlVoiceGender::MALE ) {
-					$gender = 'Male';
-				} elseif ( $ssml_gender === \Google\Cloud\TextToSpeech\V1\SsmlVoiceGender::FEMALE ) {
-					$gender = 'Female';
-				} elseif ( $ssml_gender === \Google\Cloud\TextToSpeech\V1\SsmlVoiceGender::NEUTRAL ) {
-					$gender = 'Neutral';
-				}
+				$gender_map = [
+					'MALE'    => 'Male',
+					'FEMALE'  => 'Female',
+					'NEUTRAL' => 'Neutral',
+				];
+				$gender = $gender_map[ $ssml_gender ] ?? 'Unknown';
 
 				// Determine voice type from name
 				$type = 'Standard';

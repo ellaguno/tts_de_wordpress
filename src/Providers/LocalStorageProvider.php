@@ -58,12 +58,14 @@ class LocalStorageProvider implements SimpleStorageProviderInterface {
 		// Check file size
 		$file_size_mb = strlen( $audio_data ) / 1024 / 1024;
 		if ( $file_size_mb > $this->config['max_file_size'] ) {
-			throw new ProviderException( 
-				sprintf( 
-					'File size (%.2f MB) exceeds maximum allowed size (%d MB)', 
-					$file_size_mb, 
-					$this->config['max_file_size'] 
-				) 
+			throw new ProviderException(
+				esc_html(
+					sprintf(
+						'File size (%.2f MB) exceeds maximum allowed size (%d MB)',
+						$file_size_mb,
+						$this->config['max_file_size']
+					)
+				)
 			);
 		}
 

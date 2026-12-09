@@ -2,9 +2,9 @@
 Contributors: ellaguno
 Tags: text-to-speech, tts, audio, accessibility, podcast
 Requires at least: 6.1
-Tested up to: 6.7
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.4.0
+Stable tag: 2.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,7 +35,50 @@ Languages: the plugin is written in English and includes a complete Spanish tran
 3. Go to Settings → TTS Settings to configure at least one provider (API key) and choose a player style.
 4. Edit any post, enable TTS in the "Text to Speech" box and generate the audio.
 
+== External services ==
+
+This plugin does not generate speech by itself: it sends text to the third-party text-to-speech service you configure and stores the audio it returns. Nothing is sent to any service until you enter that service's credentials in Settings → TTS Settings and enable it. Requests are made only from your server, when you (or the category auto-generation you set up) generate audio for a post, when you load the voice list, or when you press "Test connection" on a provider card. The plugin author does not receive any of this data.
+
+= OpenAI Text-to-Speech =
+Used to synthesize audio when OpenAI is the selected provider. Sent to api.openai.com: the post text (or your edited text), the selected voice, model and speed, and your API key.
+Terms of use: https://openai.com/policies/terms-of-use
+Privacy policy: https://openai.com/policies/privacy-policy
+
+= Google Cloud Text-to-Speech =
+Used to synthesize audio and list voices when Google Cloud is the selected provider. A signed token request (service-account email and a signature made with its private key, which never leaves your server) is sent to oauth2.googleapis.com to obtain an access token. Then the post text, voice, speaking rate and pitch are sent to texttospeech.googleapis.com.
+Terms of service: https://cloud.google.com/terms
+Privacy notice: https://cloud.google.com/terms/cloud-privacy-notice
+
+= Microsoft Azure AI Speech =
+Used to synthesize audio and list voices when Azure is the selected provider. Sent to the regional endpoints {region}.api.cognitive.microsoft.com (token) and {region}.tts.speech.microsoft.com (speech): the post text as SSML, the selected voice and your subscription key.
+Terms: https://azure.microsoft.com/en-us/support/legal/
+Privacy statement: https://privacy.microsoft.com/privacystatement
+
+= Amazon Polly =
+Used to synthesize audio when Amazon Polly is the selected provider. Sent to polly.{region}.amazonaws.com: the post text, voice, engine and output format, in requests signed with your AWS access key (the secret key itself is never transmitted).
+Service terms: https://aws.amazon.com/service-terms/
+Privacy notice: https://aws.amazon.com/privacy/
+
+= ElevenLabs =
+Used to synthesize audio and list voices when ElevenLabs is the selected provider. Sent to api.elevenlabs.io: the post text, voice, model and voice settings, and your API key.
+Terms of use: https://elevenlabs.io/terms-of-use
+Privacy policy: https://elevenlabs.io/privacy-policy
+
+= Cartesia =
+Used to synthesize audio and list voices when Cartesia is the selected provider. Sent to api.cartesia.ai: the post text, voice, model, language and speed, and your API key.
+Terms of service: https://cartesia.ai/legal/terms
+Privacy policy: https://cartesia.ai/legal/privacy
+
+= Buzzsprout (optional) =
+Used only if you enable Buzzsprout as audio storage, to publish the generated audio as a podcast episode. Sent to www.buzzsprout.com: the audio file, the episode title, description and publication settings, your podcast ID and your API token. When the player plays an episode hosted there, the visitor's browser loads the audio from Buzzsprout.
+Terms of service: https://www.buzzsprout.com/tos
+Privacy policy: https://www.buzzsprout.com/privacy
+
 == Frequently Asked Questions ==
+
+= Is the plugin free? Do I need an account with a provider? =
+
+The plugin is free. To generate audio you need an account and API credentials with at least one of the supported text-to-speech services; each service bills you directly according to its own pricing (several offer a free tier).
 
 = Which providers are supported? =
 
@@ -50,6 +93,12 @@ Locally in `wp-content/uploads/tts-audio/` by default. You can also publish epis
 Provider keys are encrypted at rest (AES-256-GCM, keyed from your WordPress salts) before being stored in the database.
 
 == Changelog ==
+
+= 2.5.0 =
+* Google Cloud and Amazon Polly now use their REST APIs directly through the WordPress HTTP API. The bundled Composer libraries (about 69 MB) were removed; no Composer step is needed and existing settings keep working.
+* Security: nonce and input handling tightened in the post editor box and AJAX handlers; exception messages are escaped.
+* The post editor no longer writes submitted form data to the debug log.
+* Readme: documented every external service the plugin can contact.
 
 = 2.4.0 =
 * Numbers in Spanish text are read as written: new "Number format" setting (Defaults tab). With the default decimal-point format (Mexico, Central America, Caribbean) "4.7 millones" is read "cuatro punto siete millones" and "1,000" is read "mil"; the decimal-comma format (Spain, Argentina, Chile, Colombia…) handles "4,7" and "1.000". Dates, IP addresses and version numbers are left alone, and English text is not changed.

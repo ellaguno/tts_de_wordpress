@@ -625,7 +625,7 @@ class TTSService {
 					// describeVoices / listVoices and throws with the API error.
 					$instance = $this->getProviderInstance( $provider );
 					if ( ! $instance || ! method_exists( $instance, 'testConnection' ) ) {
-						$result = [ false, __( 'Could not initialize the provider (is the SDK missing from vendor/?).', 'tts-sesolibre' ) ];
+						$result = [ false, __( 'Could not initialize the provider (check its credentials).', 'tts-sesolibre' ) ];
 					} else {
 						$ok     = (bool) $instance->testConnection();
 						$result = $ok

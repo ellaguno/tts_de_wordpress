@@ -196,7 +196,7 @@ class ServiceContainer {
 					$dependencies[] = $parameter->getDefaultValue();
 				} else {
 					throw new \InvalidArgumentException(
-						"Cannot resolve parameter '{$parameter->getName()}' for class '{$className}'"
+						esc_html( "Cannot resolve parameter '{$parameter->getName()}' for class '{$className}'" )
 					);
 				}
 				continue;
@@ -214,7 +214,7 @@ class ServiceContainer {
 				$dependencies[] = $parameter->getDefaultValue();
 			} else {
 				throw new \InvalidArgumentException(
-					"Cannot resolve dependency '{$typeName}' for class '{$className}'"
+					esc_html( "Cannot resolve dependency '{$typeName}' for class '{$className}'" )
 				);
 			}
 		}
@@ -255,7 +255,7 @@ class ServiceContainer {
 					$dependencies[] = $parameter->getDefaultValue();
 				} else {
 					throw new \InvalidArgumentException(
-						"Cannot resolve parameter '{$name}' for method '{$method}'"
+						esc_html( "Cannot resolve parameter '{$name}' for method '{$method}'" )
 					);
 				}
 				continue;
@@ -271,7 +271,7 @@ class ServiceContainer {
 				$dependencies[] = $parameter->getDefaultValue();
 			} else {
 				throw new \InvalidArgumentException(
-					"Cannot resolve dependency '{$typeName}' for method '{$method}'"
+					esc_html( "Cannot resolve dependency '{$typeName}' for method '{$method}'" )
 				);
 			}
 		}

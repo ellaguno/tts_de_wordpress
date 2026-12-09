@@ -428,7 +428,7 @@ class Plugin {
 	public function saveTTSSettings( $post_id ): void {
 		// Verify nonce
 		if ( ! isset( $_POST['wp_tts_meta_nonce'] ) ||
-			! wp_verify_nonce( $_POST['wp_tts_meta_nonce'], 'wp_tts_meta_box' ) ) {
+			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['wp_tts_meta_nonce'] ) ), 'wp_tts_meta_box' ) ) {
 			return;
 		}
 
@@ -450,9 +450,6 @@ class Plugin {
 		// Debug: Log what we're receiving from the form
 		\WP_TTS\Utils\Logger::debugLog("[Plugin] Saving TTS settings for post $post_id");
 		\WP_TTS\Utils\Logger::debugLog("[Plugin] tts_enabled: " . ($enabled ? 'true' : 'false'));
-		\WP_TTS\Utils\Logger::debugLog("[Plugin] tts_voice_provider: " . ($_POST['tts_voice_provider'] ?? 'NOT SET'));
-		\WP_TTS\Utils\Logger::debugLog("[Plugin] tts_voice_id: " . ($_POST['tts_voice_id'] ?? 'NOT SET'));
-		\WP_TTS\Utils\Logger::debugLog("[Plugin] POST data: " . wp_json_encode( $_POST ));
 		
 		if ( class_exists( '\\WP_TTS\\Utils\\TTSMetaManager' ) ) {
 			// Use unified system
@@ -461,10 +458,10 @@ class Plugin {
 			\WP_TTS\Utils\Logger::debugLog("[Plugin] setTTSEnabled result: " . ($enabled_result ? 'SUCCESS' : 'FAILED'));
 
 			if ( isset( $_POST['tts_voice_provider'] ) ) {
-				$provider = $security->sanitizeInput( $_POST['tts_voice_provider'] );
+				$provider = $security->sanitizeInput( sanitize_text_field( wp_unslash( $_POST['tts_voice_provider'] ) ) );
 				$voice_id = '';
 				if ( isset( $_POST['tts_voice_id'] ) ) {
-					$voice_id = $security->sanitizeInput( $_POST['tts_voice_id'] );
+					$voice_id = $security->sanitizeInput( sanitize_text_field( wp_unslash( $_POST['tts_voice_id'] ) ) );
 				}
 				\WP_TTS\Utils\Logger::debugLog("[Plugin] Saving voice config - provider: '$provider', voice_id: '$voice_id'");
 				$voice_result = \WP_TTS\Utils\TTSMetaManager::setVoiceConfig( $post_id, $provider, $voice_id );
@@ -478,14 +475,14 @@ class Plugin {
 			}
 
 			if ( isset( $_POST['tts_custom_text'] ) ) {
-				$custom_text = $security->sanitizeTextForTTS( $_POST['tts_custom_text'] );
+				$custom_text = $security->sanitizeTextForTTS( sanitize_textarea_field( wp_unslash( $_POST['tts_custom_text'] ) ) );
 				$use_custom = !empty( $custom_text );
 				\WP_TTS\Utils\TTSMetaManager::setCustomText( $post_id, $custom_text, $use_custom );
 			}
 
 			// Process custom audio field
 			if ( isset( $_POST['tts_custom_audio'] ) ) {
-				$custom_audio_id = intval( $_POST['tts_custom_audio'] );
+				$custom_audio_id = absint( $_POST['tts_custom_audio'] );
 				$current_data = \WP_TTS\Utils\TTSMetaManager::getTTSData( $post_id );
 				$current_data['audio_assets']['custom_audio'] = $custom_audio_id;
 				\WP_TTS\Utils\TTSMetaManager::saveTTSData( $post_id, $current_data );
@@ -495,23 +492,23 @@ class Plugin {
 			update_post_meta( $post_id, '_tts_enabled', $enabled );
 
 			if ( isset( $_POST['tts_voice_provider'] ) ) {
-				$provider = $security->sanitizeInput( $_POST['tts_voice_provider'] );
+				$provider = $security->sanitizeInput( sanitize_text_field( wp_unslash( $_POST['tts_voice_provider'] ) ) );
 				update_post_meta( $post_id, '_tts_voice_provider', $provider );
 				
 				if ( isset( $_POST['tts_voice_id'] ) ) {
-					$voice_id = $security->sanitizeInput( $_POST['tts_voice_id'] );
+					$voice_id = $security->sanitizeInput( sanitize_text_field( wp_unslash( $_POST['tts_voice_id'] ) ) );
 					update_post_meta( $post_id, '_tts_voice_id', $voice_id );
 				}
 			}
 
 			if ( isset( $_POST['tts_custom_text'] ) ) {
-				$custom_text = $security->sanitizeTextForTTS( $_POST['tts_custom_text'] );
+				$custom_text = $security->sanitizeTextForTTS( sanitize_textarea_field( wp_unslash( $_POST['tts_custom_text'] ) ) );
 				update_post_meta( $post_id, '_tts_custom_text', $custom_text );
 			}
 
 			// Process custom audio field (fallback)
 			if ( isset( $_POST['tts_custom_audio'] ) ) {
-				$custom_audio_id = intval( $_POST['tts_custom_audio'] );
+				$custom_audio_id = absint( $_POST['tts_custom_audio'] );
 				update_post_meta( $post_id, '_tts_custom_audio', $custom_audio_id );
 			}
 		}
@@ -537,7 +534,7 @@ class Plugin {
 			return;
 		}
 
-		$post_id = intval( $_POST['post_id'] );
+		$post_id = absint( $_POST['post_id'] );
 
 		if ( ! $post_id ) {
 			wp_send_json_error( [
@@ -685,7 +682,7 @@ class Plugin {
 			wp_die( esc_html__( 'Security check failed', 'tts-sesolibre' ) );
 		}
 
-		$post_id = intval( $_POST['post_id'] );
+		$post_id = absint( $_POST['post_id'] );
 
 		if ( ! $post_id || ! current_user_can( 'edit_post', $post_id ) ) {
 			wp_die( esc_html__( 'You are not allowed to edit this post', 'tts-sesolibre' ) );
@@ -1087,18 +1084,7 @@ class Plugin {
 		// Reload configuration to ensure we have the latest settings
 		$this->config = new ConfigurationManager();
 		
-		// Debug: Check if auto-insert is enabled globally
 		$auto_insert = $this->config->get('player.auto_insert', false);
-		
-		// Debug for troubleshooting - restricted to administrators to avoid leaking config
-		if ( isset($_GET['tts_debug']) && current_user_can('manage_options') ) {
-			$all_player_config = $this->config->get('player', []);
-			$wp_option_data = get_option('wp_tts_config', 'NOT_FOUND');
-			$debug_info = "<!-- TTS DEBUG: auto_insert=" . ($auto_insert ? 'true' : 'false') . 
-			             ", full_player_config=" . wp_json_encode( $all_player_config ) . 
-			             ", wp_option_data=" . wp_json_encode( $wp_option_data ) . " -->";
-			$content = $debug_info . $content;
-		}
 		
 		if ( ! $auto_insert ) {
 			return $content;
@@ -1112,12 +1098,6 @@ class Plugin {
 		} else {
 			$enabled   = get_post_meta( $post_id, '_tts_enabled', true );
 			$audio_url = get_post_meta( $post_id, '_tts_audio_url', true );
-		}
-
-		// More debug info
-		if ( isset($_GET['tts_debug']) && current_user_can('manage_options') ) {
-			$debug_info2 = "<!-- TTS DEBUG: post_id=$post_id, enabled=" . ($enabled ? 'true' : 'false') . ", audio_url=" . ($audio_url ? 'exists' : 'empty') . " -->";
-			$content = $debug_info2 . $content;
 		}
 
 		if ( $enabled && $audio_url ) {
@@ -1134,12 +1114,6 @@ class Plugin {
 				'post_id' => $post_id,
 				'style'   => $player_style
 			) );
-			
-			// Debug the player output (admins only — never for anonymous visitors)
-			if ( isset($_GET['tts_debug']) && current_user_can('manage_options') ) {
-				$debug_info3 = "<!-- TTS DEBUG: player_style=" . esc_html( $player_style ) . ", player_position=" . esc_html( $player_position ) . ", player_length=" . strlen($player) . " -->";
-				$content = $debug_info3 . $content;
-			}
 			
 			// Insert player based on configured position
 			if ( $player_position === 'after_content' ) {
@@ -1459,8 +1433,8 @@ class Plugin {
 			return;
 		}
 
-		$post_id = intval( $_POST['post_id'] );
-		$enabled = $_POST['enabled'] === '1';
+		$post_id = absint( $_POST['post_id'] );
+		$enabled = isset( $_POST['enabled'] ) && '1' === sanitize_text_field( wp_unslash( $_POST['enabled'] ) );
 
 		if ( ! $post_id ) {
 			wp_send_json_error( [
@@ -1528,7 +1502,7 @@ class Plugin {
 			return;
 		}
 
-		$post_id = intval( $_POST['post_id'] );
+		$post_id = absint( $_POST['post_id'] );
 		$provider = sanitize_text_field( wp_unslash( $_POST['provider'] ?? ''  ));
 
 		if ( ! $post_id ) {
@@ -1592,7 +1566,7 @@ class Plugin {
 			return;
 		}
 
-		$post_id = intval( $_POST['post_id'] );
+		$post_id = absint( $_POST['post_id'] );
 		$provider = sanitize_text_field( wp_unslash( $_POST['provider'] ?? ''  ));
 		$voice_id = sanitize_text_field( wp_unslash( $_POST['voice_id'] ?? ''  ));
 
@@ -1656,7 +1630,7 @@ class Plugin {
 			return;
 		}
 
-		$post_id = intval( $_POST['post_id'] );
+		$post_id = absint( $_POST['post_id'] );
 
 		if ( ! $post_id ) {
 			wp_send_json_error( [
