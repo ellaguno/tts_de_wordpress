@@ -4,7 +4,7 @@ Tags: text-to-speech, tts, audio, accessibility, podcast
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.5.0
+Stable tag: 2.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,6 +94,9 @@ Provider keys are encrypted at rest (AES-256-GCM, keyed from your WordPress salt
 
 == Changelog ==
 
+= 2.5.1 =
+* The free-form "Custom CSS" setting of the enhanced player was removed. The player keeps its color options, and its colors are validated again when the player is shown. For further styling, the settings page lists the player's CSS selectors for use with the Additional CSS tool included in WordPress. Custom CSS saved by earlier versions is removed on update.
+
 = 2.5.0 =
 * Google Cloud and Amazon Polly now use their REST APIs directly through the WordPress HTTP API. The bundled Composer libraries (about 69 MB) were removed; no Composer step is needed and existing settings keep working.
 * Security: nonce and input handling tightened in the post editor box and AJAX handlers; exception messages are escaped.
@@ -154,6 +157,9 @@ Provider keys are encrypted at rest (AES-256-GCM, keyed from your WordPress salt
 * Buzzsprout episode details and automatic publishing, configurable from settings.
 
 == Upgrade Notice ==
+
+= 2.5.1 =
+The enhanced player's "Custom CSS" box was removed. If you used it, move that CSS to Appearance → Customize → Additional CSS.
 
 = 2.0.0 =
 Restores and improves features from the 1.9.x series (category auto-generation, Gutenberg filtering, Buzzsprout CORS fix) on top of the 1.7.0 refactor. Update from any prior version.

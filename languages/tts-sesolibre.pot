@@ -2468,3 +2468,9 @@ msgstr ""
 #: wp-tts-plugin.php:110
 msgid "Support"
 msgstr ""
+
+msgid "More styling"
+msgstr ""
+
+msgid "To customize the player beyond these colors, use the Additional CSS tool included in WordPress (Appearance → Customize → Additional CSS, or Styles in the Site Editor) with the selectors below."
+msgstr ""

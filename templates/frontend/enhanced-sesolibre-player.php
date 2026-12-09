@@ -72,12 +72,11 @@ $show_featured_image = $player_config['show_featured_image'] ?? true;
 
 // Get custom CSS settings from player config
 $config = new \WP_TTS\Core\ConfigurationManager();
-$custom_css = $config->get('player.enhanced_player_css', '');
-$play_icon_color = $config->get('player.play_icon_color', '#007cba');
-$pause_icon_color = $config->get('player.pause_icon_color', '#007cba');
-$progress_color = $config->get('player.progress_color', '#007cba');
-$background_color = $config->get('player.player_background_color', '#f8f9fa');
-$text_color = $config->get('player.player_text_color', '#333333');
+$play_icon_color  = sanitize_hex_color( (string) $config->get( 'player.play_icon_color', '' ) ) ?: '#007cba';
+$pause_icon_color = sanitize_hex_color( (string) $config->get( 'player.pause_icon_color', '' ) ) ?: '#007cba';
+$progress_color   = sanitize_hex_color( (string) $config->get( 'player.progress_color', '' ) ) ?: '#007cba';
+$background_color = sanitize_hex_color( (string) $config->get( 'player.player_background_color', '' ) ) ?: '#f8f9fa';
+$text_color       = sanitize_hex_color( (string) $config->get( 'player.player_text_color', '' ) ) ?: '#333333';
 
 // Don't show player if no main audio
 if (empty($main_audio_url)) {
@@ -98,11 +97,6 @@ $player_id = 'tts-enhanced-sesolibre-player-' . $post_id;
     --text-color: <?php echo esc_html($text_color); ?>;
 }
 
-<?php if (!empty($custom_css)): ?>
-/* Custom CSS from admin settings (tags stripped so it can never close
-   the <style> block and inject markup) */
-<?php echo wp_strip_all_tags( $custom_css ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS context; tags stripped so it cannot break out of <style>. ?>
-<?php endif; ?>
 </style>
 
 <div class="tts-enhanced-sesolibre-player" 

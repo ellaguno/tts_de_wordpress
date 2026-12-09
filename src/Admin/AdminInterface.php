@@ -3631,12 +3631,11 @@ class AdminInterface {
 		echo '</td>';
 		echo '</tr>';
 		
-		// Custom CSS
+		// Further styling is done with WordPress' own CSS tools.
 		echo '<tr>';
-		echo '<th scope="row">' . esc_html__( 'Custom CSS', 'tts-sesolibre' ) . '</th>';
+		echo '<th scope="row">' . esc_html__( 'More styling', 'tts-sesolibre' ) . '</th>';
 		echo '<td>';
-		$this->renderPlayerCustomCSSField( $config );
-		echo '<p class="description">' . esc_html__( 'Custom CSS for the enhanced player. Use selectors such as .tts-enhanced-sesolibre-player to customize specific styles.', 'tts-sesolibre' ) . '</p>';
+		$this->renderPlayerSelectorsHelp();
 		echo '</td>';
 		echo '</tr>';
 		
@@ -3734,7 +3733,6 @@ class AdminInterface {
 			$player_settings['progress_color'] = sanitize_hex_color( $input['player']['progress_color'] ?? '#007cba' );
 			$player_settings['player_background_color'] = sanitize_hex_color( $input['player']['player_background_color'] ?? '#f8f9fa' );
 			$player_settings['player_text_color'] = sanitize_hex_color( $input['player']['player_text_color'] ?? '#333333' );
-			$player_settings['enhanced_player_css'] = wp_strip_all_tags( $input['player']['enhanced_player_css'] ?? '', true );
 			
 			// Debug: Log what we're saving
 			
@@ -3927,9 +3925,7 @@ class AdminInterface {
 				}
 			}
 
-			if ( isset( $_POST['enhanced_player_css'] ) ) {
-				$player_settings['enhanced_player_css'] = wp_strip_all_tags( wp_unslash( $_POST['enhanced_player_css'] ), true ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- custom CSS; tags stripped
-			}
+			unset( $player_settings['enhanced_player_css'] );
 
 			// Save directly to ConfigurationManager
 			$this->config->set( 'player', $player_settings );
@@ -4183,21 +4179,12 @@ class AdminInterface {
 	}
 
 	/**
-	 * Render player custom CSS field
+	 * Explain how to style the player further with WordPress' own tools.
 	 */
-	private function renderPlayerCustomCSSField( array $config ): void {
-		$custom_css = $config['player']['enhanced_player_css'] ?? '';
-		
-		echo '<textarea name="wp_tts_config[player][enhanced_player_css]" ';
-		echo 'rows="10" cols="50" ';
-		echo 'class="tts-custom-css-textarea" ';
-		echo 'style="width: 100%; font-family: monospace;" ';
-		echo 'placeholder="/* Custom CSS example:\n.tts-enhanced-sesolibre-player {\n    border-radius: 20px;\n}\n\n.tts-enhanced-sesolibre-player .tts-play-pause {\n    background: linear-gradient(45deg, #007cba, #17a2b8);\n}\n\n.tts-enhanced-sesolibre-player .tts-article-title-above {\n    color: #2c3e50;\n    font-weight: bold;\n}\n\n/* Customize the information bar */\n.tts-enhanced-sesolibre-player .tts-compact-info-bar {\n    background: #f0f8ff;\n    border-top: 2px solid #007cba;\n}\n\n.tts-enhanced-sesolibre-player .tts-info-compact {\n    color: #1e3a8a;\n    font-weight: 600;\n}\n*/">';
-		echo esc_textarea($custom_css);
-		echo '</textarea>';
-		
+	private function renderPlayerSelectorsHelp(): void {
+		echo '<p class="description">' . esc_html__( 'To customize the player beyond these colors, use the Additional CSS tool included in WordPress (Appearance → Customize → Additional CSS, or Styles in the Site Editor) with the selectors below.', 'tts-sesolibre' ) . '</p>';
 		echo '<div style="margin-top: 10px; padding: 10px; background: #e7f3ff; border: 1px solid #b8daff; border-radius: 4px;">';
-		echo '<strong>' . esc_html__('Useful CSS selectors:', 'tts-sesolibre') . '</strong>';
+		echo '<strong>' . esc_html__( 'Useful CSS selectors:', 'tts-sesolibre' ) . '</strong>';
 		$css_selectors = [
 			'.tts-enhanced-sesolibre-player' => __( 'Main container', 'tts-sesolibre' ),
 			'.tts-play-pause'                => __( 'Play/pause button', 'tts-sesolibre' ),

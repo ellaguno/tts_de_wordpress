@@ -261,6 +261,16 @@ class ConfigurationManager {
 			$this->config[ $section ] = array_replace_recursive( $defaults, $saved );
 		}
 
+		// Versions before 2.5.1 stored free-form CSS for the enhanced player;
+		// that setting no longer exists, so drop it from the saved option.
+		if ( isset( $this->config['player']['enhanced_player_css'] ) ) {
+			unset( $this->config['player']['enhanced_player_css'] );
+			if ( isset( $data[ self::SECTION_KEYS['player'] ]['enhanced_player_css'] ) ) {
+				unset( $data[ self::SECTION_KEYS['player'] ]['enhanced_player_css'] );
+				update_option( self::OPTION_MAIN, $data );
+			}
+		}
+
 		// The top-level default_provider key is what TTSService and the meta
 		// box read directly; it is canonical over defaults.default_provider.
 		if ( ! empty( $data['default_provider'] ) && is_string( $data['default_provider'] ) ) {
