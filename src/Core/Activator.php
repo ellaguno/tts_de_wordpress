@@ -198,7 +198,8 @@ class Activator {
 				'post_type'   => array( 'post', 'page' ),
 				'post_status' => 'publish',
 				'numberposts' => -1,
-				'meta_query'  => array(
+				// One-off query on activation (only when auto-setup is enabled).
+				'meta_query'  => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 					array(
 						'key'     => '_tts_enabled',
 						'compare' => 'NOT EXISTS',

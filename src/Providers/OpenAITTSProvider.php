@@ -180,6 +180,8 @@ class OpenAITTSProvider implements TTSProviderInterface {
 			'response_format' => $output_format,
 		] );
 
+		// Text-to-speech audio API; the WordPress AI Client covers text prompts only.
+		// phpcs:ignore PluginCheck.CodeAnalysis.AIProvider.DirectIntegration
 		$response = wp_remote_post( 'https://api.openai.com/v1/audio/speech', [
 			'method'    => 'POST',
 			'headers'   => [

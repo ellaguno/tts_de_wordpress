@@ -593,6 +593,8 @@ class TTSService {
 		try {
 			switch ( $provider ) {
 				case 'openai':
+					// Text-to-speech audio API; the WordPress AI Client covers text prompts only.
+					// phpcs:ignore PluginCheck.CodeAnalysis.AIProvider.DirectIntegration
 					$result = $this->httpConnectionCheck( 'GET', 'https://api.openai.com/v1/models', [
 						'Authorization' => 'Bearer ' . $provider_config['api_key'],
 					] );

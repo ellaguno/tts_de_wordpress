@@ -169,6 +169,9 @@ class Plugin {
 	 * is no locale-specific file.
 	 */
 	public function loadTextDomain(): void {
+		// Needed to load the Spanish translation bundled in /languages; WordPress
+		// only auto-loads language packs installed from translate.wordpress.org.
+		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
 		load_plugin_textdomain(
 			'tts-sesolibre',
 			false,
@@ -534,7 +537,7 @@ class Plugin {
 			return;
 		}
 
-		$post_id = absint( $_POST['post_id'] );
+		$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
 
 		if ( ! $post_id ) {
 			wp_send_json_error( [
@@ -682,7 +685,7 @@ class Plugin {
 			wp_die( esc_html__( 'Security check failed', 'tts-sesolibre' ) );
 		}
 
-		$post_id = absint( $_POST['post_id'] );
+		$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
 
 		if ( ! $post_id || ! current_user_can( 'edit_post', $post_id ) ) {
 			wp_die( esc_html__( 'You are not allowed to edit this post', 'tts-sesolibre' ) );
@@ -1433,7 +1436,7 @@ class Plugin {
 			return;
 		}
 
-		$post_id = absint( $_POST['post_id'] );
+		$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
 		$enabled = isset( $_POST['enabled'] ) && '1' === sanitize_text_field( wp_unslash( $_POST['enabled'] ) );
 
 		if ( ! $post_id ) {
@@ -1502,7 +1505,7 @@ class Plugin {
 			return;
 		}
 
-		$post_id = absint( $_POST['post_id'] );
+		$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
 		$provider = sanitize_text_field( wp_unslash( $_POST['provider'] ?? ''  ));
 
 		if ( ! $post_id ) {
@@ -1566,7 +1569,7 @@ class Plugin {
 			return;
 		}
 
-		$post_id = absint( $_POST['post_id'] );
+		$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
 		$provider = sanitize_text_field( wp_unslash( $_POST['provider'] ?? ''  ));
 		$voice_id = sanitize_text_field( wp_unslash( $_POST['voice_id'] ?? ''  ));
 
@@ -1630,7 +1633,7 @@ class Plugin {
 			return;
 		}
 
-		$post_id = absint( $_POST['post_id'] );
+		$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
 
 		if ( ! $post_id ) {
 			wp_send_json_error( [

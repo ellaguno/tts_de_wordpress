@@ -98,6 +98,7 @@ Provider keys are encrypted at rest (AES-256-GCM, keyed from your WordPress salt
 * Google Cloud and Amazon Polly now use their REST APIs directly through the WordPress HTTP API. The bundled Composer libraries (about 69 MB) were removed; no Composer step is needed and existing settings keep working.
 * Security: nonce and input handling tightened in the post editor box and AJAX handlers; exception messages are escaped.
 * The post editor no longer writes submitted form data to the debug log.
+* Removed unused code, including an unused deactivation hook that could notify an external URL.
 * Readme: documented every external service the plugin can contact.
 
 = 2.4.0 =
