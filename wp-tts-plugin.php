@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: TTS SesoLibre
- * Plugin URI: https://github.com/ellaguno/tts_sesolibre.git
+ * Plugin URI: https://github.com/ellaguno/tts_de_wordpress
  * Description: Convert your posts to audio with multiple TTS providers (OpenAI, Google, Azure, Amazon Polly, ElevenLabs, Cartesia), in English or Spanish.
  * Version: 2.5.0
  * Author: Eduardo Llaguno
