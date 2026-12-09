@@ -540,6 +540,25 @@ class AdminInterface {
 		echo '</td>';
 		echo '</tr>';
 
+		// Number format used when reading Spanish text
+		$number_format = $config['defaults']['number_format'] ?? 'point';
+		$number_formats = [
+			'point' => __( 'Decimal point: 4.7 and 1,000 (Mexico, Central America, Caribbean)', 'tts-sesolibre' ),
+			'comma' => __( 'Decimal comma: 4,7 and 1.000 (Spain, Argentina, Chile, Colombia…)', 'tts-sesolibre' ),
+			'off'   => __( 'Do not change numbers', 'tts-sesolibre' ),
+		];
+		echo '<tr>';
+		echo '<th scope="row"><label for="wp_tts_number_format">' . esc_html__( 'Number format', 'tts-sesolibre' ) . '</label></th>';
+		echo '<td>';
+		echo '<select id="wp_tts_number_format" name="wp_tts_config[defaults][number_format]">';
+		foreach ( $number_formats as $value => $label ) {
+			echo '<option value="' . esc_attr( $value ) . '"' . selected( $number_format, $value, false ) . '>' . esc_html( $label ) . '</option>';
+		}
+		echo '</select>';
+		echo '<p class="description">' . esc_html__( 'How numbers are written in your Spanish posts. Decimals are read with the separator word ("4.7 millones" → "cuatro punto siete millones") and thousands separators are dropped ("1,000" → "mil"). English text is not changed.', 'tts-sesolibre' ) . '</p>';
+		echo '</td>';
+		echo '</tr>';
+
 		echo '</table>';
 		echo '</div>';
 	}
@@ -3213,7 +3232,7 @@ class AdminInterface {
 		$fields = [
 			'default_provider', 'default_storage', 'auto_generate', 'voice_speed',
 			'voice_pitch', 'audio_format', 'audio_quality', 'enable_ssml',
-			'add_pauses', 'background_processing', 'excluded_css_selectors'
+			'add_pauses', 'background_processing', 'excluded_css_selectors', 'number_format'
 		];
 		
 		foreach ( $fields as $field ) {
@@ -3790,6 +3809,8 @@ class AdminInterface {
 					$defaults[$key] = (float) $value;
 				} elseif ( in_array( $key, ['voice_pitch'] ) ) {
 					$defaults[$key] = (int) $value;
+				} elseif ( 'number_format' === $key ) {
+					$defaults[$key] = in_array( $value, \WP_TTS\Utils\TextProcessor::NUMBER_FORMATS, true ) ? $value : 'point';
 				} else {
 					$defaults[$key] = sanitize_text_field( $value );
 				}

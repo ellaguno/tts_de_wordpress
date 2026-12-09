@@ -158,6 +158,10 @@ class TTSService {
 				];
 			}
 
+			// Make numbers unambiguous for the voice (4.7 → "4 punto 7",
+			// 1,000 → 1000) according to the site's number format.
+			$text = TextProcessor::normalizeNumbersForSpeech( $text );
+
 			$this->logger->info( 'Starting TTS generation (Round Robin DISABLED)', [ 'text_length' => strlen( $text ) ] );
 			$this->logger->debug( '[generateAudio] Initial options received', $options );
 

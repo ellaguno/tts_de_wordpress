@@ -4,7 +4,7 @@ Tags: text-to-speech, tts, audio, accessibility, podcast
 Requires at least: 6.1
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 2.3.0
+Stable tag: 2.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,9 @@ Locally in `wp-content/uploads/tts-audio/` by default. You can also publish epis
 Provider keys are encrypted at rest (AES-256-GCM, keyed from your WordPress salts) before being stored in the database.
 
 == Changelog ==
+
+= 2.4.0 =
+* Numbers in Spanish text are read as written: new "Number format" setting (Defaults tab). With the default decimal-point format (Mexico, Central America, Caribbean) "4.7 millones" is read "cuatro punto siete millones" and "1,000" is read "mil"; the decimal-comma format (Spain, Argentina, Chile, Colombia…) handles "4,7" and "1.000". Dates, IP addresses and version numbers are left alone, and English text is not changed.
 
 = 2.3.0 =
 * Settings, tools and all remaining admin and server messages now use English as the source language; the bundled Spanish translation covers the whole plugin, so English sites get an English admin and Spanish sites keep the same Spanish texts as before.

@@ -561,6 +561,82 @@ class TextProcessor {
 	}
 
 	/**
+	 * Number formats accepted by normalizeNumbersForSpeech().
+	 *
+	 * - point: 4.7 / 1,000 (Mexico, Central America, Caribbean, US Spanish).
+	 * - comma: 4,7 / 1.000 (Spain, Argentina, Chile, Colombia, Uruguay…).
+	 * - off:   leave numbers untouched.
+	 */
+	const NUMBER_FORMATS = [ 'point', 'comma', 'off' ];
+
+	/**
+	 * Rewrite Spanish numbers so every TTS voice reads them as written.
+	 *
+	 * Spanish voices (es-ES in particular) assume the comma is the decimal
+	 * separator, so "4.7 millones" loses the decimal point and "1,000" is
+	 * read as "uno coma cero cero cero". With the "point" format, thousands
+	 * separators are removed ("1,000" → "1000", read "mil") and decimals are
+	 * spelled with the separator word ("4.7" → "4 punto 7"). The "comma"
+	 * format does the same for 1.000 / 4,7 ("4 coma 7").
+	 *
+	 * Dotted sequences that are not numbers (dates 4.7.2024, IP addresses,
+	 * versions v2.3) are left alone. English text is not changed: English
+	 * voices already read 4.7 and 1,000 correctly.
+	 *
+	 * @param string      $text   Text to speak.
+	 * @param string|null $format One of NUMBER_FORMATS; null = plugin setting.
+	 * @return string
+	 */
+	public static function normalizeNumbersForSpeech( string $text, ?string $format = null ): string {
+		if ( null === $format ) {
+			$config = get_option( 'wp_tts_config', [] );
+			$format = $config['defaults']['number_format'] ?? 'point';
+		}
+		if ( ! in_array( $format, [ 'point', 'comma' ], true ) || ! preg_match( '/\d[.,]\d/', $text ) ) {
+			return $text;
+		}
+		if ( 'en' === self::detectLanguage( $text ) ) {
+			return $text;
+		}
+
+		if ( 'point' === $format ) {
+			$thousands = ',';
+			$decimal   = '.';
+			$word      = 'punto';
+		} else {
+			$thousands = '.';
+			$decimal   = ',';
+			$word      = 'coma';
+		}
+		$t = preg_quote( $thousands, '/' );
+		$d = preg_quote( $decimal, '/' );
+
+		// Not preceded by a digit, separator or letter (v2.3, 192.168…) and
+		// not followed by another separator + digit (4.7.2024).
+		$before = '(?<![\d.,\p{L}])';
+		$after  = '(?!\d|[.,]\d)';
+
+		// 1,234,567.89 → 1234567 punto 89
+		$text = preg_replace_callback(
+			'/' . $before . '(\d{1,3}(?:' . $t . '\d{3})+)(?:' . $d . '(\d+))?' . $after . '/u',
+			static function ( $m ) use ( $thousands, $word ) {
+				$integer = str_replace( $thousands, '', $m[1] );
+				return isset( $m[2] ) && '' !== $m[2] ? $integer . ' ' . $word . ' ' . $m[2] : $integer;
+			},
+			$text
+		);
+
+		// 4.7 → 4 punto 7
+		$text = preg_replace(
+			'/' . $before . '(\d+)' . $d . '(\d+)' . $after . '/u',
+			'$1 ' . $word . ' $2',
+			$text
+		);
+
+		return $text;
+	}
+
+	/**
 	 * Guess whether a text is Spanish or English.
 	 *
 	 * Counts very frequent function words of each language; when the text

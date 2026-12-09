@@ -158,6 +158,8 @@ class ConfigurationManager {
 			// Comma-separated CSS selectors (.class or #id) whose elements are
 			// stripped from post content before TTS generation
 			'excluded_css_selectors' => '.aicg-references',
+			// Number format of Spanish text: point (4.7 / 1,000), comma (4,7 / 1.000) or off
+			'number_format'          => 'point',
 		),
 		'cache'         => array(
 			'cache_duration'    => 86400, // 24 hours
