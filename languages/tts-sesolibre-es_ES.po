@@ -2491,3 +2491,7 @@ msgstr "OpenAI TTS (ya no está disponible)"
 #: src/Providers/OpenAITTSProvider.php
 msgid "OpenAI TTS (shuts down January 6, 2027)"
 msgstr "OpenAI TTS (se apaga el 6 de enero de 2027)"
+
+#: src/Core/PlayerCssMigration.php
+msgid "TTS SesoLibre: the custom CSS of your audio player is now in the Additional CSS of WordPress (Appearance → Customize → Additional CSS). The player looks the same, and you can edit the CSS there."
+msgstr "TTS SesoLibre: el CSS personalizado de tu reproductor de audio ahora está en el CSS adicional de WordPress (Apariencia → Personalizar → CSS adicional). El reproductor se ve igual y puedes editar el CSS ahí."

@@ -302,6 +302,8 @@ class Plugin {
 	 * Register WordPress hooks
 	 */
 	private function registerHooks(): void {
+		PlayerCssMigration::register();
+
 		// Post meta box
 		add_action( 'add_meta_boxes', array( $this, 'addTTSMetaBox' ) );
 		add_action( 'save_post', array( $this, 'saveTTSSettings' ) );

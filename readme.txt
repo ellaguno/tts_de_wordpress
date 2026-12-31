@@ -4,7 +4,7 @@ Tags: text-to-speech, tts, audio, accessibility, podcast
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.5.2
+Stable tag: 2.5.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,11 +98,14 @@ Provider keys are encrypted at rest (AES-256-GCM, keyed from your WordPress salt
 
 == Changelog ==
 
+= 2.5.3 =
+* When updating from 2.5.0 or earlier, the custom CSS of the enhanced player is no longer lost: it is moved to the Additional CSS of WordPress, and a notice tells you where it is.
+
 = 2.5.2 =
 * OpenAI is being retired as a provider because OpenAI shuts down its text-to-speech models on January 6, 2027. Sites already using it see a notice in the settings and can keep generating audio until that day; new sites are no longer offered it. After the shutdown, generating audio or testing the connection with OpenAI explains what happened instead of showing the raw API error. Existing audio files are not affected.
 
 = 2.5.1 =
-* The free-form "Custom CSS" setting of the enhanced player was removed. The player keeps its color options, and its colors are validated again when the player is shown. For further styling, the settings page lists the player's CSS selectors for use with the Additional CSS tool included in WordPress. Custom CSS saved by earlier versions is removed on update.
+* The free-form "Custom CSS" setting of the enhanced player was removed. The player keeps its color options, and its colors are validated again when the player is shown. For further styling, the settings page lists the player's CSS selectors for use with the Additional CSS tool included in WordPress. (Since 2.5.3, custom CSS saved by earlier versions is moved to Additional CSS on update.)
 
 = 2.5.0 =
 * Google Cloud and Amazon Polly now use their REST APIs directly through the WordPress HTTP API. The bundled Composer libraries (about 69 MB) were removed; no Composer step is needed and existing settings keep working.
@@ -165,11 +168,14 @@ Provider keys are encrypted at rest (AES-256-GCM, keyed from your WordPress salt
 
 == Upgrade Notice ==
 
+= 2.5.3 =
+Custom CSS from the player settings of 2.5.0 or earlier is moved to Appearance → Customize → Additional CSS. If you use OpenAI, choose another provider before January 6, 2027.
+
 = 2.5.2 =
 OpenAI shuts down its text-to-speech models on January 6, 2027. If you use OpenAI, choose another provider before then. Existing audio is not affected.
 
 = 2.5.1 =
-The enhanced player's "Custom CSS" box was removed. If you used it, move that CSS to Appearance → Customize → Additional CSS.
+The enhanced player's "Custom CSS" box was removed. Update to 2.5.3 or later to have that CSS moved to Appearance → Customize → Additional CSS.
 
 = 2.0.0 =
 Restores and improves features from the 1.9.x series (category auto-generation, Gutenberg filtering, Buzzsprout CORS fix) on top of the 1.7.0 refactor. Update from any prior version.

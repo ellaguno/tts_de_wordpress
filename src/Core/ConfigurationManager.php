@@ -262,12 +262,19 @@ class ConfigurationManager {
 		}
 
 		// Versions before 2.5.1 stored free-form CSS for the enhanced player;
-		// that setting no longer exists, so drop it from the saved option.
+		// that setting no longer exists. Set the CSS aside, so it can be moved
+		// to WordPress' Additional CSS, and drop it from the saved options.
 		if ( isset( $this->config['player']['enhanced_player_css'] ) ) {
+			PlayerCssMigration::keep( $this->config['player']['enhanced_player_css'] );
 			unset( $this->config['player']['enhanced_player_css'] );
 			if ( isset( $data[ self::SECTION_KEYS['player'] ]['enhanced_player_css'] ) ) {
 				unset( $data[ self::SECTION_KEYS['player'] ]['enhanced_player_css'] );
 				update_option( self::OPTION_MAIN, $data );
+			}
+			$legacy_player = get_option( self::LEGACY_OPTIONS['player'], null );
+			if ( is_array( $legacy_player ) && isset( $legacy_player['enhanced_player_css'] ) ) {
+				unset( $legacy_player['enhanced_player_css'] );
+				update_option( self::LEGACY_OPTIONS['player'], $legacy_player );
 			}
 		}
 
