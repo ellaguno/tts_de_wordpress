@@ -223,7 +223,7 @@ class Plugin {
 			'locale'          => determine_locale(),
 			'minLength'       => \WP_TTS\Utils\TextProcessor::MIN_TTS_LENGTH,
 			'maxLength'       => \WP_TTS\Utils\TextProcessor::MAX_TTS_LENGTH,
-			'defaultProvider' => $config['defaults']['default_provider'] ?? ( $config['default_provider'] ?? 'openai' ),
+			'defaultProvider' => $config['defaults']['default_provider'] ?? ( $config['default_provider'] ?? 'google' ),
 			// Approximate USD per character (mirrors each provider's getCostPerCharacter()).
 			'costPerChar'     => [
 				'openai'       => 0.000015,

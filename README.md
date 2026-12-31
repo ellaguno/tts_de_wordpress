@@ -4,7 +4,7 @@ A WordPress plugin that turns your posts into audio with the text-to-speech (TTS
 
 ## Features
 
-- **Six TTS providers**: OpenAI, Google Cloud Text-to-Speech, Microsoft Azure Speech, Amazon Polly, ElevenLabs and Cartesia (Sonic).
+- **Five TTS providers**: Google Cloud Text-to-Speech, Microsoft Azure Speech, Amazon Polly, ElevenLabs and Cartesia (Sonic).
 - **Per-post provider and voice**, chosen from the post editor.
 - **Text editor before generation**: review and edit the text that will be read, clean it for speech in Spanish or English, and see characters, words, estimated duration and estimated cost.
 - **Long articles**: text is split into chunks within each provider's limits and the audio is joined.
@@ -35,7 +35,7 @@ No Composer libraries are needed: every provider is called through the WordPress
 
 | Provider | What you need | Notes |
 |---|---|---|
-| **OpenAI** | API key | Multilingual voices (alloy, nova, shimmer…). |
+| **OpenAI** (being retired) | API key | Only for sites already using it: OpenAI shuts down its text-to-speech models on January 6, 2027. |
 | **Google Cloud TTS** | Path to a service-account JSON file | Voices are loaded from the API (Neural2, WaveNet, Studio…). |
 | **Microsoft Azure** | Subscription key and region | Neural voices for es-MX, es-ES, en-US, en-GB and more. |
 | **Amazon Polly** | AWS access key, secret key and region | Neural and standard voices. |

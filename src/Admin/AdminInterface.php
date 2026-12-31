@@ -575,7 +575,10 @@ class AdminInterface {
 		echo '<div class="tts-providers-grid">';
 		
 		$this->renderProviderCard( 'google', __( 'Google Cloud TTS', 'tts-sesolibre' ), $config );
-		$this->renderProviderCard( 'openai', __( 'OpenAI TTS', 'tts-sesolibre' ), $config );
+		// OpenAI is being retired: only sites already using it still see its card.
+		if ( $this->isOpenAIInUse() ) {
+			$this->renderProviderCard( 'openai', __( 'OpenAI TTS', 'tts-sesolibre' ), $config );
+		}
 		$this->renderProviderCard( 'elevenlabs', __( 'ElevenLabs', 'tts-sesolibre' ), $config );
 		$this->renderProviderCard( 'cartesia', __( 'Cartesia', 'tts-sesolibre' ), $config );
 		$this->renderProviderCard( 'azure_tts', __( 'Microsoft Azure TTS', 'tts-sesolibre' ), $config );
@@ -583,6 +586,24 @@ class AdminInterface {
 		
 		echo '</div>';
 		echo '</div>';
+	}
+
+	/**
+	 * Whether this site already uses OpenAI (saved key, enabled or default).
+	 */
+	private function isOpenAIInUse(): bool {
+		$config = get_option( 'wp_tts_config', [] );
+		return ! empty( $config['providers']['openai']['api_key'] )
+			|| ! empty( $config['providers']['openai']['enabled'] )
+			|| 'openai' === ( $config['default_provider'] ?? '' );
+	}
+
+	/**
+	 * Render the OpenAI retirement notice
+	 */
+	private function renderOpenAIRetirementNotice(): void {
+		$type = \WP_TTS\Providers\OpenAITTSProvider::isRetired() ? 'notice-error' : 'notice-warning';
+		echo '<div class="notice inline ' . esc_attr( $type ) . '"><p>' . esc_html( \WP_TTS\Providers\OpenAITTSProvider::getRetirementNotice() ) . '</p></div>';
 	}
 
 	/**
@@ -1053,6 +1074,7 @@ class AdminInterface {
 	 * Render OpenAI TTS fields
 	 */
 	private function renderOpenAITTSFields(): void {
+		$this->renderOpenAIRetirementNotice();
 		echo '<table class="form-table">';
 		echo '<tr>';
 		echo '<th scope="row">' . esc_html__( 'API Key', 'tts-sesolibre' ) . '</th>';
@@ -2181,15 +2203,18 @@ class AdminInterface {
 	 */
 	public function renderDefaultProviderField(): void {
 		$config = get_option( 'wp_tts_config', [] );
-		$current = $config['default_provider'] ?? 'openai';
+		$current = $config['default_provider'] ?? 'google';
 		$providers = [
-			'openai' => 'OpenAI',
 			'elevenlabs' => 'ElevenLabs',
 			'cartesia' => 'Cartesia',
 			'google' => 'Google Cloud',
 			'amazon_polly' => 'Amazon Polly',
 			'azure_tts' => 'Microsoft Azure TTS'
 		];
+		// Not offered as a new choice; kept only where it is already selected.
+		if ( 'openai' === $current ) {
+			$providers['openai'] = \WP_TTS\Providers\OpenAITTSProvider::getRetirementLabel();
+		}
 		
 		echo '<select name="wp_tts_config[default_provider]">';
 		foreach ( $providers as $key => $label ) {
@@ -2197,6 +2222,9 @@ class AdminInterface {
 		}
 		echo '</select>';
 		echo '<p class="description">' . esc_html__( 'Select the default TTS provider to use.', 'tts-sesolibre' ) . '</p>';
+		if ( 'openai' === $current ) {
+			$this->renderOpenAIRetirementNotice();
+		}
 	}
 	
 	/**
@@ -2604,7 +2632,7 @@ class AdminInterface {
 				
 				$error_details = '';
 				if ( isset($result['error_code']) && $result['error_code'] === 'NO_PROVIDERS_CONFIGURED' ) {
-					$error_details = __( 'No TTS providers are configured. Go to Settings > TTS Settings to configure at least one provider (OpenAI, Google Cloud, ElevenLabs, Cartesia, Amazon Polly or Azure TTS).', 'tts-sesolibre' );
+					$error_details = __( 'No TTS providers are configured. Go to Settings > TTS Settings to configure at least one provider (Google Cloud, ElevenLabs, Cartesia, Amazon Polly or Azure TTS).', 'tts-sesolibre' );
 				} else {
 					$error_details = 'Provider attempted: ' . ($result['provider'] ?? 'Unknown') . '. Check plugin logs for more details from TTSService.';
 				}

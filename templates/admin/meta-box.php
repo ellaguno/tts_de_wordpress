@@ -83,10 +83,16 @@ if (empty($enabled_providers) && !empty($debug_enabled)) {
                 <select id="tts_voice_provider" name="tts_voice_provider" class="wp-tts-select">
                     <option value=""><?php esc_html_e('Use default provider', 'tts-sesolibre'); ?></option>
                     <?php foreach ($enabled_providers as $provider_name): ?>
+                        <?php
+                        // After its shutdown, OpenAI is listed only where it is already selected.
+                        if ('openai' === $provider_name && 'openai' !== $provider && \WP_TTS\Providers\OpenAITTSProvider::isRetired()) {
+                            continue;
+                        }
+                        ?>
                         <?php $provider_config = $config->getProviderConfig($provider_name); ?>
                         <option value="<?php echo esc_attr($provider_name); ?>" 
                                 <?php selected($provider, $provider_name); ?>>
-                            <?php echo esc_html(\WP_TTS\Core\ConfigurationManager::getProviderLabel($provider_name)); ?>
+                            <?php echo esc_html('openai' === $provider_name ? \WP_TTS\Providers\OpenAITTSProvider::getRetirementLabel() : \WP_TTS\Core\ConfigurationManager::getProviderLabel($provider_name)); ?>
                             <?php if ($provider_name === $defaults['default_provider']): ?>
                                 (<?php esc_html_e('Default', 'tts-sesolibre'); ?>)
                             <?php endif; ?>

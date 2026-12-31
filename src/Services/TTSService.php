@@ -204,7 +204,6 @@ class TTSService {
 					'message' => __( 'No TTS providers are configured. Please configure at least one provider in Settings > TTS Settings.', 'tts-sesolibre' ),
 					'error_code' => 'NO_PROVIDERS_CONFIGURED',
 					'available_providers' => [
-						'openai' => 'OpenAI TTS',
 						'google' => 'Google Cloud TTS',
 						'elevenlabs' => 'ElevenLabs',
 						'cartesia' => 'Cartesia',
@@ -583,6 +582,10 @@ class TTSService {
 		$this->logger->info( 'Testing provider connection', [ 'provider' => $provider ] );
 		$start = microtime( true );
 
+		if ( 'openai' === $provider && \WP_TTS\Providers\OpenAITTSProvider::isRetired() ) {
+			return $this->connectionResult( false, \WP_TTS\Providers\OpenAITTSProvider::getRetirementNotice(), $start );
+		}
+
 		if ( ! $this->validateProvider( $provider ) ) {
 			return $this->connectionResult( false, __( 'Missing credentials: save the provider settings before testing them.', 'tts-sesolibre' ), $start );
 		}
@@ -598,6 +601,9 @@ class TTSService {
 					$result = $this->httpConnectionCheck( 'GET', 'https://api.openai.com/v1/models', [
 						'Authorization' => 'Bearer ' . $provider_config['api_key'],
 					] );
+					if ( $result[0] ) {
+						$result[1] .= ' ' . \WP_TTS\Providers\OpenAITTSProvider::getRetirementNotice();
+					}
 					break;
 
 				case 'elevenlabs':
@@ -1214,7 +1220,7 @@ class TTSService {
 				
 			case 'openai':
 				$api_key = $config['providers']['openai']['api_key'] ?? '';
-				return ! empty( $api_key );
+				return ! empty( $api_key ) && ! \WP_TTS\Providers\OpenAITTSProvider::isRetired();
 				
 			case 'elevenlabs':
 				$api_key = $config['providers']['elevenlabs']['api_key'] ?? '';

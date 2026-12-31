@@ -4,11 +4,11 @@ Tags: text-to-speech, tts, audio, accessibility, podcast
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.5.1
+Stable tag: 2.5.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Convert your posts to audio using multiple TTS providers (OpenAI, Google, Azure, Amazon Polly, ElevenLabs, Cartesia), in Spanish or English.
+Convert your posts to audio using multiple TTS providers (Google, Azure, Amazon Polly, ElevenLabs, Cartesia), in Spanish or English.
 
 == Description ==
 
@@ -16,7 +16,7 @@ TTS SesoLibre converts your articles to speech and embeds an audio player in you
 
 Features:
 
-* Six TTS providers: OpenAI, Google Cloud, Microsoft Azure, Amazon Polly, ElevenLabs and Cartesia.
+* Five TTS providers: Google Cloud, Microsoft Azure, Amazon Polly, ElevenLabs and Cartesia. OpenAI remains only for sites already using it, until OpenAI shuts down its text-to-speech models on January 6, 2027.
 * Automatic chunking of long articles with audio concatenation.
 * Four front-end player styles (classic, SesoLibre, minimal, enhanced) with keyboard-accessible controls.
 * Intro, outro and background-music mixing.
@@ -40,7 +40,7 @@ Languages: the plugin is written in English and includes a complete Spanish tran
 This plugin does not generate speech by itself: it sends text to the third-party text-to-speech service you configure and stores the audio it returns. Nothing is sent to any service until you enter that service's credentials in Settings → TTS Settings and enable it. Requests are made only from your server, when you (or the category auto-generation you set up) generate audio for a post, when you load the voice list, or when you press "Test connection" on a provider card. The plugin author does not receive any of this data.
 
 = OpenAI Text-to-Speech =
-Used to synthesize audio when OpenAI is the selected provider. Sent to api.openai.com: the post text (or your edited text), the selected voice, model and speed, and your API key.
+Being retired: OpenAI shuts down its text-to-speech models on January 6, 2027, and the plugin no longer offers this provider to new sites. Used to synthesize audio when OpenAI is the selected provider. Sent to api.openai.com: the post text (or your edited text), the selected voice, model and speed, and your API key.
 Terms of use: https://openai.com/policies/terms-of-use
 Privacy policy: https://openai.com/policies/privacy-policy
 
@@ -82,7 +82,11 @@ The plugin is free. To generate audio you need an account and API credentials wi
 
 = Which providers are supported? =
 
-OpenAI TTS, Google Cloud Text-to-Speech, Microsoft Azure Speech, Amazon Polly, ElevenLabs and Cartesia (Sonic). Each needs its own API credentials.
+Google Cloud Text-to-Speech, Microsoft Azure Speech, Amazon Polly, ElevenLabs and Cartesia (Sonic). Each needs its own API credentials.
+
+= What happened to OpenAI? =
+
+OpenAI shuts down its text-to-speech models (tts-1, tts-1-hd and gpt-4o-mini-tts) on January 6, 2027. The replacement it recommends works only through its Realtime API and may not read the text word for word, so the plugin is retiring this provider. If you use it, choose another provider in Settings → TTS Settings and in any post where you selected OpenAI. Audio files you already generated keep working.
 
 = Where is the audio stored? =
 
@@ -93,6 +97,9 @@ Locally in `wp-content/uploads/tts-audio/` by default. You can also publish epis
 Provider keys are encrypted at rest (AES-256-GCM, keyed from your WordPress salts) before being stored in the database.
 
 == Changelog ==
+
+= 2.5.2 =
+* OpenAI is being retired as a provider because OpenAI shuts down its text-to-speech models on January 6, 2027. Sites already using it see a notice in the settings and can keep generating audio until that day; new sites are no longer offered it. After the shutdown, generating audio or testing the connection with OpenAI explains what happened instead of showing the raw API error. Existing audio files are not affected.
 
 = 2.5.1 =
 * The free-form "Custom CSS" setting of the enhanced player was removed. The player keeps its color options, and its colors are validated again when the player is shown. For further styling, the settings page lists the player's CSS selectors for use with the Additional CSS tool included in WordPress. Custom CSS saved by earlier versions is removed on update.
@@ -157,6 +164,9 @@ Provider keys are encrypted at rest (AES-256-GCM, keyed from your WordPress salt
 * Buzzsprout episode details and automatic publishing, configurable from settings.
 
 == Upgrade Notice ==
+
+= 2.5.2 =
+OpenAI shuts down its text-to-speech models on January 6, 2027. If you use OpenAI, choose another provider before then. Existing audio is not affected.
 
 = 2.5.1 =
 The enhanced player's "Custom CSS" box was removed. If you used it, move that CSS to Appearance → Customize → Additional CSS.

@@ -19,6 +19,17 @@ use WP_TTS\Utils\TextChunker;
 class OpenAITTSProvider implements TTSProviderInterface {
 
 	/**
+	 * Day (UTC) OpenAI shuts down tts-1, tts-1-hd and gpt-4o-mini-tts.
+	 *
+	 * The suggested replacement (gpt-realtime-2.1-mini) does not run on
+	 * /v1/audio/speech and may not read the text word for word, so this
+	 * provider is being retired instead of migrated.
+	 *
+	 * @see https://developers.openai.com/api/docs/deprecations
+	 */
+	const RETIREMENT_DATE = '2027-01-06';
+
+	/**
 	 * Provider name
 	 *
 	 * @var string
@@ -48,6 +59,38 @@ class OpenAITTSProvider implements TTSProviderInterface {
 	public function __construct( array $config, Logger $logger ) {
 		$this->config = $config;
 		$this->logger = $logger;
+	}
+
+	/**
+	 * Whether OpenAI's text-to-speech models have already been shut down.
+	 *
+	 * @return bool True from RETIREMENT_DATE (UTC) onwards.
+	 */
+	public static function isRetired(): bool {
+		return gmdate( 'Y-m-d' ) >= self::RETIREMENT_DATE;
+	}
+
+	/**
+	 * Message explaining the retirement, before or after the date.
+	 *
+	 * @return string Translated plain text.
+	 */
+	public static function getRetirementNotice(): string {
+		if ( self::isRetired() ) {
+			return __( 'OpenAI shut down its text-to-speech models (tts-1, tts-1-hd and gpt-4o-mini-tts) on January 6, 2027, so this provider can no longer generate audio. Choose another provider in the post or in Settings → TTS Settings. Audio files you already generated keep working.', 'tts-sesolibre' );
+		}
+		return __( 'OpenAI will shut down its text-to-speech models (tts-1, tts-1-hd and gpt-4o-mini-tts) on January 6, 2027. From that day this provider cannot generate new audio, so switch to another provider before then. Audio files you already generated keep working.', 'tts-sesolibre' );
+	}
+
+	/**
+	 * Provider name with its retirement status, for selectors.
+	 *
+	 * @return string Translated plain text.
+	 */
+	public static function getRetirementLabel(): string {
+		return self::isRetired()
+			? __( 'OpenAI TTS (no longer available)', 'tts-sesolibre' )
+			: __( 'OpenAI TTS (shuts down January 6, 2027)', 'tts-sesolibre' );
 	}
 
 	/**
@@ -87,6 +130,9 @@ class OpenAITTSProvider implements TTSProviderInterface {
 	 */
 	public function generateSpeech( string $text, array $options = [] ): array {
 		if ( ! $this->isConfigured() ) {
+			if ( self::isRetired() ) {
+				throw new ProviderException( esc_html( self::getRetirementNotice() ) );
+			}
 			$this->logger->error( 'OpenAI TTS provider is not configured. API key is missing.' );
 			throw new ProviderException( 'OpenAI TTS provider is not properly configured (API key missing)' );
 		}
@@ -155,6 +201,10 @@ class OpenAITTSProvider implements TTSProviderInterface {
 			$this->logger->error( 'OpenAI TTS generation failed', [
 				'error' => $e->getMessage(),
 			] );
+			if ( self::isRetired() ) {
+				// The API error alone (e.g. "model not found") would be confusing.
+				throw new ProviderException( esc_html( self::getRetirementNotice() . ' (' . $e->getMessage() . ')' ) );
+			}
 			throw new ProviderException( esc_html( 'OpenAI TTS generation failed: ' . $e->getMessage() ) );
 		}
 	}

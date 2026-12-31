@@ -97,7 +97,7 @@ class RoundRobinManager {
 
 			case 'openai':
 				$api_key = $config['providers']['openai']['api_key'] ?? '';
-				return ! empty( $api_key );
+				return ! empty( $api_key ) && ! \WP_TTS\Providers\OpenAITTSProvider::isRetired();
 
 			case 'elevenlabs':
 				$api_key = $config['providers']['elevenlabs']['api_key'] ?? '';

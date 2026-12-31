@@ -19,7 +19,7 @@ msgid "TTS SesoLibre"
 msgstr ""
 
 #. Description of the plugin
-msgid "Convert your posts to audio with multiple TTS providers (OpenAI, Google, Azure, Amazon Polly, ElevenLabs, Cartesia), in English or Spanish."
+msgid "Convert your posts to audio with multiple TTS providers (Google, Azure, Amazon Polly, ElevenLabs, Cartesia), in English or Spanish."
 msgstr ""
 
 #: src/Admin/AdminInterface.php:78 src/Admin/AdminInterface.php:79
@@ -1047,7 +1047,7 @@ msgstr ""
 #: src/Admin/AdminInterface.php:2607
 msgid ""
 "No TTS providers are configured. Go to Settings > TTS Settings to configure "
-"at least one provider (OpenAI, Google Cloud, ElevenLabs, Cartesia, Amazon "
+"at least one provider (Google Cloud, ElevenLabs, Cartesia, Amazon "
 "Polly or Azure TTS)."
 msgstr ""
 
@@ -2473,4 +2473,20 @@ msgid "More styling"
 msgstr ""
 
 msgid "To customize the player beyond these colors, use the Additional CSS tool included in WordPress (Appearance → Customize → Additional CSS, or Styles in the Site Editor) with the selectors below."
+msgstr ""
+
+#: src/Providers/OpenAITTSProvider.php
+msgid "OpenAI shut down its text-to-speech models (tts-1, tts-1-hd and gpt-4o-mini-tts) on January 6, 2027, so this provider can no longer generate audio. Choose another provider in the post or in Settings → TTS Settings. Audio files you already generated keep working."
+msgstr ""
+
+#: src/Providers/OpenAITTSProvider.php
+msgid "OpenAI will shut down its text-to-speech models (tts-1, tts-1-hd and gpt-4o-mini-tts) on January 6, 2027. From that day this provider cannot generate new audio, so switch to another provider before then. Audio files you already generated keep working."
+msgstr ""
+
+#: src/Providers/OpenAITTSProvider.php
+msgid "OpenAI TTS (no longer available)"
+msgstr ""
+
+#: src/Providers/OpenAITTSProvider.php
+msgid "OpenAI TTS (shuts down January 6, 2027)"
 msgstr ""
