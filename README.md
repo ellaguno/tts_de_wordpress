@@ -118,6 +118,10 @@ bin/build-zip.sh   # builds dist/tts-sesolibre-<version>.zip without development
 
 Contributions are welcome. Fork the repository, create a branch, commit your changes and open a pull request.
 
+## Support this project
+
+☕ If you find this project useful, you can support it: [buy me a coffee](https://buymeacoffee.com/ellaguno).
+
 ## License
 
 GPL v2 or later.
